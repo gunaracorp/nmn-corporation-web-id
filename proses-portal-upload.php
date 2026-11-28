@@ -6,6 +6,7 @@
 
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/includes/portal-functions.php';
+require __DIR__ . '/includes/admin-functions.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: portal-dashboard.php');
@@ -56,6 +57,9 @@ $berkas['dokumen'][] = [
     'waktu'      => date('Y-m-d H:i:s'),
 ];
 portal_berkas_save($user, $berkas);
+
+// Langkah 33: notifikasi email ke tim NMN (best-effort, selalu tercatat di log)
+nmn_email_upload_tim($user, (string) ($klien['perusahaan'] ?? $user), $berkas['dokumen'][array_key_last($berkas['dokumen'])]);
 
 header('Location: portal-dashboard.php?st=upload-ok');
 exit;

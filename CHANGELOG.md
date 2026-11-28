@@ -1,5 +1,24 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.4.0 — Fase D Tuntas: Admin Internal, Email Otomatis, Audit & Pilot (Langkah 33-36)
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- **Langkah 34 — Portal admin internal** (`admin.php` + `admin-dashboard.php` + `admin-aksi.php`): tim NMN mengelola semua klien dari satu panel — perbarui tahap status + catatan kerja per permintaan, buat/hapus permintaan (id otomatis `PM-<tahun>-NNN`, hapus hanya bila tanpa dokumen), kelola email klien, lihat riwayat perubahan & dokumen klien. Sesi admin terpisah dari sesi klien; password diatur via `scripts/buat-akun-admin.php` (bcrypt).
+- **Langkah 33 — Notifikasi email otomatis**: setiap perubahan tahap memicu email HTML berformat rapi ke email klien (kop NMN, status baru, catatan tim, tombol masuk portal); klien yang mengunggah dokumen otomatis memicu email ke tim (`contact.email`). Semua pengiriman tercatat di `storage/klien/notify-log.jsonl` dan 5 terakhir tampil di dashboard admin — best-effort via `mail()` hosting.
+- **Riwayat perubahan status** per permintaan (maks 20 entri: waktu, dari→ke, catatan) — catatan kerja terdokumentasi, tampil di admin.
+- **Langkah 35 — Audit keamanan tahap 1**: 15 area diuji (CSRF, eskalasi hak, enumerasi akun, rate limit, upload, traversal, kebocoran direktori, header, cookie, password) — **semua temuan tertutup**; hardening baru: header `X-Frame-Options`/`Referrer-Policy`/`nosniff` di semua halaman portal & admin. Laporan: `AUDIT-PORTAL.md`.
+- **Langkah 36 — Materi pilot**: `PILOT-PORTAL.md` — kriteria 3 klien pilot, template undangan WA, jadwal 2 minggu, 6 KPI, form umpan balik 5 pertanyaan.
+- QA: `scripts/qa-admin.sh` (11 kelompok uji) + `scripts/qa-portal.sh` (11 langkah) **semua lulus**.
+
+### Diperbarui
+- `portal-dokumen.php` mendukung unduhan oleh admin (`?admin=1`, tetap harus login admin).
+- `scripts/buat-akun-klien.php` menerima argumen email ke-4 (opsional) — mengaktifkan notifikasi.
+- Dashboard admin menampilkan 5 notifikasi email terakhir.
+
+### Catatan
+- Fase D (Langkah 28-36) **selesai** — pilot 3 klien tinggal dieksekusi mengikuti PILOT-PORTAL.md.
+
 ## v2.3.0 — Fase D: Portal Klien v1 (Login, Status Berkas, Upload Dokumen)
 Tanggal: 28 November 2026
 

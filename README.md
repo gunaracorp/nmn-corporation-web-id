@@ -35,18 +35,21 @@ php -S 127.0.0.1:8000
 
 ## Roadmap
 
-Peta penyempurnaan menjadi super aplikasi dalam **99 langkah / 33 siklus (upgrade tiap 3 hari)** — ringkasan di [ROADMAP.md](ROADMAP.md), dokumen lengkap pada `Roadmap-99-Langkah-NMN-Corporation.docx`. Riwayat rilis: [CHANGELOG.md](CHANGELOG.md) — saat ini **v2.3 (Fase D — Portal Klien v1) selesai**.
+Peta penyempurnaan menjadi super aplikasi dalam **99 langkah / 33 siklus (upgrade tiap 3 hari)** — ringkasan di [ROADMAP.md](ROADMAP.md), dokumen lengkap pada `Roadmap-99-Langkah-NMN-Corporation.docx`. Riwayat rilis: [CHANGELOG.md](CHANGELOG.md) — saat ini **v2.4 — Fase D (Langkah 28-36) selesai**, siap pilot 3 klien ([PILOT-PORTAL.md](PILOT-PORTAL.md)); hasil audit keamanan tahap 1: [AUDIT-PORTAL.md](AUDIT-PORTAL.md).
 
-## Portal Klien (v1)
+## Portal Klien (v1) + Portal Admin
 
-Halaman `portal.php` (login) dan `portal-dashboard.php` (dashboard) — klien memantau status permintaan (timeline 7 tahap), mengunggah PO/surat jalan/bukti bayar (maks 10 MB; pdf, gambar, Word, Excel, zip), dan mengunduh dokumen dari folder privat `storage/klien/<user>/dokumen/` (diblokir akses langsung oleh `.htaccess`).
+Halaman `portal.php` (login klien) dan `portal-dashboard.php` — klien memantau status permintaan (timeline 7 tahap), mengunggah PO/surat jalan/bukti bayar (maks 10 MB; pdf, gambar, Word, Excel, zip), dan mengunduh dokumen dari folder privat `storage/klien/<user>/dokumen/` (diblokir akses langsung oleh `.htaccess`). **Notifikasi email otomatis**: perubahan status → email klien; dokumen masuk → email tim.
+
+Halaman `admin.php` (login internal) dan `admin-dashboard.php` — panel tim NMN: perbarui tahap + catatan kerja (otomatis email klien + riwayat), buat/hapus permintaan, kelola email klien, unduh dokumen klien, lihat log notifikasi.
 
 **Kelola akun (CLI di terminal cPanel / lokal):**
-- Buat akun: `php scripts/buat-akun-klien.php <username> "Nama Kontak" "PT Perusahaan"` → password kuat tampil sekali.
-- Reset password: `php scripts/buat-akun-klien.php <username> --reset`.
+- Buat akun klien: `php scripts/buat-akun-klien.php <username> "Nama Kontak" "PT Perusahaan" "email@klien.id"` → password kuat tampil sekali (email = aktifkan notifikasi).
+- Reset password klien: `php scripts/buat-akun-klien.php <username> --reset`.
+- Password admin portal: `php scripts/buat-akun-admin.php` (atau `php scripts/buat-akun-admin.php "password-panjang"`).
 - Setelah membuat/mereset akun: `git add -f storage/klien/accounts.json && git commit -m "akun klien <username>" && git push` agar ikut ter-deploy.
 
-**Catatan keamanan:** password disimpan sebagai bcrypt hash; login dibatasi 5 percobaan / 15 menit per akun+IP; semua aksi memakai CSRF token; nama file acak di server. Akun demo `demo` + data contoh tersedia untuk melihat alurnya (ganti/hapus saat sudah tidak diperlukan).
+**Catatan keamanan:** password bcrypt; login dibatasi 5 percobaan / 15 menit; CSRF di semua aksi; nama file acak; header anti-clickjacking aktif. Akun demo `demo` + data contoh tersedia (hapus saat sudah tidak diperlukan).
 
 ## Edit Konten
 

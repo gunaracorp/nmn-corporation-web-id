@@ -29,6 +29,10 @@ $user = strtolower(trim((string) ($argv[1] ?? '')));
 $reset = in_array('--reset', $argv, true);
 $nama = (string) ($argv[2] ?? '');
 $perusahaan = (string) ($argv[3] ?? '');
+$email = trim((string) ($argv[4] ?? '')); // opsional — untuk notifikasi email status
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    exit("Email tidak valid: {$email}\n");
+}
 
 if ($reset && $user !== '') {
     $accountsFile = PORTAL_DIR . '/accounts.json';
@@ -44,7 +48,7 @@ if ($reset && $user !== '') {
 }
 
 if (!preg_match('/^[a-z0-9_-]{2,24}$/', $user) || $nama === '' || $perusahaan === '') {
-    exit("Pemakaian:\n  php scripts/buat-akun-klien.php <username> \"Nama Kontak\" \"PT Perusahaan\"\n  php scripts/buat-akun-klien.php <username> --reset\n");
+    exit("Pemakaian:\n  php scripts/buat-akun-klien.php <username> \"Nama Kontak\" \"PT Perusahaan\" [email@klien.id]\n  php scripts/buat-akun-klien.php <username> --reset\n");
 }
 
 $accountsFile = PORTAL_DIR . '/accounts.json';
@@ -60,7 +64,10 @@ $accounts[$user] = [
     'hash'       => password_hash($pass, PASSWORD_DEFAULT),
     'dibuat'     => date('Y-m-d H:i:s'),
 ];
+if ($email !== '') {
+    $accounts[$user]['email'] = $email;
+}
 file_put_contents($accountsFile, json_encode($accounts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 
-echo "Akun dibuat:\n  user        : {$user}\n  password    : {$pass}\n  klien       : {$nama} — {$perusahaan}\n\n";
-echo "Lanjutkan:\n  1. Catat password, kirim ke klien.\n  2. git add -f storage/klien/accounts.json && git commit && git push (agar ikut deploy).\n";
+echo "Akun dibuat:\n  user        : {$user}\n  password    : {$pass}\n  klien       : {$nama} — {$perusahaan}\n" . ($email !== '' ? "  email       : {$email} (notif status aktif)\n" : "  email       : belum diisi — bisa diatur lewat dashboard admin\n");
+echo "\nLanjutkan:\n  1. Catat password, kirim ke klien.\n  2. git add -f storage/klien/accounts.json && git commit && git push (agar ikut deploy).\n";

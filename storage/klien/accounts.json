@@ -1,8 +1,8 @@
 {
-    "demo": {
-        "nama": "Klien Demo",
-        "perusahaan": "PT Contoh Jaya",
-        "hash": "$2y$12$hijpdjo6ZspxxHQukPXmh.uw9tnVV4FARsHA6SUU7T6TuJHUIkxVi",
-        "dibuat": "2026-11-28 05:16:53"
-    }
+  "demo": {
+    "nama": "Klien Demo",
+    "perusahaan": "PT Contoh Jaya",
+    "hash": "$2y$12$hijpdjo6ZspxxHQukPXmh.uw9tnVV4FARsHA6SUU7T6TuJHUIkxVi",
+    "dibuat": "2026-11-28 05:16:53"
+  }
 }

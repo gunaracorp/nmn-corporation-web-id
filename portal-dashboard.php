@@ -6,6 +6,9 @@
 
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/includes/portal-functions.php';
+require __DIR__ . '/includes/admin-functions.php';
+
+portal_security_headers();
 
 $klien = portal_require_auth();
 $user  = (string) $klien['user'];

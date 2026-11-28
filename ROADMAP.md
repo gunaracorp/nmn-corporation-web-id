@@ -20,3 +20,8 @@
 
 **Ritme siklus (3 hari):** hari 1–2 eksekusi 3 langkah → hari 3 pengujian
 (PHP lint, uji form, Lighthouse, backup, catat changelog) → tinjauan fase tiap 9 langkah.
+
+**Progress per 28 November 2026:** Fase A, B, C selesai (Langkah 1–27) ·
+**Fase D selesai (Langkah 28–36)** — portal klien v1 + admin internal + email otomatis +
+audit tahap 1 lulus + materi pilot siap (`PILOT-PORTAL.md`) · Berikutnya: Fase E — Transaksi
+Digital (Langkah 37–45).

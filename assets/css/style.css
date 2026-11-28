@@ -1016,6 +1016,36 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
   .doc-row__aksi { width: 100%; justify-content: flex-end; }
 }
 
+/* ── Portal Admin internal (v2.4 — Langkah 34) ── */
+.admin-klien { padding: clamp(20px, 3vw, 30px); }
+.admin-klien__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.admin-email { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.admin-email input[type="email"] { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 8px 12px; font-size: 13px; width: 220px; }
+.admin-email input:focus { outline: none; border-color: var(--gold-2); }
+.admin-req { border-top: 1px solid var(--line-2); padding: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+.admin-req__info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-req__meta { font-size: 13px; color: var(--muted); }
+.admin-req__meta em { color: var(--gold-2); font-style: normal; font-weight: 600; }
+.admin-req__form { display: grid; grid-template-columns: 220px 1fr auto; gap: 8px; align-items: start; }
+.admin-req__form select, .admin-req__form textarea { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 8px 12px; font-size: 13.5px; width: 100%; font-family: inherit; }
+.admin-req__form select:focus, .admin-req__form textarea:focus { outline: none; border-color: var(--gold-2); }
+.admin-req__tombol { display: flex; flex-direction: column; gap: 6px; }
+.admin-riwayat, .admin-dokumen, .admin-log { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line-2); padding-top: 10px; }
+.admin-riwayat summary, .admin-dokumen summary, .admin-log summary { cursor: pointer; color: var(--gold-2); font-weight: 600; font-size: 12.5px; }
+.admin-riwayat p, .admin-dokumen p, .admin-log p { margin: 6px 0 0 14px; }
+.admin-riwayat p span, .admin-log p span { color: var(--text); opacity: .7; }
+.admin-dokumen a { color: var(--text); }
+.admin-req-baru { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-top: 1px solid var(--line-2); padding-top: 14px; }
+.admin-req-baru input[type="text"], .admin-req-baru textarea { background: rgba(255,255,255,.04); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); padding: 8px 12px; font-size: 13.5px; width: 100%; font-family: inherit; grid-column: 1; }
+.admin-req-baru input:focus, .admin-req-baru textarea:focus { outline: none; border-color: var(--gold-2); }
+.admin-req-baru .btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+@media (max-width: 760px) {
+  .admin-req__form { grid-template-columns: 1fr; }
+  .admin-req__tombol { flex-direction: row; }
+  .admin-req-baru { grid-template-columns: 1fr; }
+  .admin-req-baru .btn { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+
 /* ── Widget WhatsApp mengambang (v2.1) ── */
 .wa-widget { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .wa-widget__btn {

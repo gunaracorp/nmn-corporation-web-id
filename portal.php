@@ -6,8 +6,10 @@
 
 require __DIR__ . '/includes/functions.php';
 require __DIR__ . '/includes/portal-functions.php';
+require __DIR__ . '/includes/admin-functions.php';
 
 portal_session_start();
+portal_security_headers();
 
 // Sudah login? langsung dashboard
 if (portal_auth() !== null) {
