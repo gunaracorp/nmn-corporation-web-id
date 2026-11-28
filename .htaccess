@@ -1,0 +1,78 @@
+# ════════════════════════════════════════════════════════════════
+#  NMN CORPORATION — Konfigurasi Apache untuk Shared Hosting
+#  Kompatibel: Apache 2.4 (cPanel / Plesk umumnya siap pakai)
+# ════════════════════════════════════════════════════════════════
+
+# ---- Halaman error ----
+ErrorDocument 404 /404.php
+
+# ---- Kompresi GZIP (hemat bandwidth, halaman lebih cepat) ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml image/svg+xml
+</IfModule>
+
+# ---- Cache browser aset statis ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png              "access plus 30 days"
+  ExpiresByType image/jpeg             "access plus 30 days"
+  ExpiresByType image/webp             "access plus 30 days"
+  ExpiresByType image/svg+xml          "access plus 30 days"
+  ExpiresByType text/css               "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html              "access plus 0 seconds"
+</IfModule>
+
+# ---- Header keamanan ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# ---- Sembunyikan daftar isi direktori ----
+Options -Indexes
+
+# ---- Rewrite: sitemap & robots dinamis + WWW/HTTPS (opsional) ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # robots.txt & sitemap.xml dihasilkan dinamis (host otomatis terdeteksi)
+  RewriteRule ^robots\.txt$   robots.php   [L]
+  RewriteRule ^sitemap\.xml$  sitemap.php  [L]
+
+  # Alihkan index.php → URL bersih "/"
+  RewriteCond %{THE_REQUEST} /index\.php [NC]
+  RewriteRule ^(.*)index\.php$ /$1 [R=301,L]
+
+  # OPSIONAL — buka komentar dua blok di bawah setelah SSL aktif:
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+  #
+  # RewriteCond %{HTTP_HOST} !^www\. [NC]
+  # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ---- PHP: karakter default yang aman ----
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag log_errors On
+</IfModule>
+
+# ---- Lindungi file sensitif ----
+<FilesMatch "\.(json|jsonl|md|txt|bak|log|ini)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# Blokir akses langsung ke config (menyertakan include functions.php akan 403 juga)
+<Files "config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>

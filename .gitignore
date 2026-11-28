@@ -1,0 +1,11 @@
+# ── Data privat & cadangan form: JANGAN PERNAH masuk git ──
+storage/*.json
+storage/*.jsonl
+!storage/.htaccess
+
+# ── File sistem ──
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak

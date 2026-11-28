@@ -1,0 +1,115 @@
+╔════════════════════════════════════════════════════════════════════╗
+║   NMN CORPORATION — PANDUAN DEPLOY KE SHARED HOSTING (cPanel)      ║
+║   PT. Naharani Mandala Niaga                                       ║
+╚════════════════════════════════════════════════════════════════════╝
+
+WEBSITE INI DIJAMIN JALAN DI SHARED HOSTING BIASA.
+Tidak perlu Composer, Node.js, database, atau build step — cukup PHP.
+
+────────────────────────────────────────────────────────────────────
+SYARAT SERVER
+────────────────────────────────────────────────────────────────────
+• PHP 8.0 atau lebih baru  (SANGAT DISARANKAN: PHP 8.3 / 8.4 — versi
+  terbaru yang stabil; website sudah diuji di PHP 8.3)
+• Apache dengan mod_rewrite (bawaan standar cPanel) — untuk sitemap,
+  robots.txt dinamis, keamanan header, dan cache
+• Ekstensi bawaan: mbstring, openssl, session (aktif secara default)
+• Tidak butuh MySQL
+
+────────────────────────────────────────────────────────────────────
+LANGKAH DEPLOY (5 MENIT)
+────────────────────────────────────────────────────────────────────
+1) Masuk cPanel hosting Anda (mis. juraganwebsite.web.id).
+
+2) Buka menu "File Manager" → masuk ke folder public_html/.
+   • Jika website dipasang di domain utama: isi public_html langsung.
+   • Jika di subdomain/folder (mis. nmn.domain.com): buat folder
+     sesuai kebutuhan lalu isi folder itu.
+
+3) Upload file "nmn-corporation.zip" → klik kanan → Extract.
+   Pastikan isi yang terekstrak langsung berupa index.php, folder
+   assets/, includes/, storage/, .htaccess — BUKAN folder cabang
+   ganda (public_html/nmn-corporation/nmn-corporation/).
+
+4) CPanel → "Select PHP Version" (atau "MultiPHP Manager") →
+   pilih PHP 8.3 (atau 8.4 bila tersedia). Aktifkan ekstensi
+   mbstring bila belum aktif.
+
+5) Selesai. Buka domain Anda — halaman beranda harus tampil.
+
+────────────────────────────────────────────────────────────────────
+SETELAH ONLINE — WAJIB DILAKUKAN
+────────────────────────────────────────────────────────────────────
+A. Edit file: includes/config.php
+   • contact.whatsapp   → nomor WA format internasional, contoh:
+                          '6281234567890' (tanpa tanda +)
+   • contact.email      → email penerima notifikasi pesan form,
+                          contoh: 'halo@nmncorporation.id'
+   • contact.phone_display → nomor telepon yang tampil di web
+   Bagian yang dikosongkan otomatis DISSEMBUNYIKAN dari website,
+   jadi tidak ada data palsu yang tampil.
+
+B. Aktifkan HTTPS (bila SSL sudah terpasang, umumnya otomatis via
+   AutoSSL/Let's Encrypt di cPanel):
+   • Buka .htaccess → cari bagian "OPSIONAL" di bagian bawah →
+     hapus tanda "#" pada dua blok RewriteCond/RewriteRule
+     (force HTTPS + redirect www).
+
+C. Uji form kontak: isi form di bagian "Kontak" lalu kirim.
+   • Notifikasi email masuk ke contact.email di config.
+   • Cadangan pesan selalu tersimpan di storage/pesan-TAHUN-BULAN.jsonl
+     (buka lewat File Manager; folder ini diblokir dari akses publik).
+
+D. Uji halaman error: buka domainanda.com/tes-404 → akan muncul
+   halaman 404 futuristik khusus NMN.
+
+────────────────────────────────────────────────────────────────────
+STRUKTUR FILE
+────────────────────────────────────────────────────────────────────
+index.php            Halaman utama (onepager: beranda, layanan, proses,
+                     keunggulan, FAQ, kontak)
+proses-kontak.php    Handler form kontak (validasi + CSRF + anti-spam)
+404.php              Halaman 404 khusus
+sitemap.php          Sitemap XML dinamis (terakses sebagai /sitemap.xml)
+robots.php           Robots.txt dinamis (terakses sebagai /robots.txt)
+includes/config.php  SEMUA konten & pengaturan — edit di sini
+includes/functions.php  Fungsi keamanan & helper
+includes/header.php  Kerangka atas (meta SEO, navigasi, background FX)
+includes/footer.php  Footer + kredit (pusatperizinan.com, digiman.id,
+                     juraganwebsite.web.id) — JANGAN DIHAPUS
+assets/css/style.css Desain futuristik lengkap (satu file)
+assets/js/main.js    Interaksi & animasi ringan (vanilla, ~9 KB)
+assets/img/          Logo, favicon, og-image (hasil branding logo NMN)
+storage/             Pesan pelanggan & rate-limit (privat, diproteksi)
+
+────────────────────────────────────────────────────────────────────
+KEAMANAN YANG SUDAH TERSALT
+────────────────────────────────────────────────────────────────────
+• CSRF token pada form kontak
+• Honeypot anti-bot + rate limit 5 pesan/jam/IP
+• Sanitasi semua input, escaping semua output (anti-XSS)
+• Header keamanan: nosniff, frame SAMEORIGIN, referrer-policy
+• Folder storage/ tidak dapat diakses publik (deny all)
+• Session cookie HttpOnly + SameSite
+• Directory listing dinonaktifkan
+
+────────────────────────────────────────────────────────────────────
+PERFORMA
+────────────────────────────────────────────────────────────────────
+• Tanpa framework & tanpa jQuery — hanya 1 CSS (~32 KB) + 1 JS (~9 KB)
+• GZIP + cache header via .htaccess
+• Animasi murni CSS transform/opacity (GPU) + canvas partikel hemat
+• Otomatis menonaktifkan animasi bagi pengguna
+  prefers-reduced-motion (aksesibilitas)
+• Cache-busting aset otomatis (versi berubah saat file diedit)
+
+────────────────────────────────────────────────────────────────────
+KONTEN — SATU-SATUNYA HAL YANG PERLU ANDA LENGKAPI
+────────────────────────────────────────────────────────────────────
+Data yang belum tersedia sengaja DIBIARKAN KOSONG (bukan dikarang):
+nomor WhatsApp, telepon, email korporat. Isi di includes/config.php
+agar tampil di website. Alamat Head Office, layanan, proses, FAQ,
+dan kredit footer sudah terisi lengkap.
+
+                          — NMN Corporation —
+          Dibangun untuk shared hosting. Siap dipasang hari ini.

@@ -1,0 +1,78 @@
+<?php
+/**
+ * NMN CORPORATION — Handler Form Kontak
+ * POST → validasi → simpan (storage/) + notifikasi email (opsional) → redirect.
+ */
+
+require __DIR__ . '/includes/functions.php';
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Location: /index.php#kontak');
+    exit;
+}
+
+// Anti-bot: honeypot terisi → pura-pura sukses (bot dilempar pulang)
+if (!empty($_POST['website'])) {
+    header('Location: /index.php?status=sukses#kontak');
+    exit;
+}
+
+if (!csrf_check($_POST['csrf'] ?? null)) {
+    header('Location: /index.php?status=gagal#kontak');
+    exit;
+}
+
+if (!rate_limit_ok((int) cfg('form.max_per_ip', 5))) {
+    header('Location: /index.php?status=gagal#kontak');
+    exit;
+}
+
+$nama    = clean_text($_POST['nama'] ?? '', 100);
+$telepon = clean_text($_POST['telepon'] ?? '', 25);
+$email   = filter_var(trim((string) ($_POST['email'] ?? '')), FILTER_VALIDATE_EMAIL) ?: '';
+$layanan = clean_text($_POST['layanan'] ?? '', 120);
+$pesan   = clean_text($_POST['pesan'] ?? '', 2000);
+$ip      = $_SERVER['REMOTE_ADDR'] ?? '';
+$waktu   = date('Y-m-d H:i:s');
+
+// Validasi server-side
+$ok = $nama !== '' && $telepon !== '' && $layanan !== '' && $pesan !== '';
+if (!$ok) {
+    header('Location: /index.php?status=gagal#kontak');
+    exit;
+}
+
+$msg = [
+    'waktu'   => $waktu,
+    'nama'    => $nama,
+    'telepon' => $telepon,
+    'email'   => $email,
+    'layanan' => $layanan,
+    'pesan'   => $pesan,
+    'ip'      => $ip,
+];
+
+$saved = cfg('form.store') ? store_message($msg) : true;
+
+// Notifikasi email ke pemilik situs (bila alamat tujuan sudah diisi di config)
+$mailed = true;
+if (cfg('form.notify') && ($to = cfg('contact.email'))) {
+    $subject = '[NMN Website] Permintaan Konsultasi — ' . $nama;
+    $body    = "Permintaan konsultasi baru dari website NMN Corporation\n\n"
+        . "Waktu   : {$waktu}\n"
+        . "Nama    : {$nama}\n"
+        . "Telepon : {$telepon}\n"
+        . "Email   : " . ($email ?: '-') . "\n"
+        . "Layanan : {$layanan}\n\n"
+        . "Pesan:\n{$pesan}\n\n"
+        . "IP: {$ip}";
+    $headers = implode("\r\n", [
+        'From: NMN Website <no-reply@' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '>',
+        'Content-Type: text/plain; charset=UTF-8',
+        'X-Mailer: PHP/' . phpversion(),
+    ]);
+    $mailed = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
+}
+
+header('Location: /index.php?status=' . (($saved && $mailed) ? 'sukses' : 'gagal') . '#kontak');
+exit;

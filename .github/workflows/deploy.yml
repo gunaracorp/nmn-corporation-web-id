@@ -1,0 +1,51 @@
+name: Deploy ke cPanel
+
+# ═══════════════════════════════════════════════════════════════
+#  AUTO-DEPLOY ala Vercel: setiap push ke branch "main" otomatis
+#  disinkronkan ke shared hosting cPanel Anda melalui FTPS.
+#
+#  Sekali disetel, Anda tidak perlu upload manual lagi —
+#  cukup "git push" dan website berubah dalam 1–2 menit.
+#
+#  WAJIB: isi 4 Secret di GitHub
+#  Settings → Secrets and variables → Actions → New repository secret:
+#    FTP_SERVER    → domain hosting, contoh: server.juraganwebsite.net
+#    FTP_USERNAME  → username FTP cPanel
+#    FTP_PASSWORD  → password FTP cPanel
+#    (opsional) FTP_PORT → default 21
+# ═══════════════════════════════════════════════════════════════
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: {} # tombol "Run workflow" manual di tab Actions
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Sinkronisasi file ke hosting (FTPS)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode terbaru
+        uses: actions/checkout@v4
+
+      - name: Upload ke cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          # Folder tujuan di hosting. Umumnya "/public_html/".
+          # Jika gagal, ganti menjadi path lengkap: /home/USERNAME/public_html/
+          server-dir: /public_html/
+          # File pengembangan tidak perlu ikut ke server:
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/deploy/**
+            PANDUAN-DEPLOY.txt
+            .cpanel.yml

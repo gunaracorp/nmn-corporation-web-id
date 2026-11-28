@@ -1,0 +1,17 @@
+---
+# ═══════════════════════════════════════════════════════════════
+#  cPanel Git Version Control — file deployment bawaan cPanel
+#  Dipakai oleh tombol "Deploy" / "Update from Git" di cPanel.
+#
+#  GANTI "USERNAME" dengan username cPanel Anda
+#  (terlihat di pojok kanan atas cPanel, contoh: /home/nmnuser/).
+# ═══════════════════════════════════════════════════════════════
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/USERNAME/public_html/
+    - /bin/cp index.php proses-kontak.php 404.php robots.php sitemap.php PANDUAN-DEPLOY.txt $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH
+    - /bin/cp -R assets $DEPLOYPATH
+    - /bin/cp -R includes $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATHstorage
+    - /bin/cp storage/.htaccess $DEPLOYPATHstorage/.htaccess
