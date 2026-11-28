@@ -57,8 +57,8 @@ $saved = cfg('form.store') ? store_message($msg) : true;
 // Notifikasi email ke pemilik situs (bila alamat tujuan sudah diisi di config)
 $mailed = true;
 if (cfg('form.notify') && ($to = cfg('contact.email'))) {
-    $subject = '[NMN Website] Permintaan Konsultasi — ' . $nama;
-    $body    = "Permintaan konsultasi baru dari website NMN Corporation\n\n"
+    $subject = '[NMN Website] Permintaan Penawaran — ' . $nama;
+    $body    = "Permintaan penawaran baru dari website PT. Naharani Mandala Niaga\n\n"
         . "Waktu   : {$waktu}\n"
         . "Nama    : {$nama}\n"
         . "Telepon : {$telepon}\n"

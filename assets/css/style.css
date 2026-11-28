@@ -796,3 +796,99 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 .card__brochure:hover { letter-spacing: .04em; }
 .brosur-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; max-width: 100%; }
 .brosur-links .chip-f { max-width: 100%; overflow-wrap: break-word; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v2.0 — PT. Naharani Mandala Niaga: katalog, KBLI, pimpinan
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Brand name di nav (lebih panjang dari v1) ── */
+.nav__name strong { font-size: 15.5px; letter-spacing: .04em; }
+.nav__name small { font-size: 10px; letter-spacing: .14em; }
+.nav__logo { border-radius: 6px; }
+/* teks CTA di nav: .nav__links > a (0,1,1) menimpa .btn--gold (0,1,0) — naikkan spesifisitas */
+.nav__links > a.btn { color: #17120a; }
+@media (max-width: 420px) {
+  .nav__name small { display: none; }
+  .nav__name strong { font-size: 13.5px; }
+}
+
+/* ── Logo orbit hero: proporsi lebar monogram ── */
+.orbit__logo { width: 88%; border-radius: 12px; }
+
+/* ── Katalog produk & jasa ── */
+.kt-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+}
+.kt-card {
+  position: relative; border-radius: 16px;
+  background: linear-gradient(165deg, rgba(14, 28, 56, .65), rgba(10, 20, 40, .45));
+  border: 1px solid var(--line-2);
+  padding: 24px 20px 20px;
+  overflow: hidden;
+  transition: border-color .3s, transform .25s var(--ease), box-shadow .3s;
+}
+.kt-card::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.kt-card:hover { border-color: var(--line); transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .9); }
+.kt-card:hover::after { opacity: 1; }
+.kt-card__icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, rgba(216, 173, 85, .16), rgba(216, 173, 85, .05));
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--gold); margin-bottom: 14px;
+}
+.kt-card__icon svg { width: 24px; height: 24px; }
+.kt-card__title { font-size: 15.5px; margin-bottom: 8px; color: var(--ink); line-height: 1.35; }
+.kt-card__desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+@media (max-width: 1024px) { .kt-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .kt-grid { grid-template-columns: 1fr; } }
+
+/* ── Ruang lingkup KBLI ── */
+.kbli-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.kbli-card {
+  position: relative; border-radius: 16px;
+  background: linear-gradient(165deg, rgba(14, 28, 56, .6), rgba(10, 20, 40, .4));
+  border: 1px solid var(--line-2);
+  padding: 20px 22px 18px;
+  transition: border-color .3s, transform .25s var(--ease);
+}
+.kbli-card:hover { border-color: var(--line); transform: translateY(-3px); }
+.kbli-card__kode {
+  display: block; font-family: var(--font-head); font-weight: 700;
+  font-size: 24px; letter-spacing: .1em; color: var(--gold);
+  text-shadow: 0 0 20px rgba(216, 173, 85, .3);
+}
+.kbli-card__nama { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+.kbli-card__cat {
+  position: absolute; top: 16px; right: 16px;
+  font-family: var(--font-head); font-size: 10px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(216, 173, 85, .4); background: rgba(216, 173, 85, .08);
+  color: var(--gold-2);
+}
+.kbli-card__cat--transportasi { border-color: rgba(154, 167, 194, .4); background: rgba(154, 167, 194, .1); color: var(--ink); }
+.kbli-note {
+  margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px;
+}
+.kbli-note strong { color: var(--gold-2); }
+@media (max-width: 900px)  { .kbli-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .kbli-grid { grid-template-columns: 1fr; } .kbli-card__cat { top: 18px; right: 18px; } }
+
+/* ── Kartu pimpinan (person) ── */
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.person-card { display: flex; flex-direction: column; }
+.person-card__ava {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; margin-bottom: 14px;
+  font-family: var(--font-head); font-weight: 700; font-size: 20px; color: #14100a;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+  box-shadow: 0 0 0 2px rgba(216, 173, 85, .35), 0 10px 26px -10px rgba(216, 173, 85, .5);
+}
+.person-card__jabatan { align-self: flex-start; margin-bottom: 10px; }
+.person-card .card__title { font-size: 17.5px; }

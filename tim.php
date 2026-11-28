@@ -1,23 +1,55 @@
 <?php
 /**
- * NMN CORPORATION — Tim & Bidang Keahlian (Langkah 12 Roadmap)
- * Struktur kompetensi per unit kerja; konten dari includes/content-tim.php.
+ * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v2.0)
+ * Struktur pimpinan dari includes/content-tim.php + unit kompetensi pilar bisnis.
  */
 
 require __DIR__ . '/includes/functions.php';
 
-$tim = require __DIR__ . '/includes/content-tim.php';
+$pimpinan = require __DIR__ . '/includes/content-tim.php';
+
+// Unit kompetensi (struktur kerja pilar bisnis)
+$units = [
+    [
+        'icon'  => 'atk',
+        'unit'  => 'Unit Pengadaan & Perdagangan',
+        'role'  => 'Pengadaan Multi-Kategori',
+        'fokus' => 'Katalog ATK, perlengkapan kantor, elektronik kantor, furniture, dan peralatan teknik — dari permintaan, penawaran, hingga QC sebelum pengiriman.',
+        'skills' => ['Katalog & spesifikasi', 'Quotation resmi', 'QC & serah terima', 'Kemitraan vendor'],
+    ],
+    [
+        'icon'  => 'shirt',
+        'unit'  => 'Unit Konveksi & Tekstil',
+        'role'  => 'Produksi Pakaian Jadi',
+        'fokus' => 'Konsultasi bahan, sampling yang disetujui dulu, produksi per batch dengan QC, hingga distribusi per unit — KBLI 14111 berjalan di sini.',
+        'skills' => ['Pemilihan kain', 'Sampling & mockup', 'Produksi per batch', 'Sablon & bordir'],
+    ],
+    [
+        'icon'  => 'truck',
+        'unit'  => 'Unit Transportasi & Armada',
+        'role'  => 'Angkutan Barang & Rental',
+        'fokus' => 'Jadwal distribusi pengadaan, angkutan barang, serta penyewaan mobil operasional, pickup, dan truk dengan/tanpa pengemudi (KBLI 52311).',
+        'skills' => ['Rute & jadwal', 'Armada terawat', 'Pengemudi berpengalaman', 'Kontrak tertulis'],
+    ],
+    [
+        'icon'  => 'gear',
+        'unit'  => 'Unit Keuangan & Administrasi',
+        'role'  => 'Dokumentasi Siap Audit',
+        'fokus' => 'Keuangan, faktur, penagihan, dan arsip dokumen pengadaan yang tertib — dukungan administrasi untuk klien instansi dan korporasi.',
+        'skills' => ['Faktur & penagihan', 'Arsip pengadaan', 'Laporan berkala', 'Kepatuhan administrasi'],
+    ],
+];
 
 $baseUrl   = '';
-$pageTitle = 'Tim & Bidang Keahlian — NMN Corporation';
-$pageDesc  = 'Struktur kompetensi tim NMN Corporation: unit perizinan berusaha, tata ruang & KKPR, dokumen lingkungan, platform & pengarsipan, GIS, serta manajemen proyek.';
+$pageTitle = 'Pimpinan & Manajemen — PT. Naharani Mandala Niaga';
+$pageDesc  = 'Struktur pimpinan PT. Naharani Mandala Niaga: Komisaris Nani Yuningsih, Direktur Utama Na Hari Andazani, Manager Operasional Ramayandi, dan Manager Keuangan & Admin Yadi Edi Sunandar.';
 $jsonLd    = [
     [
         '@context'        => 'https://schema.org',
         '@type'           => 'BreadcrumbList',
         'itemListElement' => [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => 'https://' . ($_SERVER['HTTP_HOST'] ?? '') . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tim & Keahlian'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Pimpinan & Manajemen'],
         ],
     ],
 ];
@@ -25,21 +57,42 @@ $jsonLd    = [
 require __DIR__ . '/includes/header.php';
 
 $crumbs    = [['label' => 'Beranda', 'href' => 'index.php']];
-$heroTitle = 'Tim: <span class="grad-text">Enam Unit, Satu Meja</span>';
-$heroLead  = 'Perizinan, tata ruang, lingkungan, platform, GIS, dan kendali proyek duduk dalam satu koordinasi — klien Anda tidak berpindah-pindah vendor.';
+$heroTitle = 'Pimpinan &amp; Manajemen: <span class="grad-text">Empat Orang, Satu Arah</span>';
+$heroLead  = 'Komisaris, Direktur Utama, dan manajer yang menjalankan tiga pilar bisnis setiap hari — pengadaan, konveksi, dan transportasi di bawah satu koordinasi.';
 require __DIR__ . '/includes/page-hero.php';
 ?>
 
 <section class="section section--tight">
   <div class="container">
 
-    <p class="note-strip">
-      Halaman ini memperlihatkan <strong>struktur kompetensi</strong> tim kami per unit kerja.
-      Profil personel bernama beserta kualifikasi formal ditambahkan setelah penyusunan data kepegawaian dan persetujuan publikasi.
-    </p>
+    <!-- ── Struktur pimpinan ── -->
+    <div class="people">
+      <?php foreach ($pimpinan as $i => $p): ?>
+        <article class="card person-card" data-reveal style="--d: <?= $i * 70 ?>ms">
+          <div class="card__glow" aria-hidden="true"></div>
+          <span class="person-card__ava" aria-hidden="true"><?= e($p['inisial']) ?></span>
+          <span class="badge badge--gold person-card__jabatan"><?= e($p['jabatan']) ?></span>
+          <h3 class="card__title"><?= e($p['sapaan']) ?></h3>
+          <p class="card__desc"><?= e($p['bio']) ?></p>
+          <ul class="card__points">
+            <?php foreach ($p['fokus'] as $f): ?><li><?= e($f) ?></li><?php endforeach; ?>
+          </ul>
+        </article>
+      <?php endforeach; ?>
+    </div>
+
+    <!-- ── Unit kompetensi ── -->
+    <header class="section__head" style="margin-top: clamp(48px, 7vw, 80px);" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Struktur Kerja</p>
+      <h2 class="section__title">Empat Unit <span class="grad-text">Pengeksekusi Harian</span></h2>
+      <p class="section__lead">
+        Pimpinan memegang arah; unit-unit ini memegang eksekusi harian — setiap pesanan berjalan
+        melalui struktur yang sama, tanpa tugas yang hilang di antara vendor.
+      </p>
+    </header>
 
     <div class="cards cards--team">
-      <?php foreach ($tim as $i => $u): ?>
+      <?php foreach ($units as $i => $u): ?>
         <article class="card team-card" data-reveal style="--d: <?= $i * 60 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
           <span class="card__icon"><?= service_icon($u['icon']) ?></span>
@@ -54,7 +107,7 @@ require __DIR__ . '/includes/page-hero.php';
     </div>
 
     <div class="cta-strip" data-reveal>
-      <p>Enam unit ini bekerja mengikuti satu peta jalan yang sama — mulai dari konsultasi pertama Anda.</p>
+      <p>Empat unit ini bekerja mengikuti satu jadwal yang sama — mulai dari konsultasi pertama Anda.</p>
       <a class="btn btn--gold" href="index.php#kontak">Jadwalkan Konsultasi <span aria-hidden="true">→</span></a>
     </div>
   </div>

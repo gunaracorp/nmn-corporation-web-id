@@ -1,6 +1,6 @@
 <?php
 /**
- * NMN CORPORATION — Testimoni (Langkah 18 Roadmap)
+ * PT. NAHARANI MANDALA NIAGA — Testimoni (v2.0)
  *
  * ⚠ PENTING: Ulasan di bawah adalah CONTOH PENAMPILAN fitur.
  *   WAJIB diganti dengan ulasan KLIEN ASLI yang memberikan izin tertulis.
@@ -16,22 +16,22 @@ return [
     [
         'nama'     => 'Anda? (slot ulasan klien)',
         'perusahaan' => '—',
-        'bidang'   => 'Manufaktur',
-        'isi'      => 'Slot testimoni pertama menunggu ulasan klien yang telah mendampingi dari konsultasi awal hingga izin terbit. Nama dan perusahaan tampil atas izin tertulis.',
+        'bidang'   => 'Pengadaan Kantor',
+        'isi'      => 'Slot testimoni pertama menunggu ulasan klien pengadaan yang telah dilayani dari konsultasi kebutuhan hingga serah terima barang. Nama dan perusahaan tampil atas izin tertulis.',
         'contoh'   => true,
     ],
     [
         'nama'     => 'Slot Ulasan 2',
         'perusahaan' => '—',
-        'bidang'   => 'Logistik & Pergudangan',
-        'isi'      => 'Slot kedua untuk klien layanan dokumen lingkungan (SPPL/UKL-UPL) yang menilai kecepatan dan kejelasan komunikasi tim.',
+        'bidang'   => 'Konveksi & Seragam',
+        'isi'      => 'Slot kedua untuk klien konveksi yang menilai kejelasan alur sampling, konsistensi mutu produksi, dan kerapian distribusi seragam per unit.',
         'contoh'   => true,
     ],
     [
         'nama'     => 'Slot Ulasan 3',
         'perusahaan' => '—',
-        'bidang'   => 'Industri Pengolahan',
-        'isi'      => 'Slot ketiga untuk klien layanan AMDALNET & GIS yang merasakan berkas lolos verifikasi pada pengunggahan pertama.',
+        'bidang'   => 'Logistik & Rental',
+        'isi'      => 'Slot ketiga untuk klien layanan angkutan barang dan rental kendaraan yang merasakan jadwal distribusi terencana dan ketentuan kontrak yang transparan.',
         'contoh'   => true,
     ],
 ];

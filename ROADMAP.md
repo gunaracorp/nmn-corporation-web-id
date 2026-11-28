@@ -1,7 +1,7 @@
 # Roadmap 99 Langkah — Ringkasan Publik
 
-> Peta penyempurnaan website NMN Corporation menjadi **super aplikasi** perizinan,
-> tata ruang & lingkungan — **33 siklus upgrade, setiap 3 hari (± 99 hari kalender)**.
+> Peta penyempurnaan website PT. Naharani Mandala Niaga menjadi **super aplikasi** pengadaan, konveksi & transportasi,
+> logistik — **33 siklus upgrade, setiap 3 hari (± 99 hari kalender)**.
 > Dokumen lengkap (detail tiap langkah, KPI, effort, risiko): `Roadmap-99-Langkah-NMN-Corporation.docx`
 
 | Fase | Langkah | Siklus | Fokus Utama |

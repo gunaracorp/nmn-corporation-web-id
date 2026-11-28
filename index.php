@@ -1,16 +1,16 @@
 <?php
 /**
- * NMN CORPORATION — Halaman Utama (onepager futuristik)
+ * PT. NAHARANI MANDALA NIAGA — Halaman Utama v2.0 (onepager futuristik)
  * Shared hosting friendly: PHP 8.0+ tanpa dependency eksternal.
  */
 
 require __DIR__ . '/includes/functions.php';
 
 // Status form (POST-Redirect-GET)
-$statusMap = ['sukses' => 'Pesan Anda berhasil terkirim. Tim kami akan menghubungi Anda segera — komitmen respons ≤ 1×24 jam kerja.', 'gagal' => 'Maaf, pengiriman gagal. Silakan coba lagi atau hubungi kami melalui kontak di samping.'];
+$statusMap = ['sukses' => 'Permintaan Anda berhasil terkirim. Tim kami akan menghubungi Anda segera — komitmen respons ≤ 1×24 jam kerja.', 'gagal' => 'Maaf, pengiriman gagal. Silakan coba lagi atau hubungi kami melalui kontak di samping.'];
 $formStatus = $statusMap[$_GET['status'] ?? ''] ?? null;
 
-$pageTitle = cfg('brand.name') . ' — Perizinan, Tata Ruang & Lingkungan';
+$pageTitle = cfg('brand.name') . ' — Pengadaan, Konveksi & Logistik';
 $pageDesc  = (string) cfg('brand.description');
 $isHome    = true;
 
@@ -19,7 +19,7 @@ $blogPrev = require __DIR__ . '/includes/content-blog.php';
 usort($blogPrev, fn(array $x, array $y): int => strcmp($y['date'], $x['date']));
 $blogPrev = array_slice($blogPrev, 0, 3);
 
-// Data terstruktur FAQPage + Layanan (Langkah 16 Roadmap — SEO)
+// Data terstruktur FAQPage + Layanan (SEO)
 $faqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => []];
 foreach (cfg('faq', []) as $f) {
     $faqLd['mainEntity'][] = [
@@ -58,28 +58,28 @@ require __DIR__ . '/includes/header.php';
       </p>
 
       <h1 class="hero__title">
-        Legalitas Bisnis<br>
-        <span class="grad-text">Berskala Nasional</span>,<br>
-        Dimulai dari Sini<span class="cursor">_</span>
+        Pengadaan, Konveksi<br>
+        &amp; Logistik Bisnis Anda,<br>
+        <span class="grad-text">Selesai di Satu Pintu</span><span class="cursor">_</span>
       </h1>
 
       <p class="hero__lead">
-        NMN Corporation mengintegrasikan
-        <span class="rotator" data-words='["perizinan berusaha","kesesuaian tata ruang","dokumen lingkungan","pemetaan GIS","kepatuhan usaha"]'>
-          <span class="rotator__word">perizinan berusaha</span>
+        PT. Naharani Mandala Niaga mengintegrasikan
+        <span class="rotator" data-words='["pengadaan ATK & perlengkapan kantor","peralatan teknik & safety","seragam & konveksi kustom","souvenir & merchandise","angkutan barang & distribusi","rental kendaraan & armada"]'>
+          <span class="rotator__word">pengadaan ATK & perlengkapan kantor</span>
         </span>
-        ke dalam satu alur kerja yang presisi — dari NIB di OSS-RBA hingga shapefile tapak di AMDALNET.
+        ke dalam satu alur kerja — dari daftar kebutuhan Anda hingga barang diterima di lokasi.
       </p>
 
       <div class="hero__cta">
-        <a class="btn btn--gold" href="#kontak">Konsultasi Gratis <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#layanan">Jelajahi Layanan</a>
+        <a class="btn btn--gold" href="#kontak">Minta Penawaran <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#layanan">Jelajahi Pilar Bisnis</a>
       </div>
 
       <ul class="hero__trust">
-        <li><strong>Presisi</strong> data koordinat &amp; tapak</li>
-        <li><strong>Tertib</strong> sesuai regulasi terkini</li>
-        <li><strong>Transparan</strong> status terpantau</li>
+        <li><strong>Lengkap</strong> lintas kategori pengadaan</li>
+        <li><strong>Tertib</strong> dokumentasi siap audit</li>
+        <li><strong>Tepat</strong> jadwal yang bisa diandalkan</li>
       </ul>
     </div>
 
@@ -88,18 +88,18 @@ require __DIR__ . '/includes/header.php';
         <div class="orbit orbit--1"></div>
         <div class="orbit orbit--2"></div>
         <div class="orbit__core">
-          <img src="/assets/img/logo-chip.png" alt="" width="220" height="176" class="orbit__logo">
+          <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="" width="220" height="116" class="orbit__logo">
         </div>
-        <span class="chip chip--a">NIB · OSS-RBA</span>
-        <span class="chip chip--b">SHP · WGS 84</span>
-        <span class="chip chip--c">SPPL / AMDAL</span>
-        <span class="chip chip--d">RTRW / RDTR</span>
+        <span class="chip chip--a">KBLI 46902</span>
+        <span class="chip chip--b">KBLI 14111</span>
+        <span class="chip chip--c">KBLI 52311</span>
+        <span class="chip chip--d">B2B · Instansi · Swasta</span>
         <div class="scanline"></div>
       </div>
     </div>
   </div>
 
-  <a class="hero__scroll" href="#layanan" aria-label="Gulir ke layanan">
+  <a class="hero__scroll" href="#layanan" aria-label="Gulir ke pilar bisnis">
     <span></span>SCROLL
   </a>
 </section>
@@ -108,20 +108,21 @@ require __DIR__ . '/includes/header.php';
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
     <?php for ($i = 0; $i < 2; $i++): ?>
-      <span>NIB</span><i>✦</i><span>OSS-RBA</span><i>✦</i><span>SPPL</span><i>✦</i><span>UKL-UPL</span><i>✦</i><span>AMDAL</span><i>✦</i><span>AMDALNET</span><i>✦</i><span>RTRW</span><i>✦</i><span>RDTR</span><i>✦</i><span>WGS 84</span><i>✦</i><span>SHAPEFILE</span><i>✦</i><span>TATA RUANG</span><i>✦</i><span>GIS</span><i>✦</i>
+      <span>ATK</span><i>✦</i><span>KONVEKSI</span><i>✦</i><span>SERAGAM KERJA</span><i>✦</i><span>PERKAKAS</span><i>✦</i><span>POWER TOOLS</span><i>✦</i><span>SAFETY</span><i>✦</i><span>KAIN TEKSTIL</span><i>✦</i><span>SOUVENIR</span><i>✦</i><span>ANGKUTAN BARANG</span><i>✦</i><span>RENTAL TRUK</span><i>✦</i><span>PENGADAAN</span><i>✦</i><span>DISTRIBUSI</span><i>✦</i>
     <?php endfor; ?>
   </div>
 </div>
 
-<!-- ══════════════ LAYANAN ══════════════ -->
+<!-- ══════════════ PILAR BISNIS / LAYANAN ══════════════ -->
 <section class="section" id="layanan">
   <div class="container">
     <header class="section__head" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__dot"></span>Layanan Kami</p>
-      <h2 class="section__title">Enam Pilar <span class="grad-text">Kepatuhan Usaha</span></h2>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Pilar Bisnis Kami</p>
+      <h2 class="section__title">Enam Layanan di Balik <span class="grad-text">Tiga Pilar</span></h2>
       <p class="section__lead">
-        Setiap layanan saling terhubung: tata ruang menentukan jalur perizinan, perizinan menentukan dokumen lingkungan,
-        dan seluruhnya membutuhkan data pemetaan yang presisi.
+        Setiap layanan dapat dipesan terpisah — tetapi paling kuat digabung: pengadaan barang diantar
+        angkutan kami ke lokasi Anda, seragam diproduksi lalu didistribusikan per unit, armada ditambah
+        saat operasional memuncak.
       </p>
     </header>
 
@@ -147,15 +148,43 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- ══════════════ KATALOG PRODUK & JASA ══════════════ -->
+<section class="section section--alt" id="katalog">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Katalog</p>
+      <h2 class="section__title">Delapan Kategori <span class="grad-text">Produk &amp; Jasa</span></h2>
+      <p class="section__lead">
+        Dari kertas A4 sampai truk dengan pengemudi — katalog kami menjangkau hampir semua kebutuhan
+        operasional harian perusahaan Anda.
+      </p>
+    </header>
+
+    <div class="kt-grid">
+      <?php foreach (cfg('katalog', []) as $i => $k): ?>
+        <div class="kt-card" data-reveal style="--d: <?= $i * 55 ?>ms">
+          <span class="kt-card__icon"><?= service_icon($k['icon']) ?></span>
+          <h3 class="kt-card__title"><?= e($k['title']) ?></h3>
+          <p class="kt-card__desc"><?= e($k['desc']) ?></p>
+        </div>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="section__more">
+      <a class="btn btn--ghost" href="#kontak">Minta Katalog Lengkap</a>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════ PROSES ══════════════ -->
-<section class="section section--alt" id="proses">
+<section class="section" id="proses">
   <div class="container">
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Alur Kerja</p>
       <h2 class="section__title">Lima Tahap <span class="grad-text">Terstandar</span></h2>
       <p class="section__lead">
-        Proses yang sama ketatnya untuk usaha kecil maupun korporasi — karena satu berkas yang keliru
-        dapat menunda seluruh rencana bisnis Anda.
+        Proses yang sama ketatnya untuk pesanan kecil maupun kontrak besar — karena satu serah terima
+        yang kacau dapat mengganggu operasional Anda selama berhari-hari.
       </p>
     </header>
 
@@ -174,14 +203,14 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ══════════════ KEUNGGULAN + STATISTIK ══════════════ -->
-<section class="section" id="keunggulan">
+<section class="section section--alt" id="keunggulan">
   <div class="container">
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Mengapa NMN</p>
-      <h2 class="section__title">Didampingi, <span class="grad-text">Bukan Dibiarkan</span></h2>
+      <h2 class="section__title">Didampingi, <span class="grad-text">Bukan Ditinggalkan</span></h2>
       <p class="section__lead">
-        Banyak dokumen berakhir mangkrak karena diajukan tanpa verifikasi. Kami menutup celah itu dengan
-        pemeriksaan silang sebelum berkas menyentuh sistem resmi.
+        Banyak pengadaan berakhir ribet karena pecah ke banyak vendor yang saling menunggu. Kami menutup
+        celah itu dengan satu kanal komunikasi dan satu jadwal untuk semua.
       </p>
     </header>
 
@@ -190,23 +219,23 @@ require __DIR__ . '/includes/header.php';
         <ul class="features">
           <li class="feature">
             <span class="feature__check">✓</span>
-            <div><h3>Verifikasi Silang Data</h3>
-            <p>Koordinat, tapak, dan atribut shapefile diperiksa berlapis sebelum pengunggahan — memangkas risiko penolakan di AMDALNET maupun instansi teknis.</p></div>
+            <div><h3>Satu Order, Banyak Kategori</h3>
+            <p>ATK, peralatan teknik, konveksi, dan logistik berjalan dalam satu PO — Anda tidak menagih lima vendor lima kali.</p></div>
           </li>
           <li class="feature">
             <span class="feature__check">✓</span>
-            <div><h3>Satu Alur, Banyak Platform</h3>
-            <p>OSS-RBA, AMDALNET, dan permohonan tata ruang dijalankan dalam satu peta jalan yang urut — Anda selalu tahu posisi berkas saat ini.</p></div>
+            <div><h3>Dokumentasi Siap Audit</h3>
+            <p>Quotation, surat jalan, faktur, dan berita acara serah terima lengkap — aman untuk instansi pemerintah maupun audit internal korporasi.</p></div>
           </li>
           <li class="feature">
             <span class="feature__check">✓</span>
-            <div><h3>Tim Multidisiplin</h3>
-            <p>Perizinan, tata ruang, lingkungan, dan GIS berada dalam satu tim inti — tanpa komunikasi berpindah-pindah vendor.</p></div>
+            <div><h3>Harga Mitra Langsung</h3>
+            <p>Konsolidasi volume lintas kategori memberi daya tawar yang tidak dimiliki pembelian satu-per-satu.</p></div>
           </li>
           <li class="feature">
             <span class="feature__check">✓</span>
-            <div><h3>Kepatuhan Jangka Panjang</h3>
-            <p>Pekerjaan tidak berhenti saat izin terbit: kewajiban berkala dan perubahan regulasi kami pantau untuk Anda.</p></div>
+            <div><h3>Alur yang Bisa Diprediksi</h3>
+            <p>Jadwal terencana, konfirmasi sebelum kirim, dan evaluasi berkala — operasional Anda tidak disurprise.</p></div>
           </li>
         </ul>
       </div>
@@ -221,17 +250,46 @@ require __DIR__ . '/includes/header.php';
           <?php endforeach; ?>
         </div>
         <div class="quote">
-          <p>&ldquo;Tertib administrasi bukan biaya — ia adalah izin untuk tumbuh tanpa gangguan.&rdquo;</p>
-          <span>— Prinsip Kerja NMN Corporation</span>
+          <p>&ldquo;Pengadaan yang tertib bukan biaya — ia adalah waktu operasional yang tidak hilang.&rdquo;</p>
+          <span>— Prinsip Kerja <?= e(cfg('brand.legal')) ?></span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ══════════════ RUANG LINGKUP KBLI ══════════════ -->
+<section class="section" id="legalitas">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Legalitas &amp; Ruang Lingkup</p>
+      <h2 class="section__title">Sembilan KBLI, <span class="grad-text">Fondasi yang Tertulis</span></h2>
+      <p class="section__lead">
+        Ruang lingkup usaha kami tercatat resmi dalam dokumen pendirian perusahaan — fondasi legal yang
+        menenangkan instansi, perbankan, dan mitra yang bekerja dengan kami.
+      </p>
+    </header>
+
+    <div class="kbli-grid">
+      <?php foreach (cfg('kbli', []) as $i => $k): ?>
+        <div class="kbli-card" data-reveal style="--d: <?= $i * 40 ?>ms">
+          <span class="kbli-card__cat kbli-card__cat--<?= e(mb_strtolower($k['cat'])) ?>"><?= e($k['cat']) ?></span>
+          <span class="kbli-card__kode"><?= e($k['kode']) ?></span>
+          <p class="kbli-card__nama"><?= e($k['nama']) ?></p>
+        </div>
+      <?php endforeach; ?>
+    </div>
+
+    <p class="kbli-note" data-reveal>
+      Klasifikasi mengikuti <strong>KBLI 2020</strong> pada dokumen pendirian perusahaan — dapat diverifikasi
+      melalui salinan dokumen legal yang kami berikan saat proses kerja sama.
+    </p>
+  </div>
+</section>
+
 <!-- ══════════════ TESTIMONI ══════════════ -->
 <?php $testimoni = require __DIR__ . '/includes/content-testimoni.php'; ?>
-<section class="section" id="testimoni">
+<section class="section section--alt" id="testimoni">
   <div class="container">
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Kata Klien</p>
@@ -266,7 +324,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ══════════════ FAQ ══════════════ -->
-<section class="section section--alt" id="faq">
+<section class="section" id="faq">
   <div class="container container--narrow">
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Tanya Jawab</p>
@@ -285,13 +343,13 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ══════════════ BLOG PREVIEW ══════════════ -->
-<section class="section" id="blog">
+<section class="section section--alt" id="blog">
   <div class="container">
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Insight &amp; Panduan</p>
       <h2 class="section__title">Blog <span class="grad-text">Terbaru</span></h2>
       <p class="section__lead">
-        Panduan praktis perizinan, tata ruang, dan dokumen lingkungan — ditulis dari lapangan, bukan dari daftar isi.
+        Panduan praktis pengadaan, konveksi, dan logistik — ditulis dari lapangan, bukan dari daftar isi.
       </p>
     </header>
 
@@ -325,7 +383,7 @@ require __DIR__ . '/includes/header.php';
     <header class="section__head" data-reveal>
       <p class="eyebrow"><span class="eyebrow__dot"></span>Hubungi Kami</p>
       <h2 class="section__title">Mulai dari <span class="grad-text">Konsultasi Gratis</span></h2>
-      <p class="section__lead">Ceritakan rencana usaha dan lokasi Anda — kami petakan jalur perizinannya, tanpa biaya awal.</p>
+      <p class="section__lead">Ceritakan kebutuhan pengadaan, konveksi, atau transportasi Anda — penawaran resmi mengikuti maksimal 1×24 jam kerja.</p>
     </header>
 
     <div class="contact">
@@ -350,7 +408,7 @@ require __DIR__ . '/includes/header.php';
             <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode((string) cfg('contact.maps_query', '')) ?>" target="_blank" rel="noopener">Lihat Peta ↗</a>
           </div>
 
-          <p class="contact__note">Layanan lingkup nasional · Kunjungan lokasi dapat dijadwalkan.</p>
+          <p class="contact__note">Melayani instansi pemerintah, korporasi &amp; UMKM · Pengiriman dapat dijadwalkan.</p>
         </div>
       </aside>
 
@@ -379,7 +437,7 @@ require __DIR__ . '/includes/header.php';
         </label>
 
         <label class="field">
-          <span>Layanan yang Dibutuhkan <b>*</b></span>
+          <span>Pilar Bisnis yang Dibutuhkan <b>*</b></span>
           <select name="layanan" required>
             <option value="" disabled selected>Pilih layanan…</option>
             <?php foreach (cfg('services', []) as $s): ?>
@@ -390,14 +448,14 @@ require __DIR__ . '/includes/header.php';
         </label>
 
         <label class="field">
-          <span>Ceritakan Proyek / Lokasi Anda <b>*</b></span>
-          <textarea name="pesan" required maxlength="2000" rows="5" placeholder="Contoh: Saya akan membangun gudang di Cimahi, lahan seluas 2.000 m², status HGB…"></textarea>
+          <span>Ceritakan Kebutuhan Anda <b>*</b></span>
+          <textarea name="pesan" required maxlength="2000" rows="5" placeholder="Contoh: Kami butuh 250 pcs seragam kerja bordir logo untuk tim lapangan, distribusi per unit…"></textarea>
         </label>
 
         <button class="btn btn--gold btn--block" type="submit" id="submitBtn">
-          Kirim Permintaan Konsultasi <span aria-hidden="true">→</span>
+          Kirim Permintaan Penawaran <span aria-hidden="true">→</span>
         </button>
-        <p class="contact__privacy">Data Anda digunakan hanya untuk keperluan konsultasi dan tidak dibagikan ke pihak lain.</p>
+        <p class="contact__privacy">Data Anda digunakan hanya untuk keperluan penawaran dan tidak dibagikan ke pihak lain.</p>
       </form>
     </div>
   </div>

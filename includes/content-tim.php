@@ -1,10 +1,15 @@
 <?php
 /**
- * NMN CORPORATION — Tim & Bidang Keahlian (Langkah 12 Roadmap)
+ * PT. NAHARANI MANDALA NIAGA — Struktur Pimpinan & Manajemen (v2.0)
  *
- * Menampilkan STRUKTUR KOMPETENSI tim per bidang (bukan profil personel
- * bernama — profil personel berikut foto ditambahkan setelah data dan
- * persetujuan publikasi tersedia). Satu bidang = satu unit kerja nyata.
+ * Data sesuai susunan calon pendiri yang ditetapkan perusahaan:
+ *   Komisaris            : Mrs. Nani Yuningsih
+ *   Direktur Utama       : Ms. Na Hari Andazani
+ *   Manager Operasional  : Mr. Ramayandi
+ *   Manager Keuangan & Admin : Mr. Yadi Edi Sunandar
+ *
+ * Struktur array: 'nama', 'jabatan', 'inisial' (avatar), 'bio', 'fokus' (poin).
+ * Foto personel dapat ditambahkan kemudian (key 'foto' => path) tanpa ubah markup.
  */
 
 declare(strict_types=1);
@@ -12,45 +17,35 @@ declare(strict_types=1);
 return [
 
     [
-        'icon'   => 'license',
-        'unit'   => 'Unit Perizinan Berusaha',
-        'role'   => 'Konsultan Perizinan',
-        'fokus'  => 'Legalitas dasar dan turunan usaha pada OSS-RBA: NIB, persyaratan dasar, izin & persetujuan sektoral hingga terbit.',
-        'skills' => ['NIB & profil OSS', 'Pemilihan KBLI', 'Izin sektoral', 'Konsolidasi legalitas'],
+        'nama'    => 'Nani Yuningsih',
+        'sapaan'  => 'Mrs. Nani Yuningsih',
+        'jabatan' => 'Komisaris',
+        'inisial' => 'NY',
+        'bio'     => 'Mengawal arah strategis dan tata kelola perusahaan — memastikan setiap langkah pengadaan, produksi, dan ekspansi berjalan di atas fondasi yang sehat dan tertib.',
+        'fokus'   => ['Pengawasan strategis', 'Tata kelola & kepatuhan', 'Pengendalian risiko'],
     ],
     [
-        'icon'   => 'map',
-        'unit'   => 'Unit Tata Ruang & KKPR',
-        'role'   => 'Analis Tata Ruang',
-        'fokus'  => 'Verifikasi titik dan tapak terhadap RTRW/RDTR, konfirmasi KKPR, serta kajian kesesuaian kegiatan pemanfaatan ruang.',
-        'skills' => ['Analisis RDTR/RTRW', 'Konfirmasi KKPR', 'Kajian kesesuaian', 'Peta zonasi'],
+        'nama'    => 'Na Hari Andazani',
+        'sapaan'  => 'Ms. Na Hari Andazani',
+        'jabatan' => 'Direktur Utama',
+        'inisial' => 'NA',
+        'bio'     => 'Memimpin keseluruhan operasi perusahaan — dari visi perdagangan besar dan konveksi hingga kemitraan dengan instansi pemerintah dan korporasi swasta.',
+        'fokus'   => ['Kepemimpinan eksekutif', 'Kemitraan & pengembangan bisnis', 'Arah pilar bisnis'],
     ],
     [
-        'icon'   => 'leaf',
-        'unit'   => 'Unit Dokumen Lingkungan',
-        'role'   => 'Penyusun Dokumen Lingkungan',
-        'fokus'  => 'Penetapan jalur dan penyusunan SPPL, UKL-UPL, hingga AMDAL — beserta pengawalan Persetujuan Lingkungan sampai terbit.',
-        'skills' => ['Kategorisasi risiko', 'SPPL · UKL-UPL', 'Koordinasi AMDAL', 'Persetujuan Lingkungan'],
+        'nama'    => 'Ramayandi',
+        'sapaan'  => 'Mr. Ramayandi',
+        'jabatan' => 'Manager Operasional',
+        'inisial' => 'RM',
+        'bio'     => 'Menjaga mesin operasional tetap berputar: pengadaan multi-kategori, lini konveksi, jadwal angkutan barang, dan kesiapan armada rental setiap hari.',
+        'fokus'   => ['Pengadaan & katalog', 'Produksi konveksi', 'Armada & distribusi'],
     ],
     [
-        'icon'   => 'cloud',
-        'unit'   => 'Unit Platform & Pengarsipan',
-        'role'   => 'Pengelola Berkas Platform',
-        'fokus'  => 'Pengunggahan, perbaikan format, dan tindak lanjut status berkas pada platform resmi (AMDALNET) serta penyeragaman arsip digital.',
-        'skills' => ['AMDALNET', 'Penyeragaman berkas', 'Tindak lanjut status', 'Arsip digital'],
-    ],
-    [
-        'icon'   => 'pin',
-        'unit'   => 'Unit GIS & Pemetaan',
-        'role'   => 'Petugas GIS',
-        'fokus'  => 'Pembuatan shapefile titik/poligon WGS 84, atribut tapak, dan peta referensi berformat baku untuk kebutuhan platform maupun instansi.',
-        'skills' => ['Shapefile WGS 84', 'Peta referensi', 'Validasi geometri', 'Data atribut tapak'],
-    ],
-    [
-        'icon'   => 'chart',
-        'unit'   => 'Unit Manajemen Proyek',
-        'role'   => 'Project Controller',
-        'fokus'  => 'Penghubung tunggal klien: peta jalan perizinan, tenggat, dan monitoring kewajiban berkala — satu laporan untuk semua unit.',
-        'skills' => ['Peta jalan perizinan', 'Kendali tenggat', 'Laporan tunggal', 'Monitoring kewajiban'],
+        'nama'    => 'Yadi Edi Sunandar',
+        'sapaan'  => 'Mr. Yadi Edi Sunandar',
+        'jabatan' => 'Manager Keuangan & Admin',
+        'inisial' => 'YE',
+        'bio'     => 'Menjaga keuangan dan administrasi perusahaan presisi: quotation yang akurat, penagihan tertib, serta dokumentasi transaksi yang siap audit kapan pun.',
+        'fokus'   => ['Keuangan & penagihan', 'Administrasi & dokumentasi', 'Administrasi pengadaan'],
     ],
 ];

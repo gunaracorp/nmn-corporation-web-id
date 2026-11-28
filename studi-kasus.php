@@ -10,8 +10,8 @@ $kasus    = require __DIR__ . '/includes/content-studi-kasus.php';
 $adaContoh = (bool) array_filter($kasus, fn(array $k): bool => !empty($k['contoh']));
 
 $baseUrl   = '';
-$pageTitle = 'Studi Kasus — NMN Corporation';
-$pageDesc  = 'Alur kerja perizinan yang kami jalankan dari verifikasi tata ruang hingga Persetujuan Lingkungan terbit — dengan format dokumentasi terstruktur per jenis kegiatan.';
+$pageTitle = 'Studi Kasus — PT. Naharani Mandala Niaga';
+$pageDesc  = 'Alur kerja pengadaan, konveksi, dan transportasi yang kami jalankan — dari konsultasi kebutuhan hingga serah terima terdokumentasi, dengan format kasus per pilar bisnis.';
 $jsonLd    = [
     [
         '@context'        => 'https://schema.org',
@@ -27,7 +27,7 @@ require __DIR__ . '/includes/header.php';
 
 $crumbs    = [['label' => 'Beranda', 'href' => 'index.php']];
 $heroTitle = 'Studi Kasus: <span class="grad-text">Alur yang Terbukti</span>';
-$heroLead  = 'Setiap penanganan berjalan pada alur yang sama ketatnya — verifikasi, penyusunan, pengajuan, hingga terbit. Berikut pola pengerjaannya per jenis kegiatan.';
+$heroLead  = 'Setiap pesanan berjalan pada alur yang sama ketatnya — konsultasi, penawaran, eksekusi, QC, serah terima. Berikut pola pengerjaannya per jenis kebutuhan.';
 require __DIR__ . '/includes/page-hero.php';
 ?>
 
@@ -83,7 +83,7 @@ require __DIR__ . '/includes/page-hero.php';
     </div>
 
     <div class="cta-strip" data-reveal>
-      <p>Proyek Anda menyerupai salah satu pola di atas — atau lebih rumit? Peta jalurnya gratis di konsultasi awal.</p>
+      <p>Kebutuhan Anda menyerupai salah satu pola di atas — atau lebih kompleks? Peta alurnya gratis di konsultasi awal.</p>
       <a class="btn btn--gold" href="index.php#kontak">Konsultasi Gratis <span aria-hidden="true">→</span></a>
     </div>
   </div>

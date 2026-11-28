@@ -23,8 +23,8 @@ if ($kat !== '') {
 }
 
 $baseUrl   = '';
-$pageTitle = 'Blog & Panduan — NMN Corporation';
-$pageDesc  = 'Panduan perizinan berusaha (NIB, OSS-RBA), dokumen lingkungan (SPPL, UKL-UPL, AMDAL), tata ruang (KKPR), serta tips berkas AMDALNET — dari praktisi lapangan.';
+$pageTitle = 'Blog & Panduan — PT. Naharani Mandala Niaga';
+$pageDesc  = 'Panduan praktis pengadaan barang dan ATK, konveksi dan seragam kerja, angkutan barang dan rental kendaraan, serta legalitas usaha (KBLI) — ditulis dari lapangan.';
 $jsonLd    = [
     [
         '@context'   => 'https://schema.org',
@@ -37,13 +37,17 @@ $jsonLd    = [
     [
         '@context' => 'https://schema.org',
         '@type'    => 'Blog',
-        'name'     => 'Blog & Panduan NMN Corporation',
+        'name'     => 'Blog & Panduan PT. Naharani Mandala Niaga',
         'url'      => 'https://' . ($_SERVER['HTTP_HOST'] ?? '') . '/blog.php',
         'inLanguage' => 'id-ID',
     ],
 ];
 
 require __DIR__ . '/includes/header.php';
+
+$crumbs    = [['label' => 'Beranda', 'href' => 'index.php']];
+$heroTitle = 'Blog &amp; Panduan: <span class="grad-text">Ilmu dari Lapangan</span>';
+$heroLead  = 'Panduan praktis pengadaan, konveksi, dan logistik — ditulis dari pengalaman melayani klien, bukan dari daftar isi.';
 require __DIR__ . '/includes/page-hero.php';
 ?>
 

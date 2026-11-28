@@ -1,4 +1,48 @@
-# Changelog — Website NMN Corporation
+# Changelog — Website PT. Naharani Mandala Niaga
+
+## v2.0.0 — Rebranding Penuh: Trading, Konveksi & Transportasi (Fase C)
+Tanggal: 28 November 2026
+
+### Diubah (rebranding identitas)
+- **Identitas situs** menjadi **PT. Naharani Mandala Niaga** dengan posisi jelas:
+  *pengadaan, konveksi & logistik* — menggantikan konten konsultan perizinan v1.1.
+- **Aset brand diregenerasi dari logo resmi baru** (monogram NMN navy–gold):
+  `logo-chip.png` varian latar gelap (huruf navy → putih), `logo-full.png` /
+  `logo-transparent.png` warna asli transparan, `favicon.png` + `favicon-192.png`
+  (kartu putih rounded), dan `og-image.jpg` baru (kartu putih + tagline).
+  Seluruh `<img>` kini memakai `asset()` (cache-busting).
+- **Pilar bisnis baru (6 layanan)**: Pengadaan ATK & Perlengkapan Kantor, Peralatan
+  Teknik & Safety, Konveksi/Seragam/Tekstil, Souvenir & Merchandise, Angkutan Barang
+  & Distribusi, Rental Kendaraan — data-driven dari `config.php`.
+- **Ruang Lingkup KBLI resmi** — seksi `#legalitas` di beranda menampilkan 9 kode
+  KBLI (KBLI 2020) sesuai dokumen pendirian: 46902, 46100, 14111, 46411, 46412,
+  46413, 46414, 46415, 52311 (judul 46411/46412 terverifikasi via OSS/KBLI).
+- **Seksi Katalog baru** (`#katalog`) — 8 kategori produk & jasa dengan ikon SVG baru
+  (`atk`, `desk`, `broom`, `gift`, `tools`, `gear`, `shirt`, `truck`, `car`).
+- **Alur proses** diganti menjadi 5 tahap pengadaan (konsultasi → quotation →
+  PO/eksekusi → QC & serah terima → kemitraan).
+- **Blog ditulis ulang** — 4 artikel baru sesuai bisnis: memilih KBLI perdagangan &
+  konveksi (merujuk 9 KBLI resmi), pengelolaan pengadaan ATK (instansi & korporasi),
+  seragam kerja dari kain sampai produksi, checklist memilih partner angkutan/rental.
+- **Halaman Tim** menjadi **Pimpinan & Manajemen** — struktur asli perusahaan:
+  Komisaris Nani Yuningsih, Direktur Utama Na Hari Andazani, Manager Operasional
+  Ramayandi, Manager Keuangan & Admin Yadi Edi Sunandar + 4 unit kompetensi.
+- **Studi kasus, portofolio, testimoni** ditulis ulang sesuai pilar baru
+  (flag "Contoh Alur"/"Ulasan Contoh" tetap dipertahankan — tanpa klaim fiktif).
+- **Brosur PDF diganti total**: 6 brosur perizinan → **4 brosur bisnis** 1 halaman
+  (720px, `@page size` tepat, vektor navy-gold) di `assets/brosur/`.
+- JSON-LD `knowsAbout` & badge footer disesuaikan; footer copyright tidak lagi
+  redundan; judul/deskripsi SEO seluruh halaman diperbarui.
+
+### Diperbaiki
+- **Warna CTA nav** — `.nav__links > a` (spesifisitas 0,1,1) menimpa `.btn--gold`;
+  ditambah `.nav__links > a.btn { color:#17120a }` sehingga teks kontras di atas emas.
+- **Hero blog** — `blog.php` memanggil page-hero tanpa variabel sehingga filter
+  kategori tertutup nav fixed; kini hero breadcrumb+judul tampil.
+- **Chip logo** — padding crop 8% menyeret separuh atas wordmark ke gambar;
+  dikoreksi ke 1,5% agar chip hanya monogram.
+- **Brosur 2 halaman** — Chrome memakai kertas A4 default; kini `@page size`
+  per brosur menghasilkan tepat 1 halaman.
 
 ## v1.1.0 — Fase B: Konten & Kredibilitas (Langkah 10–18, Siklus S-4–S-6)
 Tanggal: 28 November 2026

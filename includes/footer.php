@@ -6,18 +6,18 @@
 
     <div class="footer__brand">
       <a class="nav__brand" href="#beranda">
-        <img src="/assets/img/logo-chip.png" alt="Logo NMN Corporation" width="52" height="42" class="nav__logo" loading="lazy">
+        <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="Logo PT. Naharani Mandala Niaga" width="52" height="27" class="nav__logo" loading="lazy">
         <span class="nav__name">
-          <strong>NMN</strong> Corporation
-          <small><?= e(cfg('brand.legal')) ?></small>
+          <strong>Naharani Mandala Niaga</strong>
+          <small>Pengadaan · Konveksi · Logistik</small>
         </span>
       </a>
       <p class="footer__tagline"><?= e(cfg('brand.tagline')) ?></p>
       <div class="footer__badges">
-        <span class="badge">OSS-RBA</span>
-        <span class="badge">AMDALNET</span>
-        <span class="badge">GIS / SHP</span>
-        <span class="badge">RTRW · RDTR</span>
+        <span class="badge">KBLI 2020</span>
+        <span class="badge">Perdagangan Besar</span>
+        <span class="badge">Konveksi &amp; Tekstil</span>
+        <span class="badge">Transportasi</span>
       </div>
     </div>
 
@@ -27,8 +27,9 @@
         <?php foreach (cfg('nav', []) as $item): ?>
           <li><a href="<?= e($item['href'] ?? ('#' . $item['id'])) ?>"><?= e($item['label']) ?></a></li>
         <?php endforeach; ?>
+        <li><a href="index.php#legalitas">Ruang Lingkup KBLI</a></li>
         <li><a href="portofolio.php">Portofolio</a></li>
-        <li><a href="tim.php">Tim &amp; Keahlian</a></li>
+        <li><a href="tim.php">Pimpinan &amp; Manajemen</a></li>
       </ul>
     </div>
 
@@ -62,7 +63,7 @@
       <?php endforeach; ?>
     </div>
     <p class="footer__legal">
-      &copy; <?= nmn_year() ?> <?= e(cfg('brand.legal')) ?> — <?= e(cfg('brand.name')) ?>. Seluruh hak cipta dilindungi.
+      &copy; <?= nmn_year() ?> <?= e(cfg('brand.legal')) ?>. Seluruh hak cipta dilindungi.
       Dilindungi undang-undang; dilarang menyalin materi situs tanpa izin tertulis.
     </p>
   </div>

@@ -1,6 +1,6 @@
 <?php
 /** Header global — dipakai index.php & 404.php */
-$pageTitle = $pageTitle ?? 'NMN Corporation — PT. Naharani Mandala Niaga';
+$pageTitle = $pageTitle ?? 'PT. Naharani Mandala Niaga — Pengadaan, Konveksi & Logistik';
 $pageDesc  = $pageDesc  ?? (string) cfg('brand.description', '');
 $isHome    = $isHome    ?? false;
 $ogType    = $ogType    ?? 'website';
@@ -41,7 +41,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 
 <link rel="stylesheet" href="<?= asset('/assets/css/style.css') ?>">
-<link rel="preload" as="image" href="<?= e($baseUrl) ?>/assets/img/logo-chip.png" media="(min-width: 768px)">
+<link rel="preload" as="image" href="<?= asset('/assets/img/logo-chip.png') ?>" media="(min-width: 768px)">
 
 <!-- Data terstruktur: Organisasi -->
 <script type="application/ld+json">
@@ -61,7 +61,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
     "addressCountry": "ID"
   },
   "areaServed": "Indonesia",
-  "knowsAbout": ["Perizinan Berusaha", "NIB OSS-RBA", "Kesesuaian Tata Ruang", "SPPL", "UKL-UPL", "AMDAL", "AMDALNET", "GIS dan Pemetaan"]
+  "knowsAbout": ["Perdagangan Besar", "Pengadaan ATK", "Perlengkapan Kantor", "Peralatan Teknik", "Safety Equipment", "Konveksi dan Seragam Kerja", "Tekstil", "Souvenir Korporat", "Jasa Angkutan Barang", "Penyewaan Kendaraan", "KBLI 46902", "KBLI 14111", "KBLI 52311"]
 }
 </script>
 <?php foreach ($jsonLd as $ldBlock): ?>
@@ -75,7 +75,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <!-- Preloader -->
 <div id="preloader" aria-hidden="true">
   <div class="preloader__ring"><span></span></div>
-  <div class="preloader__brand">NMN <em>CORPORATION</em></div>
+  <div class="preloader__brand">NAHARANI MANDALA <em>NIAGA</em></div>
 </div>
 
 <!-- Progress bar scroll -->
@@ -95,10 +95,10 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <header class="nav" id="topbar">
   <div class="nav__inner container">
     <a class="nav__brand" href="#beranda" aria-label="<?= e(cfg('brand.legal')) ?> — beranda">
-      <img src="/assets/img/logo-chip.png" alt="Logo NMN Corporation" width="46" height="37" class="nav__logo">
+      <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="Logo PT. Naharani Mandala Niaga" width="46" height="24" class="nav__logo">
       <span class="nav__name">
-        <strong>NMN</strong> Corporation
-        <small><?= e(cfg('brand.legal')) ?></small>
+        <strong>Naharani Mandala Niaga</strong>
+        <small>Pengadaan · Konveksi · Logistik</small>
       </span>
     </a>
 

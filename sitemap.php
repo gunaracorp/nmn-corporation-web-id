@@ -18,6 +18,8 @@ $pages = [
     ['loc' => 'tim.php',          'priority' => '0.6', 'freq' => 'monthly'],
     ['loc' => 'blog.php',         'priority' => '0.8', 'freq' => 'weekly'],
     ['loc' => 'index.php#layanan',   'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => 'index.php#katalog',   'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => 'index.php#legalitas', 'priority' => '0.6', 'freq' => 'monthly'],
     ['loc' => 'index.php#proses',    'priority' => '0.7', 'freq' => 'monthly'],
     ['loc' => 'index.php#testimoni', 'priority' => '0.6', 'freq' => 'monthly'],
     ['loc' => 'index.php#faq',       'priority' => '0.7', 'freq' => 'monthly'],

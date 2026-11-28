@@ -27,7 +27,7 @@ function bold_md(string $escaped): string
 if ($idx === null) {
     http_response_code(404);
     $baseUrl   = '';
-    $pageTitle = 'Artikel Tidak Ditemukan — Blog NMN Corporation';
+    $pageTitle = 'Artikel Tidak Ditemukan — Blog PT. Naharani Mandala Niaga';
     $pageDesc  = 'Artikel yang Anda cari tidak tersedia atau telah dipindahkan.';
     require __DIR__ . '/includes/header.php';
     require __DIR__ . '/includes/page-hero.php';
@@ -47,7 +47,7 @@ $terkait  = array_slice(array_merge($terkait, $lainnya), 0, 3);
 
 $host     = 'https://' . ($_SERVER['HTTP_HOST'] ?? '');
 $baseUrl  = '';
-$pageTitle = $a['title'] . ' — Blog NMN Corporation';
+$pageTitle = $a['title'] . ' — Blog PT. Naharani Mandala Niaga';
 $pageDesc  = $a['desc'];
 $ogType    = 'article';
 $articleDate     = $a['date'];
@@ -62,10 +62,10 @@ $jsonLd    = [
         'dateModified'  => $a['date'],
         'inLanguage'    => 'id-ID',
         'keywords'      => implode(', ', $a['tags']),
-        'author'        => ['@type' => 'Organization', 'name' => cfg('brand.legal', 'NMN Corporation')],
+        'author'        => ['@type' => 'Organization', 'name' => cfg('brand.legal', 'PT. Naharani Mandala Niaga')],
         'publisher'     => [
             '@type' => 'Organization',
-            'name'  => cfg('brand.legal', 'NMN Corporation'),
+            'name'  => cfg('brand.legal', 'PT. Naharani Mandala Niaga'),
             'logo'  => ['@type' => 'ImageObject', 'url' => $host . '/assets/img/logo-full.png'],
         ],
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $host . '/artikel.php?slug=' . rawurlencode($a['slug'])],
@@ -139,8 +139,8 @@ require __DIR__ . '/includes/page-hero.php';
 
     <!-- CTA -->
     <aside class="prose__cta">
-      <h3>Sedang menghadapi kasus yang dibahas di artikel ini?</h3>
-      <p>Ceritakan kegiatan usaha dan lokasi Anda — kami verifikasi jalur perizinannya secara gratis, sebelum Anda berkomitmen pada langkah yang keliru.</p>
+      <h3>Butuh partner untuk kebutuhan yang dibahas di artikel ini?</h3>
+      <p>Ceritakan kebutuhan pengadaan, konveksi, atau transportasi Anda — konsultasi awal gratis, dan penawaran resmi mengikuti maksimal 1×24 jam kerja.</p>
       <a class="btn btn--gold" href="index.php#kontak">Konsultasi Gratis <span aria-hidden="true">→</span></a>
     </aside>
 

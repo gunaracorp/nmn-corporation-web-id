@@ -1,6 +1,6 @@
 <?php
 /**
- * NMN CORPORATION — Studi Kasus (Langkah 10 Roadmap)
+ * PT. NAHARANI MANDALA NIAGA — Studi Kasus (v2.0)
  *
  * ⚠ PENTING: Entri di bawah ini adalah CONTOH ALUR KERJA STANDAR
  *   (archetype industri) untuk mendemonstrasikan fitur halaman ini.
@@ -15,53 +15,53 @@ declare(strict_types=1);
 return [
 
     [
-        'slug'    => 'sppl-nib-manufaktur-jabar',
-        'title'   => 'Legalitas Penuh Manufaktur Skala Menengah di Jawa Barat',
-        'jenis'   => 'SPPL · NIB OSS-RBA · Verifikasi KKPR',
-        'summary' => 'Ilustrasi alur standar: pengusaha manufaktur baru berlokasi di kawasan industri Jawa Barat membutuhkan legalitas operasional dalam waktu terbatas untuk memenuhi kontrak pemasok.',
-        'situation' => 'Kegiatan usaha berisiko rendah–menengah menurut KBLI pabrikasi, lokasi sudah sewa, namun seluruh legalitas belum dimulai dan tenggat kontrak pemasok mendekat.',
+        'slug'    => 'setup-kantor-baru-pengadaan',
+        'title'   => 'Setup Kantor Baru: Pengadaan Multi-Kategori dalam Satu Order',
+        'jenis'   => 'ATK · Elektronik Kantor · Furniture · Distribusi',
+        'summary' => 'Ilustrasi alur standar: perusahaan membuka kantor baru di Bandung Raya dan membutuhkan seluruh perlengkapan operasional tuntas sebelum hari pertama kerja.',
+        'situation' => 'Ratusan item lintas kategori — ATK, komputer & printer, furniture, peralatan kebersihan — dengan vendor yang berbeda-beda, tenggat kantor mulai beroperasi, dan tim internal yang tidak punya waktu menagih tiap vendor.',
         'steps'   => [
-            'Verifikasi titik koordinat tapak terhadap RDTR kawasan — hasil: sesuai, tanpa kendala zona.',
-            'Penetapan jalur dokumen lingkungan menurut risiko kegiatan: SPPL pernyataan mandiri.',
-            'Penyiapan akun OSS, pemilihan KBLI yang konsisten dengan kegiatan sebenarnya, dan penerbitan NIB.',
-            'Pengajuan SPPL hingga Persetujuan Lingkungan terbit sebagai prasyarat operasional.',
-            'Penyerahan arsip digital seluruh dokumen kepada klien beserta peta jalan kewajiban berkala berikutnya.',
+            'Inventarisasi kebutuhan bersama tim klien: daftar item, volume, dan tanggal kunci per ruangan.',
+            'Konsolidasi katalog dan penawaran: spesifikasi jelas, pilihan alternatif merek, harga mitra langsung.',
+            'Pengadaan multi-sumber paralel dengan satu PO; progress dilaporkan berkala dalam satu kanal.',
+            'QC di titik keluar: verifikasi jumlah, spesifikasi, dan kelakuan barang sebelum berangkat.',
+            'Distribusi ke lokasi dengan angkutan barang kami sendiri; serah terima dituangkan dalam berita acara.',
         ],
-        'result'  => ['NIB terbit', 'Persetujuan Lingkungan (SPPL) terbit', 'Arsip legalitas terkonsolidasi'],
+        'result'  => ['Kantor siap operasi tepat jadwal', 'Satu order, satu jadwal, satu dokumen', 'Arsip pengadaan tertib siap audit'],
         'contoh'  => true,
     ],
 
     [
-        'slug'    => 'ukl-upl-gudang-logistik-banten',
-        'title'   => 'Dokumen Lingkungan Gudang & Pusat Logistik di Banten',
-        'jenis'   => 'UKL-UPL · KKPR · Peta Referensi',
-        'summary' => 'Ilustrasi alur standar: pengembang pusat logistik menempuh jalur UKL-UPL setelah konfirmasi tata ruang menetapkan kegiatannya berisiko menengah.',
-        'situation' => 'Tapak berada di zona yang mengakomodasi kegiatan logistik; pemilik mengkhawatirkan siklus revisi dokumen yang berkepanjangan karena pengalaman buruk pengajuan sebelumnya.',
+        'slug'    => 'seragam-kerja-kustom-tim-lapangan',
+        'title'   => 'Seragam Kerja Kustom untuk Tim Lapangan dari Nol sampai Distribusi',
+        'jenis'   => 'Konveksi · Tekstil · Sablon/Bordir Logo',
+        'summary' => 'Ilustrasi alur standar: korporasi dengan tim lapangan besar membutuhkan seragam kerja yang seragam mutunya, akurat ukurannya, dan terdistribusi rapi per cabang.',
+        'situation' => 'Produksi menjangkau banyak ukuran dan beberapa departemen, logo harus konsisten antar batch, dan pengalaman sebelumnya gagal: sampling cantik tapi produksi massal menyimpang.',
         'steps'   => [
-            'Konfirmasi KKPR terlebih dahulu — kegiatan terbukti selaras dengan RDTR, jalur UKL-UPL ditetapkan sejak awal.',
-            'Inventarisasi dampak utama: lalu lintas kendaraan berat, drainase tapak, dan kebisingan operasional.',
-            'Penyusunan dokumen UKL-UPL dengan program pengelolaan yang realistis dijalankan, bukan hanya tertulis.',
-            'Pengajuan melalui instansi berwenang dengan lampiran peta referensi berformat baku.',
-            'Tindak lanjut hingga Persetujuan Lingkungan terbit; klien menerima kalender monitoring berkala.',
+            'Konsultasi bahan: pilihan kain (mis. cotton combed, TC, drillo) disesuaikan pola kerja tim lapangan.',
+            'Sampling fisik: potongan model dan mockup sablon/bordir logo disetujui tertulis sebelum produksi.',
+            'Ukuran per individu dijaring lewat formulir sederhana; matriks ukuran dikunci sebagai acuan produksi.',
+            'Produksi bertahap per batch dengan QC per batch — bukan QC tunggal di akhir.',
+            'Distribusi per unit/cabang lengkap dengan daftar penerima, sehingga setiap orang menerima ukurannya sendiri.',
         ],
-        'result'  => ['Hasil konfirmasi KKPR', 'Persetujuan Lingkungan (UKL-UPL) terbit', 'Kalender kewajiban monitoring'],
+        'result'  => ['Sampling disetujui sebelum produksi', 'Mutu konsisten antar batch', 'Distribusi per individu rapi'],
         'contoh'  => true,
     ],
 
     [
-        'slug'    => 'amdalnet-shapefile-industri-k3s',
-        'title'   => 'Penyelesaian Berkas AMDALNET & Penyeragaman Shapefile Tapak',
-        'jenis'   => 'AMDALNET · Shapefile WGS 84 · Pengarsipan',
-        'summary' => 'Ilustrasi alur standar: berkas kajian lingkungan usaha industri yang berulang kali dikembalikan karena lampiran pemetaan tidak memenuhi format baku platform.',
-        'situation' => 'Dokumen substansi telah selesai disusun pihak lain, tetapi pengunggahan tertahan berulang: shapefile tanpa definisi proyeksi, poligon tidak tertutup, dan peta lampiran tanpa elemen wajib.',
+        'slug'    => 'distribusi-rutin-rental-truk',
+        'title'   => 'Distribusi Rutin & Armada Truk Kontrak Bulanan',
+        'jenis'   => 'Angkutan Barang · Rental Truk · Jadwal Terencana',
+        'summary' => 'Ilustrasi alur standar: perusahaan pengadaan dengan pengiriman rutin mingguan membutuhkan armada yang bisa diandalkan tanpa membeli dan merawat truk sendiri.',
+        'situation' => 'Volume pengiriman naik-turun tiap minggu; sewa armada ad-hoc membuat jadwal kacau, muatan sering tidak efisien, dan penanggungan barang tidak tertulis.',
         'steps'   => [
-            'Audit berkas teknis: identifikasi seluruh kegagalan format pada lampiran pemetaan dan dokumen.',
-            'Pembuatan ulang shapefile tapak pada sistem proyeksi WGS 84 dengan atribut lengkap dan geometri valid.',
-            'Penyeragaman peta lampiran: judul, skala, legenda, sumber data, dan indeks lokasi disiapkan menurut syarat platform.',
-            'Pengunggahan ulang ke AMDALNET disertai tindak lanjut status hingga berkas lolos verifikasi administrasi.',
-            'Serah terima paket arsip digital yang tertib agar kewajiban berkala berikutnya mudah dijalankan.',
+            'Pemetaan pola pengiriman: frekuensi, rute, estimasi berat/kubikasi, dan titik serah terima.',
+            'Rekomendasi armada: kombinasi pickup dan truk sesuai profil muatan, dengan/tanpa pengemudi.',
+            'Kontrak bulanan tertulis: jadwal, ketentuan penggunaan, rute, dan penanggungan disepakati di awal.',
+            'Eksekusi terjadwal dengan konfirmasi H-1; perubahan muatan diakomodasi lewat mekanisme sederhana.',
+            'Evaluasi bulanan: utilisasi armada ditinjau, kontrak berikutnya disesuaikan data nyata.',
         ],
-        'result'  => ['Berkas lolos verifikasi administrasi', 'Shapefile & peta standar baku', 'Arsip digital tertib'],
+        'result'  => ['Jadwal distribusi dapat diprediksi', 'Ketentuan tertulis tanpa kejutan', 'Utilisasi armada terukur'],
         'contoh'  => true,
     ],
 ];
