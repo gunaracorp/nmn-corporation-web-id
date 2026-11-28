@@ -3,6 +3,9 @@ storage/*.json
 storage/*.jsonl
 !storage/.htaccess
 # Portal klien: akun (bcrypt) + data demo ikut deploy; berkas klien riil tetap lokal
+storage/klien/login-fail.json
+storage/klien/*/dokumen/*
+!storage/klien/demo/dokumen/Contoh-Dokumen-Portal.pdf
 !storage/klien/accounts.json
 !storage/klien/demo/berkas.json
 !storage/klien/demo/dokumen/Contoh-Dokumen-Portal.pdf
