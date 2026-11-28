@@ -284,6 +284,23 @@ require __DIR__ . '/includes/header.php';
       Klasifikasi mengikuti <strong>KBLI 2020</strong> pada dokumen pendirian perusahaan — dapat diverifikasi
       melalui salinan dokumen legal yang kami berikan saat proses kerja sama.
     </p>
+
+    <aside class="izin-mitra" data-reveal>
+      <div class="izin-mitra__body">
+        <p class="izin-mitra__title">Pengurusan Perizinan &amp; Legalitas Usaha</p>
+        <p class="izin-mitra__desc">
+          Kebutuhan izin dan legalitas klien kami dampingi bersama
+          <strong>Gugun Gunara</strong> — Senior Konsultan Manajemen Bisnis dan Perizinan —
+          melalui jaringan konsultan perusahaannya:
+        </p>
+        <div class="izin-mitra__links">
+          <a href="https://topkonsultan.web.id" target="_blank" rel="noopener">Top Konsultan <span>topkonsultan.web.id ↗</span></a>
+          <a href="https://www.pusatperizinan.com" target="_blank" rel="noopener">Pusat Perizinan <span>pusatperizinan.com ↗</span></a>
+          <a href="https://digiman.id" target="_blank" rel="noopener">Digiman <span>digiman.id ↗</span></a>
+        </div>
+      </div>
+      <a class="btn btn--ghost btn--sm izin-mitra__cta" href="tim.php">Lihat Struktur &amp; Konsultan →</a>
+    </aside>
   </div>
 </section>
 

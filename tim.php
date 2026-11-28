@@ -42,7 +42,7 @@ $units = [
 
 $baseUrl   = '';
 $pageTitle = 'Pimpinan & Manajemen — PT. Naharani Mandala Niaga';
-$pageDesc  = 'Struktur pimpinan PT. Naharani Mandala Niaga: Komisaris Nani Yuningsih, Direktur Utama Na Hari Andazani, Manager Operasional Ramayandi, dan Manager Keuangan & Admin Yadi Edi Sunandar.';
+$pageDesc  = 'Struktur pimpinan PT. Naharani Mandala Niaga: Komisaris Nani Yuningsih, Direktur Utama Na Hari Andazani, Manager Operasional Ramayandi, Manager Keuangan & Admin Yadi Edi Sunandar, serta Senior Konsultan Manajemen Bisnis dan Perizinan Gugun Gunara.';
 $jsonLd    = [
     [
         '@context'        => 'https://schema.org',
@@ -57,8 +57,8 @@ $jsonLd    = [
 require __DIR__ . '/includes/header.php';
 
 $crumbs    = [['label' => 'Beranda', 'href' => 'index.php']];
-$heroTitle = 'Pimpinan &amp; Manajemen: <span class="grad-text">Empat Orang, Satu Arah</span>';
-$heroLead  = 'Komisaris, Direktur Utama, dan manajer yang menjalankan tiga pilar bisnis setiap hari — pengadaan, konveksi, dan transportasi di bawah satu koordinasi.';
+$heroTitle = 'Pimpinan &amp; Manajemen: <span class="grad-text">Satu Struktur, Satu Arah</span>';
+$heroLead  = 'Komisaris, Direktur Utama, dan manajer yang menjalankan tiga pilar bisnis setiap hari — didampingi senior konsultan manajemen bisnis dan perizinan untuk legalitas serta arah strategis.';
 require __DIR__ . '/includes/page-hero.php';
 ?>
 
@@ -68,15 +68,31 @@ require __DIR__ . '/includes/page-hero.php';
     <!-- ── Struktur pimpinan ── -->
     <div class="people">
       <?php foreach ($pimpinan as $i => $p): ?>
-        <article class="card person-card" data-reveal style="--d: <?= $i * 70 ?>ms">
+        <article class="card person-card<?= !empty($p['konsultan']) ? ' person-card--konsultan' : '' ?>" data-reveal style="--d: <?= $i * 70 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
-          <span class="person-card__ava" aria-hidden="true"><?= e($p['inisial']) ?></span>
+          <?php $fotoRel = (string) ($p['foto'] ?? ''); ?>
+          <?php if ($fotoRel !== '' && is_file(__DIR__ . '/' . $fotoRel)): ?>
+            <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="96" height="96" loading="lazy">
+          <?php else: ?>
+            <span class="person-card__ava person-card__ava--empty" role="img" aria-label="Slot foto <?= e($p['sapaan']) ?> — foto menyusul">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3.2L9 5.4h6L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+              <small>Foto menyusul</small>
+            </span>
+          <?php endif; ?>
           <span class="badge badge--gold person-card__jabatan"><?= e($p['jabatan']) ?></span>
           <h3 class="card__title"><?= e($p['sapaan']) ?></h3>
           <p class="card__desc"><?= e($p['bio']) ?></p>
           <ul class="card__points">
             <?php foreach ($p['fokus'] as $f): ?><li><?= e($f) ?></li><?php endforeach; ?>
           </ul>
+          <?php if (!empty($p['mitra'])): ?>
+            <div class="person-card__mitra">
+              <p class="person-card__mitra-label">Jaringan Konsultan</p>
+              <?php foreach ($p['mitra'] as $m): ?>
+                <a href="<?= e($m['url']) ?>" target="_blank" rel="noopener"><?= e($m['label']) ?> <span><?= e($m['domain']) ?> ↗</span></a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </article>
       <?php endforeach; ?>
     </div>

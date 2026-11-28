@@ -45,6 +45,29 @@
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
+  /* ── Widget WhatsApp mengambang ────────────────────────── */
+  var waWidget = $('#waWidget');
+  if (waWidget) {
+    var waBtn = $('#waBtn');
+    var waPanel = $('#waPanel');
+    var waClose = $('#waClose');
+    var waSet = function (open) {
+      waWidget.setAttribute('data-open', open ? 'true' : 'false');
+      if (waBtn) waBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (waPanel) waPanel.hidden = !open;
+    };
+    if (waBtn) waBtn.addEventListener('click', function () {
+      waSet(waWidget.getAttribute('data-open') !== 'true');
+    });
+    if (waClose) waClose.addEventListener('click', function () { waSet(false); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') waSet(false);
+    });
+    document.addEventListener('click', function (ev) {
+      if (!waWidget.contains(ev.target)) waSet(false);
+    });
+  }
+
   /* ── Menu mobile ───────────────────────────────────────── */
   var burger = $('#navBurger');
   var links = $('#navLinks');

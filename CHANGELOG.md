@@ -1,5 +1,18 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.1.0 — Konsultan Perizinan, Backlink Mitra & Widget WhatsApp
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- **Gugun Gunara** masuk struktur pimpinan (halaman Tim) sebagai **Senior Konsultan Manajemen Bisnis dan Perizinan** — kartu konsultan mitra dengan backlink jaringannya.
+- **Blok "Pengurusan Perizinan & Legalitas Usaha"** di beranda (seksi KBLI) dengan backlink ke jaringan konsultan: topkonsultan.web.id, pusatperizinan.com, dan digiman.id.
+- **Widget WhatsApp mengambang** di semua halaman: tombol hijau → panel dengan 2 kontak langsung (Direktur Utama 0838 4900 0708, Manager Operasional 0851 8725 8026) lengkap dengan pesan awal otomatis; tutup via ×, Escape, atau klik di luar panel.
+- **Slot foto struktur organisasi dikosongkan** (placeholder "Foto menyusul" dengan bingkai putus-putus) — foto personel termasuk konsultan sedang disiapkan; cara unggah ada di `assets/img/tim/README.txt` (key `'foto'` di `includes/content-tim.php`).
+- Nav item **"Tim"** agar struktur & konsultan mudah ditemukan; kredit footer kini memuat konsultan perizinan (Gugun Gunara — Top Konsultan).
+
+### Diubah
+- Tombol kembali-ke-atas digeser naik agar tidak bertabrakan dengan widget WhatsApp.
+
 ## v2.0.1 — Kontak Resmi Aktif
 Tanggal: 28 November 2026
 

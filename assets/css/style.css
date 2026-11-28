@@ -593,7 +593,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 
 /* ── Tombol ke atas ────────────────────────────────────────────── */
 #toTop {
-  position: fixed; right: 22px; bottom: 22px; z-index: 90;
+  position: fixed; right: 22px; bottom: 92px; z-index: 90;
   width: 46px; height: 46px; border-radius: 50%;
   background: linear-gradient(140deg, var(--navy), var(--bg-3));
   color: var(--gold); font-size: 18px; font-weight: 700;
@@ -915,3 +915,93 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 }
 .person-card__jabatan { align-self: flex-start; margin-bottom: 10px; }
 .person-card .card__title { font-size: 17.5px; }
+
+/* ── Slot foto person (v2.1: dikosongkan, foto menyusul) ── */
+.person-card__ava--empty {
+  width: 84px; height: 84px; border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: rgba(10, 20, 40, .5);
+  border: 1.5px dashed var(--line-2);
+  color: var(--muted); margin-bottom: 14px;
+}
+.person-card__ava--empty small { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; }
+.person-card__foto {
+  width: 84px; height: 84px; border-radius: 18px; object-fit: cover;
+  margin-bottom: 14px; box-shadow: 0 0 0 2px rgba(216, 173, 85, .35), 0 10px 26px -10px rgba(216, 173, 85, .5);
+}
+/* Kartu konsultan mitra + backlink jaringan */
+.person-card--konsultan { border-top: 2px solid var(--gold-2); }
+.person-card__mitra { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 8px; }
+.person-card__mitra-label {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold-2); font-family: var(--font-head); font-weight: 600;
+}
+.person-card__mitra a { font-size: 13.5px; color: var(--ink); display: flex; gap: 8px; align-items: baseline; transition: color .2s; }
+.person-card__mitra a span { color: var(--muted); font-size: 11.5px; }
+.person-card__mitra a:hover { color: var(--gold-2); }
+
+/* ── Blok Dukungan Perizinan (beranda, seksi KBLI) ── */
+.izin-mitra {
+  margin-top: 34px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+  background: rgba(10, 20, 40, .55); border: 1px solid var(--line-2); border-radius: 18px;
+  padding: clamp(18px, 2.5vw, 28px);
+}
+.izin-mitra__title { font-family: var(--font-head); font-weight: 700; font-size: 16.5px; color: var(--gold-2); margin-bottom: 6px; }
+.izin-mitra__desc { color: var(--muted); font-size: 14px; max-width: 62ch; }
+.izin-mitra__desc strong { color: var(--ink); }
+.izin-mitra__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.izin-mitra__links a {
+  display: inline-flex; flex-direction: column; gap: 1px;
+  background: rgba(216, 173, 85, .08); border: 1px solid var(--line-2); border-radius: 12px;
+  padding: 9px 16px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  transition: border-color .2s, background .2s;
+}
+.izin-mitra__links a span { font-size: 11px; font-weight: 500; color: var(--muted); }
+.izin-mitra__links a:hover { border-color: var(--gold-2); background: rgba(216, 173, 85, .14); }
+.izin-mitra__cta { flex-shrink: 0; }
+
+/* ── Widget WhatsApp mengambang (v2.1) ── */
+.wa-widget { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.wa-widget__btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #22c15e; color: #fff; border: none; cursor: pointer;
+  border-radius: 999px; padding: 13px 20px;
+  font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: .02em;
+  box-shadow: 0 14px 34px -12px rgba(34, 193, 94, .65);
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+.wa-widget__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(34, 193, 94, .8); }
+.wa-widget__panel {
+  width: 320px; max-width: calc(100vw - 36px);
+  background: var(--bg-2, #0a1224); border: 1px solid var(--line-2); border-radius: 18px;
+  padding: 16px; box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .85);
+}
+.wa-widget__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.wa-widget__head-title { font-family: var(--font-head); font-size: 13.5px; letter-spacing: .03em; color: var(--muted); }
+.wa-widget__head-title strong { color: var(--gold-2); }
+.wa-widget__close {
+  background: none; border: none; color: var(--muted); font-size: 20px; line-height: 1;
+  cursor: pointer; padding: 2px 6px; border-radius: 8px;
+}
+.wa-widget__close:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.wa-widget__item {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(216, 173, 85, .07); border: 1px solid var(--line-2); border-radius: 14px;
+  padding: 11px 12px; margin-bottom: 9px; transition: border-color .2s, background .2s;
+}
+.wa-widget__item:hover { border-color: #22c15e; background: rgba(34, 193, 94, .09); }
+.wa-widget__ava {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: rgba(34, 193, 94, .16); color: #22c15e;
+}
+.wa-widget__who { display: flex; flex-direction: column; min-width: 0; }
+.wa-widget__who strong { font-size: 14px; color: var(--ink); }
+.wa-widget__who em { font-style: normal; font-size: 11px; color: var(--muted); }
+.wa-widget__go { margin-left: auto; font-size: 12px; font-weight: 700; color: #22c15e; white-space: nowrap; }
+.wa-widget__note { font-size: 10.5px; color: var(--muted); opacity: .85; margin-top: 4px; }
+@media (max-width: 560px) {
+  .wa-widget { right: 14px; bottom: 14px; }
+  .wa-widget__btn { padding: 12px 16px; font-size: 13px; }
+  .wa-widget__panel { position: static; }
+  .izin-mitra { flex-direction: column; align-items: stretch; }
+}

@@ -57,6 +57,7 @@ return [
         ['id' => 'proses',      'label' => 'Proses',       'href' => 'index.php#proses'],
         ['id' => 'studi-kasus', 'label' => 'Studi Kasus',  'href' => 'studi-kasus.php'],
         ['id' => 'blog',        'label' => 'Blog',         'href' => 'blog.php'],
+        ['id' => 'tim',         'label' => 'Tim',          'href' => 'tim.php'],
         ['id' => 'faq',         'label' => 'FAQ',          'href' => 'index.php#faq'],
         ['id' => 'kontak',      'label' => 'Kontak',       'href' => 'index.php#kontak'],
     ],
@@ -179,9 +180,10 @@ return [
 
     // ── Footer credits (WAJIB — jangan dihapus) ──────────────────────────
     'credits' => [
-        ['label' => 'Perizinan by', 'name' => 'PT Top Konsultan Internasional', 'url' => 'https://www.pusatperizinan.com',   'domain' => 'pusatperizinan.com'],
-        ['label' => 'Design by',    'name' => 'digiman.id (PT Digital Bisnis Manajemen)', 'url' => 'https://digiman.id',      'domain' => 'digiman.id'],
-        ['label' => 'Hosting by',   'name' => 'juraganwebsite.web.id',           'url' => 'https://juraganwebsite.web.id',    'domain' => 'juraganwebsite.web.id'],
+        ['label' => 'Konsultan Perizinan', 'name' => 'Gugun Gunara — Top Konsultan',             'url' => 'https://topkonsultan.web.id',      'domain' => 'topkonsultan.web.id'],
+        ['label' => 'Perizinan by',        'name' => 'Pusat Perizinan',                          'url' => 'https://www.pusatperizinan.com',   'domain' => 'pusatperizinan.com'],
+        ['label' => 'Design by',           'name' => 'digiman.id (PT Digital Bisnis Manajemen)', 'url' => 'https://digiman.id',               'domain' => 'digiman.id'],
+        ['label' => 'Hosting by',          'name' => 'juraganwebsite.web.id',                    'url' => 'https://juraganwebsite.web.id',    'domain' => 'juraganwebsite.web.id'],
     ],
 
     // ── Keamanan form ────────────────────────────────────────────────────
