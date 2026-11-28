@@ -2,6 +2,10 @@
 storage/*.json
 storage/*.jsonl
 !storage/.htaccess
+# Portal klien: akun (bcrypt) + data demo ikut deploy; berkas klien riil tetap lokal
+!storage/klien/accounts.json
+!storage/klien/demo/berkas.json
+!storage/klien/demo/dokumen/Contoh-Dokumen-Portal.pdf
 
 # ── File sistem ──
 .DS_Store

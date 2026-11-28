@@ -1,5 +1,20 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.3.0 — Fase D: Portal Klien v1 (Login, Status Berkas, Upload Dokumen)
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- **Portal Klien** (Langkah 28-32): `portal.php` (login) + `portal-dashboard.php` (dashboard). Klien memantau status permintaan melalui timeline 7 tahap (Permintaan → Penawaran → PO → Produksi/Pengadaan → QC → Distribusi → Selesai), lengkap dengan pesan dari tim NMN dan statistik ringkas.
+- **Upload dokumen klien** (Langkah 30-31): PO/kontrak, surat jalan/DO, bukti bayar, dokumen lain — maks 10 MB; whitelist ekstensi + verifikasi MIME finfo; nama file diacak di server.
+- **Arsip privat & unduh terlindungi** (Langkah 32): dokumen tersimpan di `storage/klien/<user>/dokumen/` (diblokir `.htaccess`), hanya bisa diunduh via `portal-dokumen.php` setelah login dan hanya milik sendiri. Klien bisa menghapus dokumennya sendiri.
+- **Keamanan**: password bcrypt (`password_hash`), rate limit login 5 percobaan/15 menit per akun+IP, CSRF di semua aksi, sesi `HttpOnly/SameSite=Lax` + regenerasi ID saat login, honeypot.
+- **Akun & data demo** (`demo`): 2 permintaan contoh + 1 dokumen contoh agar dashboard langsung terlihat hidup; script `scripts/buat-akun-klien.php` untuk membuat/reset akun klien via CLI, `scripts/seed-portal-demo.php` untuk data demo.
+- Link "Portal Klien" di footer; README mendapat seksi kelola akun portal.
+
+### Catatan
+- `accounts.json` (hash bcrypt) + data demo di-include dari `.gitignore` agar ikut ter-deploy; berkas klien riil tetap lokal.
+- QA otomatis 11 langkah lulus: login salah/benar, redirect, isi dashboard, unduh, 404 id palsu, upload, hapus, rate limit.
+
 ## v2.2.1 — Foto Direksi Terpasang
 Tanggal: 28 November 2026
 

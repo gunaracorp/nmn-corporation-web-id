@@ -1,0 +1,34 @@
+{
+    "permintaan": [
+        {
+            "id": "PM-2026-014",
+            "judul": "250 pcs Seragam Kerja Bordir Logo",
+            "deskripsi": "Konveksi seragam kerja katun drill bordir logo untuk tim lapangan, distribusi per unit ke 3 lokasi cabang.",
+            "tanggal": "2026-11-22",
+            "update": "2026-11-27",
+            "status": "eksekusi",
+            "pesan": "Sampel (mockup) sudah disetujui — produksi berjalan, target jadi 2 minggu."
+        },
+        {
+            "id": "PM-2026-015",
+            "judul": "Pengadaan ATK Bulanan Cabang Bandung",
+            "deskripsi": "Restock ATK 12 item katalog untuk kantor pusat: kertas, tinta, perlengkapan meja, dan elektronik kantor kecil.",
+            "tanggal": "2026-11-26",
+            "update": "2026-11-27",
+            "status": "penawaran",
+            "pesan": "Quotation resmi sudah dikirim ke email Anda — silakan review, atau upload PO bila sudah disetujui."
+        }
+    ],
+    "dokumen": [
+        {
+            "id": "D-6c1fb39334",
+            "permintaan": "PM-2026-015",
+            "kategori": "lain",
+            "nama_asli": "Contoh-Dokumen-Portal.pdf",
+            "file": "Contoh-Dokumen-Portal.pdf",
+            "size": 64134,
+            "catatan": "Dokumen contoh untuk melihat fitur arsip & unduh.",
+            "waktu": "2026-11-28 05:21:18"
+        }
+    ]
+}

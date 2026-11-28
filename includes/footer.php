@@ -30,6 +30,7 @@
         <li><a href="index.php#legalitas">Ruang Lingkup KBLI</a></li>
         <li><a href="portofolio.php">Portofolio</a></li>
         <li><a href="tim.php">Pimpinan &amp; Manajemen</a></li>
+        <li><a href="portal.php">Portal Klien</a></li>
       </ul>
     </div>
 

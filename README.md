@@ -35,7 +35,18 @@ php -S 127.0.0.1:8000
 
 ## Roadmap
 
-Peta penyempurnaan menjadi super aplikasi dalam **99 langkah / 33 siklus (upgrade tiap 3 hari)** — ringkasan di [ROADMAP.md](ROADMAP.md), dokumen lengkap pada `Roadmap-99-Langkah-NMN-Corporation.docx`. Riwayat rilis: [CHANGELOG.md](CHANGELOG.md) — saat ini **v2.0 (Fase C — rebranding) selesai**.
+Peta penyempurnaan menjadi super aplikasi dalam **99 langkah / 33 siklus (upgrade tiap 3 hari)** — ringkasan di [ROADMAP.md](ROADMAP.md), dokumen lengkap pada `Roadmap-99-Langkah-NMN-Corporation.docx`. Riwayat rilis: [CHANGELOG.md](CHANGELOG.md) — saat ini **v2.3 (Fase D — Portal Klien v1) selesai**.
+
+## Portal Klien (v1)
+
+Halaman `portal.php` (login) dan `portal-dashboard.php` (dashboard) — klien memantau status permintaan (timeline 7 tahap), mengunggah PO/surat jalan/bukti bayar (maks 10 MB; pdf, gambar, Word, Excel, zip), dan mengunduh dokumen dari folder privat `storage/klien/<user>/dokumen/` (diblokir akses langsung oleh `.htaccess`).
+
+**Kelola akun (CLI di terminal cPanel / lokal):**
+- Buat akun: `php scripts/buat-akun-klien.php <username> "Nama Kontak" "PT Perusahaan"` → password kuat tampil sekali.
+- Reset password: `php scripts/buat-akun-klien.php <username> --reset`.
+- Setelah membuat/mereset akun: `git add -f storage/klien/accounts.json && git commit -m "akun klien <username>" && git push` agar ikut ter-deploy.
+
+**Catatan keamanan:** password disimpan sebagai bcrypt hash; login dibatasi 5 percobaan / 15 menit per akun+IP; semua aksi memakai CSRF token; nama file acak di server. Akun demo `demo` + data contoh tersedia untuk melihat alurnya (ganti/hapus saat sudah tidak diperlukan).
 
 ## Edit Konten
 
