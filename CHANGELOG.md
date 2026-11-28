@@ -1,5 +1,12 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.2.1 — Foto Direksi Terpasang
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- Foto resmi 4 pimpinan di halaman Tim: Komisaris Mrs. Nani Yuningsih, Direktur Utama Ms. Na Hari Andazani, Manager Operasional Mr. Ramayandi, Manager Keuangan & Admin Mr. Yadi Edi Sunandar (`assets/img/tim/`, persegi 480×480, 19-24KB, crop bias-atas agar wajah utuh dengan ring emas kartu).
+- Senior Konsultan Gugun Gunara tetap placeholder "Foto menyusul" sampai fotonya tersedia.
+
 ## v2.2.0 — Fase C Tuntas: Auto-Responder, Lead Magnet & A/B Test
 Tanggal: 28 November 2026
 
