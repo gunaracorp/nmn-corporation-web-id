@@ -399,13 +399,21 @@ require __DIR__ . '/includes/header.php';
           <p class="contact__hours"><?= e(cfg('contact.office_hours', '')) ?></p>
 
           <div class="contact__links">
-            <?php if (wa_link()): ?>
-              <a class="btn btn--ghost btn--sm" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener">Chat WhatsApp</a>
-            <?php endif; ?>
-            <?php if ($email = cfg('contact.email')): ?>
-              <a class="btn btn--ghost btn--sm" href="mailto:<?= e($email) ?>">Email Kami</a>
-            <?php endif; ?>
+            <?php foreach (cfg('contact.whatsapp_list', []) as $wa): ?>
+              <a class="btn btn--ghost btn--sm contact__wa" href="https://wa.me/<?= e($wa['nomor']) ?>" target="_blank" rel="noopener">
+                WhatsApp <?= e($wa['tampil']) ?> <em><?= e($wa['label']) ?></em>
+              </a>
+            <?php endforeach; ?>
             <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode((string) cfg('contact.maps_query', '')) ?>" target="_blank" rel="noopener">Lihat Peta ↗</a>
+          </div>
+
+          <div class="contact__emails">
+            <?php foreach (cfg('contact.emails', []) as $em): ?>
+              <p>
+                <span class="contact__email-label"><?= e($em['label']) ?></span>
+                <a href="mailto:<?= e($em['alamat']) ?>"><?= e($em['alamat']) ?></a>
+              </p>
+            <?php endforeach; ?>
           </div>
 
           <p class="contact__note">Melayani instansi pemerintah, korporasi &amp; UMKM · Pengiriman dapat dijadwalkan.</p>

@@ -43,12 +43,14 @@
       <?php if ($hours = cfg('contact.office_hours')): ?>
         <p class="footer__hours"><?= e($hours) ?></p>
       <?php endif; ?>
-      <?php if (wa_link()): ?>
-        <a class="footer__link" href="<?= e(wa_link()) ?>" rel="noopener" target="_blank">WhatsApp Kami ↗</a>
-      <?php endif; ?>
-      <?php if ($email = cfg('contact.email')): ?>
-        <a class="footer__link" href="mailto:<?= e($email) ?>"><?= e($email) ?></a>
-      <?php endif; ?>
+      <?php foreach (cfg('contact.whatsapp_list', []) as $wa): ?>
+        <a class="footer__link" href="https://wa.me/<?= e($wa['nomor']) ?>" rel="noopener" target="_blank">
+          WhatsApp <?= e($wa['tampil']) ?> — <?= e($wa['label']) ?> ↗
+        </a>
+      <?php endforeach; ?>
+      <?php foreach (cfg('contact.emails', []) as $em): ?>
+        <a class="footer__link" href="mailto:<?= e($em['alamat']) ?>"><?= e($em['alamat']) ?></a>
+      <?php endforeach; ?>
     </div>
   </div>
 

@@ -1,5 +1,19 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.0.1 — Kontak Resmi Aktif
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- **Kontak langsung terpasang di seluruh situs** — kartu Kontak (beranda) dan footer:
+  - WhatsApp **0838 4900 0708** — Direktur Utama, Ms. Na Hari Andazani
+  - WhatsApp **0851 8725 8026** — Manager Operasional, Mr. Ramayandi
+  - **admin@nmncorporation.web.id** (Umum & Admin — sekaligus tujuan notifikasi form)
+  - **info@nmncorporation.web.id** (Informasi & Penawaran)
+  - **cs@nmncorporation.web.id** (Keluhan & Layanan Pelanggan)
+  - **nmn.corporated@gmail.com** (Gmail cadangan)
+- **JSON-LD `contactPoint`** (customer service + sales) untuk keterlihatan kontak di mesin pencari.
+- CSS tombol WhatsApp berlabel jabatan + daftar email berlabel peran (responsif).
+
 ## v2.0.0 — Rebranding Penuh: Trading, Konveksi & Transportasi (Fase C)
 Tanggal: 28 November 2026
 

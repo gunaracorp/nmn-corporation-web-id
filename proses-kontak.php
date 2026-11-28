@@ -54,7 +54,9 @@ $msg = [
 
 $saved = cfg('form.store') ? store_message($msg) : true;
 
-// Notifikasi email ke pemilik situs (bila alamat tujuan sudah diisi di config)
+// Notifikasi email ke pemilik situs (bila alamat tujuan sudah diisi di config).
+// Catatan: email hanyalah notifikasi bonus — pesan selalu tersimpan di storage/,
+// sehingga kegagalan sendmail di server TIDAK boleh membuat pengunjung terima "gagal".
 $mailed = true;
 if (cfg('form.notify') && ($to = cfg('contact.email'))) {
     $subject = '[NMN Website] Permintaan Penawaran — ' . $nama;
@@ -74,5 +76,6 @@ if (cfg('form.notify') && ($to = cfg('contact.email'))) {
     $mailed = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
-header('Location: /index.php?status=' . (($saved && $mailed) ? 'sukses' : 'gagal') . '#kontak');
+// Status sukses = pesan berhasil tersimpan (bisa dibaca dari storage/ atau panel file).
+header('Location: /index.php?status=' . ($saved ? 'sukses' : 'gagal') . '#kontak');
 exit;

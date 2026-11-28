@@ -27,10 +27,24 @@ return [
             'Jawa Barat, 40161',
         ],
         'maps_query'    => 'Botanica Jl. Dr Djunjunan No. 143-149 GF-C08 Pajajaran Cicendo Bandung',
-        // WA format internasional tanpa tanda plus, contoh: '6281234567890'
-        'whatsapp'      => '',
-        'phone_display' => '',   // contoh: '(022) 0000-0000'
-        'email'         => '',   // contoh: 'halo@nmncorporation.id' — dipakai juga tujuan notifikasi form
+
+        // WhatsApp (format internasional tanpa tanda plus): 08xx → 628xx
+        'whatsapp_list' => [
+            ['nomor' => '6283849000708', 'tampil' => '0838 4900 0708', 'label' => 'Direktur Utama — Ms. Na Hari Andazani'],
+            ['nomor' => '6285187258026', 'tampil' => '0851 8725 8026', 'label' => 'Manager Operasional — Mr. Ramayandi'],
+        ],
+        // Email domain + Gmail (dengan label tampilan)
+        'emails' => [
+            ['alamat' => 'admin@nmncorporation.web.id',  'label' => 'Umum & Admin'],
+            ['alamat' => 'info@nmncorporation.web.id',   'label' => 'Informasi & Penawaran'],
+            ['alamat' => 'cs@nmncorporation.web.id',     'label' => 'Keluhan & Layanan Pelanggan'],
+            ['alamat' => 'nmn.corporated@gmail.com',     'label' => 'Gmail (cadangan)'],
+        ],
+
+        // Kunci kompatibilitas (dipakai wa_link() & notifikasi form)
+        'whatsapp'      => '6283849000708',
+        'phone_display' => '0838 4900 0708',
+        'email'         => 'admin@nmncorporation.web.id',   // tujuan notifikasi form kontak
         'office_hours'  => 'Senin – Jumat, 09.00 – 17.00 WIB',
     ],
 

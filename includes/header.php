@@ -61,6 +61,24 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
     "addressCountry": "ID"
   },
   "areaServed": "Indonesia",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+62-838-4900-0708",
+      "email": "admin@nmncorporation.web.id",
+      "name": "Ms. Na Hari Andazani (Direktur Utama)",
+      "availableLanguage": ["id"]
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+62-851-8725-8026",
+      "email": "info@nmncorporation.web.id",
+      "name": "Mr. Ramayandi (Manager Operasional)",
+      "availableLanguage": ["id"]
+    }
+  ],
   "knowsAbout": ["Perdagangan Besar", "Pengadaan ATK", "Perlengkapan Kantor", "Peralatan Teknik", "Safety Equipment", "Konveksi dan Seragam Kerja", "Tekstil", "Souvenir Korporat", "Jasa Angkutan Barang", "Penyewaan Kendaraan", "KBLI 46902", "KBLI 14111", "KBLI 52311"]
 }
 </script>
