@@ -66,19 +66,30 @@ D. Uji halaman error: buka domainanda.com/tes-404 → akan muncul
 ────────────────────────────────────────────────────────────────────
 STRUKTUR FILE
 ────────────────────────────────────────────────────────────────────
-index.php            Halaman utama (onepager: beranda, layanan, proses,
-                     keunggulan, FAQ, kontak)
+index.php            Halaman utama (beranda, layanan, proses, keunggulan,
+                     testimoni, FAQ, blog terbaru, kontak)
+studi-kasus.php      Studi kasus alur kerja per jenis kegiatan
+portofolio.php       Portofolio jenis keluaran + unduhan brosur PDF
+tim.php              Tim & bidang keahlian (struktur kompetensi)
+blog.php             Blog edukasi (filter kategori)
+artikel.php          Halaman artikel blog (artikel.php?slug=...)
 proses-kontak.php    Handler form kontak (validasi + CSRF + anti-spam)
 404.php              Halaman 404 khusus
 sitemap.php          Sitemap XML dinamis (terakses sebagai /sitemap.xml)
 robots.php           Robots.txt dinamis (terakses sebagai /robots.txt)
 includes/config.php  SEMUA konten & pengaturan — edit di sini
+includes/content-blog.php          Artikel blog (tambah artikel di sini)
+includes/content-studi-kasus.php   Studi kasus (GANTI dengan proyek nyata)
+includes/content-testimoni.php     Testimoni (GANTI dengan ulasan klien)
+includes/content-portofolio.php    Jenis keluaran portofolio
+includes/content-tim.php           Kompetensi tim
 includes/functions.php  Fungsi keamanan & helper
-includes/header.php  Kerangka atas (meta SEO, navigasi, background FX)
+includes/header.php  Kerangka atas (meta SEO, JSON-LD, navigasi)
 includes/footer.php  Footer + kredit (pusatperizinan.com, digiman.id,
                      juraganwebsite.web.id) — JANGAN DIHAPUS
+assets/brosur/       Brosur PDF 1 halaman per pilar layanan (6 berkas)
 assets/css/style.css Desain futuristik lengkap (satu file)
-assets/js/main.js    Interaksi & animasi ringan (vanilla, ~9 KB)
+assets/js/main.js    Interaksi & animasi ringan (vanilla)
 assets/img/          Logo, favicon, og-image (hasil branding logo NMN)
 storage/             Pesan pelanggan & rate-limit (privat, diproteksi)
 
@@ -110,6 +121,18 @@ Data yang belum tersedia sengaja DIBIARKAN KOSONG (bukan dikarang):
 nomor WhatsApp, telepon, email korporat. Isi di includes/config.php
 agar tampil di website. Alamat Head Office, layanan, proses, FAQ,
 dan kredit footer sudah terisi lengkap.
+
+PERHATIAN — KONTEN CONTOH YANG WAJIB DIGANTI SEBELUM PROMOSI:
+• Studi kasus (includes/content-studi-kasus.php) berupa ILUSTRASI
+  alur kerja standar dengan badge "Contoh Alur" — ganti dengan
+  dokumentasi proyek klien nyata (tampilkan nama klien hanya atas
+  izin tertulis).
+• Testimoni (includes/content-testimoni.php) berupa SLOT KOSONG —
+  isi ulasan klien asli yang memberi izin tertulis.
+• Profil personel bernama pada tim.php sengaja belum dipasang —
+  tambahkan setelah data kepegawaian & persetujuan publikasi siap.
+• Langkah 15 roadmap (Google Business Profile) didaftarkan manual
+  di business.google.com memakai alamat Head Office Botanica.
 
                           — NMN Corporation —
           Dibangun untuk shared hosting. Siap dipasang hari ini.

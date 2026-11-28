@@ -659,3 +659,140 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
   #particles { display: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   v1.1 — Fase B: halaman sub (blog, studi kasus, portofolio, tim)
+   ═══════════════════════════════════════════════════════════════════ */
+.section--tight { padding: 26px 0 96px; }
+.section__more { text-align: center; margin-top: 38px; }
+
+/* ── Hero halaman + breadcrumb ── */
+.page-hero { padding: 148px 0 30px; position: relative; }
+.crumbs { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.crumbs a { color: var(--muted); transition: color .25s; }
+.crumbs a:hover { color: var(--gold-2); }
+.crumbs span[aria-hidden] { opacity: .45; font-size: 11px; }
+.crumbs__here { color: var(--gold-2); }
+.page-hero__title { font-size: clamp(2rem, 5vw, 3.1rem); max-width: 860px; }
+.page-hero__lead { max-width: 700px; color: var(--muted); margin-top: 16px; font-size: 16.5px; }
+
+/* ── Filter kategori ── */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.chip-f { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--muted); background: rgba(14, 28, 56, .35); transition: color .25s, border-color .25s, background .25s; }
+.chip-f:hover { color: var(--ink); border-color: var(--gold-3); }
+.chip-f--on { color: #14100a; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+
+/* ── Badge varian ── */
+.badge--gold { color: var(--gold-2); border-color: rgba(216, 173, 85, .45); background: rgba(216, 173, 85, .08); }
+.badge--flag { color: #ffb98a; border-color: rgba(255, 163, 102, .4); background: rgba(255, 163, 102, .08); }
+
+/* ── Kartu blog ── */
+.cards--blog { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+.card--post { display: flex; flex-direction: column; }
+.card__meta { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+.card__meta time { font-size: 12.5px; }
+.card__foot { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line-2); }
+.link-gold { color: var(--gold-2); font-weight: 600; }
+.link-gold:hover { text-decoration: underline; }
+.card--post .card__title a:hover { color: var(--gold-2); }
+
+/* ── Strip keterangan ── */
+.note-strip { background: rgba(216, 173, 85, .06); border: 1px dashed rgba(216, 173, 85, .35); color: var(--muted); border-radius: 12px; padding: 14px 18px; font-size: 14px; margin-bottom: 30px; }
+.note-strip strong { color: var(--gold-2); }
+.note-strip a { color: var(--gold-2); text-decoration: underline; }
+
+/* ── Testimoni ── */
+.tst { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.tst__card { position: relative; background: var(--glass); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+.tst__quote-mark { position: absolute; top: 8px; right: 18px; font-family: var(--font-head); font-size: 64px; color: rgba(216, 173, 85, .16); line-height: 1; }
+.tst__isi { font-size: 15px; line-height: 1.75; }
+.tst__who { display: flex; align-items: center; gap: 12px; margin-top: auto; flex-wrap: wrap; }
+.tst__ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 15px; color: #14100a; background: linear-gradient(135deg, var(--gold-2), var(--gold-3)); flex: none; }
+.tst__ident { display: flex; flex-direction: column; flex: 1; min-width: 140px; }
+.tst__nama { font-weight: 600; font-size: 14.5px; }
+.tst__per { font-size: 12.5px; color: var(--muted); }
+
+/* ── Strip CTA ── */
+.cta-strip { margin-top: 46px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(120deg, rgba(30, 52, 93, .55), rgba(14, 28, 56, .35)); display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+.cta-strip p { font-size: 16.5px; font-weight: 500; max-width: 560px; }
+
+/* ── Prose artikel ── */
+.article__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.prose { font-size: 16.5px; line-height: 1.85; }
+.prose h2 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); margin: 36px 0 12px; color: #fff; }
+.prose p { margin: 14px 0; }
+.prose strong { color: var(--gold-2); font-weight: 600; }
+.prose ul { margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+.prose ul li { position: relative; padding-left: 26px; }
+.prose ul li::before { content: '✦'; position: absolute; left: 0; top: 1px; color: var(--gold); font-size: 13px; }
+.prose__ol { counter-reset: langkah; margin: 14px 0; display: flex; flex-direction: column; gap: 14px; }
+.prose__ol li { counter-increment: langkah; position: relative; padding-left: 42px; }
+.prose__ol li::before { content: counter(langkah, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 9px; display: grid; place-items: center; font-family: var(--font-head); font-size: 12.5px; color: var(--gold); background: rgba(14, 28, 56, .5); }
+.table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line-2); border-radius: 12px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+.prose th { text-align: left; font-family: var(--font-head); font-size: 13.5px; letter-spacing: .02em; color: var(--gold-2); background: rgba(30, 52, 93, .5); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.prose td { padding: 12px 16px; border-bottom: 1px solid var(--line-2); color: var(--muted); vertical-align: top; }
+.prose tr:last-child td { border-bottom: none; }
+.prose td strong { color: var(--ink); }
+.prose__note { margin: 24px 0; padding: 14px 18px; border-radius: 12px; background: rgba(216, 173, 85, .07); border-left: 3px solid var(--gold); color: var(--muted); font-size: 14px; }
+.prose__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.prose__cta { margin-top: 38px; padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(120deg, rgba(216, 173, 85, .10), rgba(30, 52, 93, .35)); }
+.prose__cta h3 { font-size: 1.25rem; }
+.prose__cta p { color: var(--muted); margin: 10px 0 18px; }
+.article__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 38px; }
+.article__navcard { border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: rgba(14, 28, 56, .35); transition: border-color .25s, background .25s; }
+.article__navcard:hover { border-color: var(--gold-3); background: rgba(14, 28, 56, .6); }
+.article__navcard span { font-size: 12px; color: var(--muted); }
+.article__navcard strong { font-size: 14px; line-height: 1.4; }
+.article__navcard--right { text-align: right; }
+.article__navcard--empty { visibility: hidden; }
+
+/* ── Studi kasus ── */
+.case-list { display: flex; flex-direction: column; gap: 26px; }
+.case { position: relative; background: var(--glass); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 30px; overflow: hidden; }
+.case__glow { position: absolute; top: -40%; right: -15%; width: 340px; height: 340px; background: radial-gradient(circle, rgba(216, 173, 85, .10), transparent 65%); pointer-events: none; }
+.case__head { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.case__num { font-family: var(--font-head); font-size: 1.1rem; color: var(--gold); border: 1px solid var(--line); background: rgba(14, 28, 56, .5); border-radius: 12px; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.case__title { font-size: clamp(1.25rem, 2.6vw, 1.55rem); }
+.case__jenis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.case__summary { margin-top: 16px; color: var(--muted); font-size: 15.5px; }
+.case__grid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 24px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.case__col h3 { font-family: var(--font-head); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 10px; }
+.case__col p { font-size: 14.5px; color: var(--muted); }
+.case__steps { counter-reset: kasus; display: flex; flex-direction: column; gap: 11px; }
+.case__steps li { counter-increment: kasus; position: relative; padding-left: 34px; font-size: 14.5px; }
+.case__steps li::before { content: counter(kasus); position: absolute; left: 0; top: 1px; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--line); color: var(--gold); font-family: var(--font-head); font-size: 11.5px; display: grid; place-items: center; }
+.case__results { display: flex; flex-direction: column; gap: 10px; }
+.case__results li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+
+/* ── Portofolio ── */
+.cards--port { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+.port-card { display: flex; flex-direction: column; }
+.port-card__art { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: var(--gold); background: rgba(216, 173, 85, .07); border: 1px solid var(--line); margin-bottom: 16px; }
+.port-card__art svg { width: 40px; height: 40px; }
+.port-card__jenis { align-self: flex-start; margin-bottom: 12px; }
+
+/* ── Tim ── */
+.cards--team { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: stretch; }
+.team-card { display: flex; flex-direction: column; }
+.team-card .card__icon { margin-bottom: 12px; }
+.team-card__role { align-self: flex-start; margin-bottom: 10px; }
+
+/* ── Responsif v1.1 ── */
+@media (max-width: 860px) {
+  .case__grid { grid-template-columns: 1fr; }
+  .article__nav { grid-template-columns: 1fr; }
+  .article__navcard--empty { display: none; }
+  .page-hero { padding-top: 128px; }
+}
+
+/* ── Link brosur PDF pada kartu layanan & portofolio ── */
+.card__brochure {
+  display: inline-block; margin-top: 18px; padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  color: var(--gold-2); font-weight: 600; font-size: 14px;
+  transition: letter-spacing .25s;
+}
+.card__brochure:hover { letter-spacing: .04em; }
+.brosur-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; max-width: 100%; }
+.brosur-links .chip-f { max-width: 100%; overflow-wrap: break-word; }

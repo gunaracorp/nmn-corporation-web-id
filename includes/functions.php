@@ -131,3 +131,34 @@ function nmn_year(): string
 {
     return date('Y');
 }
+
+/** Format tanggal Indonesia: "2026-11-05" → "5 November 2026". */
+function tgl_id(string $ymd): string
+{
+    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+              'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    $t = strtotime($ymd . ' 00:00:00');
+    return $t !== false
+        ? date('j', $t) . ' ' . $bulan[(int) date('n', $t)] . ' ' . date('Y', $t)
+        : e($ymd);
+}
+
+/** Estimasi waktu baca artikel (menit) dari panjang isi. */
+function minute_baca(array $artikel): int
+{
+    $flatten = function (mixed $node) use (&$flatten): string {
+        if (!is_array($node)) {
+            return ' ' . (string) $node;
+        }
+        $out = '';
+        foreach ($node as $child) {
+            $out .= $flatten($child);
+        }
+        return $out;
+    };
+    $teks = '';
+    foreach ($artikel['body'] ?? [] as $b) {
+        $teks .= $flatten($b);
+    }
+    return max(1, (int) ceil(str_word_count(strip_tags($teks)) / 180));
+}

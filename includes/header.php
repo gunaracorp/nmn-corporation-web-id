@@ -3,6 +3,8 @@
 $pageTitle = $pageTitle ?? 'NMN Corporation — PT. Naharani Mandala Niaga';
 $pageDesc  = $pageDesc  ?? (string) cfg('brand.description', '');
 $isHome    = $isHome    ?? false;
+$ogType    = $ogType    ?? 'website';
+$jsonLd    = $jsonLd    ?? [];
 $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 ?><!DOCTYPE html>
 <html lang="id">
@@ -16,7 +18,11 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <link rel="canonical" href="<?= e('https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
 
 <!-- Open Graph -->
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= e($ogType) ?>">
+<?php if ($ogType === 'article'): ?>
+<meta property="article:published_time" content="<?= e($articleDate ?? '') ?>">
+<meta property="article:section" content="<?= e($articleCategory ?? '') ?>">
+<?php endif; ?>
 <meta property="og:site_name" content="<?= e(cfg('brand.name', 'NMN Corporation')) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
@@ -58,6 +64,11 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
   "knowsAbout": ["Perizinan Berusaha", "NIB OSS-RBA", "Kesesuaian Tata Ruang", "SPPL", "UKL-UPL", "AMDAL", "AMDALNET", "GIS dan Pemetaan"]
 }
 </script>
+<?php foreach ($jsonLd as $ldBlock): ?>
+<script type="application/ld+json">
+<?= json_encode($ldBlock, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>
+</script>
+<?php endforeach; ?>
 </head>
 <body class="<?= $isHome ? 'is-home' : '' ?>">
 
@@ -93,7 +104,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 
     <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
       <?php foreach (cfg('nav', []) as $item): ?>
-        <a href="#<?= e($item['id']) ?>"><?= e($item['label']) ?></a>
+        <a href="<?= e($item['href'] ?? ('#' . $item['id'])) ?>"><?= e($item['label']) ?></a>
       <?php endforeach; ?>
       <a class="btn btn--gold btn--sm nav__cta" href="#kontak">Konsultasi&nbsp;Gratis</a>
     </nav>

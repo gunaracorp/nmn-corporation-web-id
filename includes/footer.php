@@ -25,8 +25,10 @@
       <h4>Navigasi</h4>
       <ul>
         <?php foreach (cfg('nav', []) as $item): ?>
-          <li><a href="#<?= e($item['id']) ?>"><?= e($item['label']) ?></a></li>
+          <li><a href="<?= e($item['href'] ?? ('#' . $item['id'])) ?>"><?= e($item['label']) ?></a></li>
         <?php endforeach; ?>
+        <li><a href="portofolio.php">Portofolio</a></li>
+        <li><a href="tim.php">Tim &amp; Keahlian</a></li>
       </ul>
     </div>
 

@@ -35,49 +35,57 @@ return [
     ],
 
     // ── Navigasi utama ───────────────────────────────────────────────────
+    // 'href' diberikan untuk halaman terpisah; tanpa 'href' = anchor di beranda.
     'nav' => [
-        ['id' => 'beranda',  'label' => 'Beranda'],
-        ['id' => 'layanan',  'label' => 'Layanan'],
-        ['id' => 'proses',   'label' => 'Proses'],
-        ['id' => 'keunggulan', 'label' => 'Keunggulan'],
-        ['id' => 'faq',      'label' => 'FAQ'],
-        ['id' => 'kontak',   'label' => 'Kontak'],
+        ['id' => 'beranda',     'label' => 'Beranda',     'href' => 'index.php#beranda'],
+        ['id' => 'layanan',     'label' => 'Layanan',     'href' => 'index.php#layanan'],
+        ['id' => 'proses',      'label' => 'Proses',      'href' => 'index.php#proses'],
+        ['id' => 'studi-kasus', 'label' => 'Studi Kasus', 'href' => 'studi-kasus.php'],
+        ['id' => 'blog',        'label' => 'Blog',        'href' => 'blog.php'],
+        ['id' => 'faq',         'label' => 'FAQ',         'href' => 'index.php#faq'],
+        ['id' => 'kontak',      'label' => 'Kontak',      'href' => 'index.php#kontak'],
     ],
 
     // ── Layanan (data-driven) ────────────────────────────────────────────
     'services' => [
         [
             'icon'   => 'license',
+            'brosur' => 'assets/brosur/brosur-01-perizinan-berusaha.pdf',
             'title'  => 'Perizinan Berusaha & Legalitas',
             'desc'   => 'Pengurusan NIB melalui OSS-RBA, dokumen pendirian, dan konsolidasi legalitas perusahaan agar seluruh izin usaha Anda sah, tertib, dan siap audit.',
             'points' => ['NIB & OSS-RBA', 'SK Pendirian Perusahaan', 'Konsolidasi Dokumen Legalitas'],
         ],
         [
             'icon'   => 'map',
+            'brosur' => 'assets/brosur/brosur-02-tata-ruang-kkpr.pdf',
             'title'  => 'Kesesuaian Tata Ruang & Verifikasi Lokasi',
             'desc'   => 'Verifikasi titik koordinat dan tapak proyek terhadap RTRW & RDTR, termasuk permohonan penilaian kesesuaian kegiatan pemanfaatan ruang.',
             'points' => ['Verifikasi Titik & Tapak', 'Kajian RTRW / RDTR', 'Peta Referensi Koordinat'],
         ],
         [
             'icon'   => 'leaf',
+            'brosur' => 'assets/brosur/brosur-03-dokumen-lingkungan.pdf',
             'title'  => 'Dokumen Lingkungan',
             'desc'   => 'Penyusunan SPPL pernyataan mandiri, UKL-UPL, hingga AMDAL — disusun sesuai jenis risiko kegiatan dan ketentuan yang berlaku.',
             'points' => ['SPPL Pernyataan Mandiri', 'UKL-UPL', 'AMDAL Terintegrasi'],
         ],
         [
             'icon'   => 'cloud',
+            'brosur' => 'assets/brosur/brosur-04-amdalnet-pengarsipan.pdf',
             'title'  => 'AMDALNET & Pengarsipan Digital',
             'desc'   => 'Pengunggahan dan perbaikan format dokumen pada platform AMDALNET: paket shapefile, peta lampiran, hingga penyeragaman berkas teknis.',
             'points' => ['Unggah & Perbaikan Berkas', 'Seragam Format SHP', 'Pengarsipan Rapi'],
         ],
         [
             'icon'   => 'pin',
+            'brosur' => 'assets/brosur/brosur-05-gis-pemetaan.pdf',
             'title'  => 'GIS & Pemetaan Teknis',
             'desc'   => 'Pembuatan shapefile titik dan poligon proyek pada sistem proyeksi WGS 84, data atribut tapak, serta peta lokasi siap unduh untuk kebutuhan perizinan.',
             'points' => ['Shapefile Titik & Poligon', 'Data Atribut Tapak', 'Peta Siap Unduh'],
         ],
         [
             'icon'   => 'chart',
+            'brosur' => 'assets/brosur/brosur-06-konsultasi-manajemen.pdf',
             'title'  => 'Konsultasi & Manajemen Bisnis',
             'desc'   => 'Pendampingan kepatuhan usaha: peta jalan perizinan, monitoring kewajiban berkala, dan administrasi perusahaan yang tertib sejak awal.',
             'points' => ['Peta Jalan Perizinan', 'Monitoring Kewajiban', 'Administrasi Tertib'],
