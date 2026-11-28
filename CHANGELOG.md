@@ -1,5 +1,18 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v2.2.0 — Fase C Tuntas: Auto-Responder, Lead Magnet & A/B Test
+Tanggal: 28 November 2026
+
+### Ditambahkan
+- **Auto-responder email** (Langkah 20): pengunjung yang mengisi email di form kontak menerima balasan otomatis — bukti terima, ekspektasi quotation 1×24 jam, link materi gratis, dan 2 kontak WhatsApp. Flag `form.autoreply` di config; kegagalan kirim tidak mengubah status form.
+- **Pusat Unduhan** di beranda (seksi baru sebelum Kontak, Langkah 21-22) dengan 2 materi gratis tanpa registrasi:
+  - **Checklist Pengadaan 12 Poin** (lead magnet baru, 1 halaman A4, ReportLab + palet cascade) — 12 poin praktis dengan kolom centang: anggaran, spesifikasi, pemilihan vendor, legalitas, quotation, kontrak, QC, arsip, evaluasi, kemitraan.
+  - **Brosur Lengkap NMN** — 4 brosur layanan digabung jadi satu PDF (pdfunite).
+- **A/B test hero CTA** (Langkah 24): 2 varian — A (Minta Penawaran / Jelajahi Pilar Bisnis) vs B (Konsultasi Gratis Hari Ini / Unduh Starter Kit → seksi unduhan). Penugasan 50:50 via localStorage, varian tercatat di `data-hero-variant` untuk analitik.
+
+### Diperbaiki
+- Seluruh Fase C (Langkah 19-27) kini tuntas: WhatsApp (v2.1.0) + auto-responder + lead magnet + A/B test. Siklus berikutnya: Fase D — Portal Klien v1.
+
 ## v2.1.0 — Konsultan Perizinan, Backlink Mitra & Widget WhatsApp
 Tanggal: 28 November 2026
 

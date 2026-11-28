@@ -960,6 +960,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 .izin-mitra__links a:hover { border-color: var(--gold-2); background: rgba(216, 173, 85, .14); }
 .izin-mitra__cta { flex-shrink: 0; }
 
+/* ── Pusat Unduhan / lead magnet (v2.2) ── */
+.unduh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 880px; margin: 0 auto; }
+.unduh-card { display: flex; flex-direction: column; }
+.unduh-card__badge { align-self: flex-start; margin-bottom: 12px; }
+.unduh-card .card__desc { flex-grow: 1; }
+.unduh-card__cta { align-self: flex-start; margin-top: 14px; }
+
 /* ── Widget WhatsApp mengambang (v2.1) ── */
 .wa-widget { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .wa-widget__btn {

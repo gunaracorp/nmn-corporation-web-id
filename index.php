@@ -394,6 +394,35 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- ══════════════ PUSAT UNDUHAN (LEAD MAGNET) ══════════════ -->
+<section class="section section--alt" id="unduhan">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Pusat Unduhan</p>
+      <h2 class="section__title">Starter Kit <span class="grad-text">Pengadaan Anda</span></h2>
+      <p class="section__lead">
+        Materi gratis, tanpa registrasi — pakai untuk rapat pengadaan berikutnya
+        atau serahkan ke tim pengadaan Anda sebagai rujukan bersama.
+      </p>
+    </header>
+
+    <div class="unduh-grid">
+      <?php foreach (cfg('downloads', []) as $i => $d): ?>
+        <?php if (empty($d['file']) || !is_file(__DIR__ . '/' . $d['file'])) continue; ?>
+        <article class="card unduh-card" data-reveal style="--d: <?= $i * 80 ?>ms">
+          <div class="card__glow" aria-hidden="true"></div>
+          <span class="badge badge--gold unduh-card__badge"><?= e($d['badge']) ?></span>
+          <h3 class="card__title"><?= e($d['judul']) ?></h3>
+          <p class="card__desc"><?= e($d['desc']) ?></p>
+          <a class="btn btn--gold btn--sm unduh-card__cta" href="<?= e(asset($d['file'])) ?>" download>
+            Unduh PDF <span aria-hidden="true">↧</span>
+          </a>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════ KONTAK ══════════════ -->
 <section class="section section--contact" id="kontak">
   <div class="container">

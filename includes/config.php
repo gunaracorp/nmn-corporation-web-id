@@ -190,6 +190,23 @@ return [
     'form' => [
         'notify'      => true,   // kirim notifikasi email jika 'contact.email' terisi
         'store'       => true,   // simpan pesan ke storage/ sebagai cadangan
+        'autoreply'   => true,   // balasan otomatis ke pengunjung yang mengisi email (bukti terima)
         'max_per_ip'  => 5,      // maksimal pesan per jam per IP
+    ],
+
+    // ── Pusat Unduhan (lead magnet — materi gratis tanpa registrasi) ─────
+    'downloads' => [
+        [
+            'badge' => 'Starter Kit · Gratis',
+            'judul' => 'Checklist Pengadaan 12 Poin',
+            'desc'  => 'Panduan 1 halaman untuk tim pengadaan instansi & korporasi: dari anggaran dan spesifikasi hingga QC, arsip dokumen, dan evaluasi vendor. Lengkap dengan kolom centang.',
+            'file'  => 'assets/unduh/Checklist-Pengadaan-12-Poin-NMN.pdf',
+        ],
+        [
+            'badge' => 'Brosur · 4 Lembar',
+            'judul' => 'Brosur Lengkap NMN',
+            'desc'  => 'Kapabilitas lengkap dalam satu PDF: pengadaan ATK & perlengkapan kantor, peralatan teknik & safety, konveksi & seragam, serta angkutan barang & rental.',
+            'file'  => 'assets/unduh/Brosur-Lengkap-NMN-Corporation.pdf',
+        ],
     ],
 ];

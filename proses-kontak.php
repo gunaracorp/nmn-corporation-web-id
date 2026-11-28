@@ -76,6 +76,35 @@ if (cfg('form.notify') && ($to = cfg('contact.email'))) {
     $mailed = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
+// Auto-responder ke pengunjung (bila mengisi email) — bukti terima + ekspektasi jelas
+// (roadmap Fase C). Kegagalan kirim tidak memengaruhi status form.
+if ($email !== '' && cfg('form.autoreply', true)) {
+    $host    = $_SERVER['HTTP_HOST'] ?? 'www.nmncorporation.web.id';
+    $waLines = [];
+    foreach (cfg('contact.whatsapp_list', []) as $waRow) {
+        $waLines[] = '- ' . ($waRow['label'] ?? 'WhatsApp') . ': ' . ($waRow['tampil'] ?? '');
+    }
+    $arSubject = 'Terima kasih, ' . $nama . ' — permintaan Anda sudah kami terima';
+    $arBody    = "Halo {$nama},\n\n"
+        . "Terima kasih sudah menghubungi PT. Naharani Mandala Niaga.\n"
+        . "Permintaan Anda untuk kebutuhan \"{$layanan}\" sudah masuk antrean kami dan\n"
+        . "quotation resmi akan dikirim maksimal 1x24 jam kerja.\n\n"
+        . "Sementara menunggu, silakan pakai materi gratis kami:\n"
+        . "- Checklist Pengadaan 12 Poin:\n  https://{$host}/assets/unduh/Checklist-Pengadaan-12-Poin-NMN.pdf\n"
+        . "- Brosur lengkap layanan:\n  https://{$host}/assets/unduh/Brosur-Lengkap-NMN-Corporation.pdf\n\n"
+        . "Butuh jawaban cepat? WhatsApp kami:\n"
+        . implode("\n", $waLines) . "\n\n"
+        . "Salam hangat,\n"
+        . "PT. Naharani Mandala Niaga — Pengadaan, Konveksi & Logistik\n"
+        . "https://{$host}";
+    $arHeaders = implode("\r\n", [
+        'From: PT. Naharani Mandala Niaga <no-reply@' . $host . '>',
+        'Content-Type: text/plain; charset=UTF-8',
+        'X-Mailer: PHP/' . phpversion(),
+    ]);
+    @mail($email, '=?UTF-8?B?' . base64_encode($arSubject) . '?=', $arBody, $arHeaders);
+}
+
 // Status sukses = pesan berhasil tersimpan (bisa dibaca dari storage/ atau panel file).
 header('Location: /index.php?status=' . ($saved ? 'sukses' : 'gagal') . '#kontak');
 exit;

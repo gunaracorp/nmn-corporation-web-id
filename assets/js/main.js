@@ -68,6 +68,33 @@
     });
   }
 
+  /* ── A/B test hero CTA (roadmap Langkah 24) ─────────────
+     Varian A (kontrol): Minta Penawaran / Jelajahi Pilar Bisnis
+     Varian B         : Konsultasi Gratis Hari Ini / Unduh Starter Kit (#unduhan)
+     Penugasan 50:50, tersimpan di localStorage agar konsisten per pengunjung;
+     varian tercatat di data-hero-variant pada .hero (siap dibaca analytics). */
+  var heroSec = document.querySelector('.hero');
+  var heroCta = document.querySelector('.hero__cta');
+  if (heroSec && heroCta) {
+    var abKey = 'nmn_ab_hero';
+    var abVariant = null;
+    try { abVariant = localStorage.getItem(abKey); } catch (e) {}
+    if (abVariant !== 'A' && abVariant !== 'B') {
+      abVariant = Math.random() < 0.5 ? 'A' : 'B';
+      try { localStorage.setItem(abKey, abVariant); } catch (e) {}
+    }
+    if (abVariant === 'B') {
+      var abBtn1 = heroCta.querySelector('.btn--gold');
+      var abBtn2 = heroCta.querySelector('.btn--ghost');
+      if (abBtn1 && abBtn1.childNodes[0]) abBtn1.childNodes[0].nodeValue = 'Konsultasi Gratis Hari Ini ';
+      if (abBtn2) {
+        abBtn2.setAttribute('href', '#unduhan');
+        abBtn2.textContent = 'Unduh Starter Kit \u2193';
+      }
+    }
+    heroSec.setAttribute('data-hero-variant', abVariant);
+  }
+
   /* ── Menu mobile ───────────────────────────────────────── */
   var burger = $('#navBurger');
   var links = $('#navLinks');
