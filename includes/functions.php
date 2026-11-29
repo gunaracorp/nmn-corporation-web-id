@@ -76,9 +76,10 @@ function e(mixed $value): string
 /** URL aset dengan cache-busting berbasis waktu modifikasi file. */
 function asset(string $path): string
 {
-    $file = dirname(__DIR__) . $path; // includes/.. = root proyek
-    $v = is_file($file) ? filemtime($file) : time();
-    return e($path) . '?v=' . $v;
+    $clean = '/' . ltrim($path, '/');   // v3.0.5: selalu root-relative — aman di /tim/, /blog/, dst.
+    $file  = dirname(__DIR__) . $clean; // includes/.. = root proyek
+    $v     = is_file($file) ? filemtime($file) : time();
+    return e($clean) . '?v=' . $v;
 }
 
 /** Token CSRF sekali pakai per sesi. */

@@ -1,5 +1,24 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.5 — Foto Tim Pulih + Bagan Organisasi di Beranda
+Tanggal: 29 November 2026
+
+### Diperbaiki
+- **Foto tim hilang di `/tim/`** — akar masalah: `asset('assets/img/tim/…')` tanpa leading slash;
+  di `/tim.php` (root) resolusinya benar, tetapi sejak URL bersih `/tim/` browser meminta
+  `/tim/assets/img/tim/…` → 404. `asset()` kini **selalu root-relative** (`/assets/…`) — sekali
+  perbaikan untuk semua aset (foto tim, brosur PDF, unduhan) di kedalaman folder mana pun.
+
+### Ditambahkan
+- **Bagan Struktur Organisasi ISO 9001:2015 kini tampil di beranda** (`/#struktur-organisasi`,
+  setelah Ruang Lingkup KBLI) — markup diekstrak ke `includes/bagan-organisasi.php` dan dipakai
+  bersama halaman Tim (sumber tunggal, tanpa duplikasi).
+- Footer: link "Struktur Organisasi"; sitemap (XML statis + PHP dinamis) mendapat anchor baru.
+
+### Diverifikasi
+- Lint bersih; 5 foto `/assets/img/tim/*.jpg` → 200 via halaman `/tim/`; bagan muncul di `/` dan
+  `/tim/` dari satu include; semua halaman utama tetap 200 tanpa warning.
+
 ## v3.0.4 — URL Bersih Tanpa .php (Alamat Profesional)
 Tanggal: 29 November 2026
 

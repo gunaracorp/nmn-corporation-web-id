@@ -21,6 +21,7 @@ $pages = [
     ['loc' => '#layanan',   'priority' => '0.7', 'freq' => 'monthly'],
     ['loc' => '#katalog',   'priority' => '0.7', 'freq' => 'monthly'],
     ['loc' => '#legalitas', 'priority' => '0.6', 'freq' => 'monthly'],
+    ['loc' => '#struktur-organisasi', 'priority' => '0.6', 'freq' => 'monthly'],
     ['loc' => '#proses',    'priority' => '0.7', 'freq' => 'monthly'],
     ['loc' => '#testimoni', 'priority' => '0.6', 'freq' => 'monthly'],
     ['loc' => '#faq',       'priority' => '0.7', 'freq' => 'monthly'],

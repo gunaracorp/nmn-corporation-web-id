@@ -311,6 +311,13 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- ══════════════ STRUKTUR ORGANISASI (ISO 9001:2015) ══════════════ -->
+<section class="section" id="struktur-organisasi">
+  <div class="container">
+<?php require __DIR__ . '/includes/bagan-organisasi.php'; ?>
+  </div>
+</section>
+
 <!-- ══════════════ TESTIMONI ══════════════ -->
 <?php $testimoni = require __DIR__ . '/includes/content-testimoni.php'; ?>
 <section class="section section--alt" id="testimoni">

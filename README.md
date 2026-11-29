@@ -7,7 +7,7 @@
 <br/>
 
 ![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Versi](https://img.shields.io/badge/versi-3.0.4-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
+![Versi](https://img.shields.io/badge/versi-3.0.5-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
 ![WCAG](https://img.shields.io/badge/WCAG_2.1-AA_%2F_AAA-148043?style=for-the-badge&logo=webcomponentsdotorg&logoColor=white)
 ![Database](https://img.shields.io/badge/database-ZERO-27447C?style=for-the-badge&logo=databricks&logoColor=white)
 ![Shared hosting](https://img.shields.io/badge/shared_hosting-SIAP-8fb7e8?style=for-the-badge&logo=cpanel&logoColor=white)
