@@ -7,6 +7,26 @@
 
 declare(strict_types=1);
 
+// ── Lapisan tahan-banting: polyfill mbstring (v3.0.2) ────────────────
+// Bila ekstensi mbstring belum diaktifkan di hosting, PHP MATI mendadak
+// ("Call to undefined function mb_strtolower()") di tengah halaman —
+// gejalanya halaman terpotong / preloader tak pernah selesai.
+// Teks situs ini (Bahasa Indonesia) praktis ASCII, jadi fallback berikut
+// menjaga halaman tetap UTUH. Begitu mbstring diaktifkan di panel,
+// fungsi asli yang lebih pintar (Unicode penuh) otomatis dipakai.
+if (!function_exists('mb_strtolower')) {
+    function mb_strtolower(string $string, ?string $encoding = null): string
+    {
+        return strtolower($string);
+    }
+}
+if (!function_exists('mb_substr')) {
+    function mb_substr(string $string, int $start, ?int $length = null, ?string $encoding = null): string
+    {
+        return $length === null ? substr($string, $start) : substr($string, $start, $length);
+    }
+}
+
 // ── Pemeriksaan versi (sintaks 8.0 agar pesan ramah sempat tampil
 //    di PHP lama, sebelum berkas ber-sintaks 8.5 dikompilasi) ──────
 if (PHP_VERSION_ID < 80500) {

@@ -1,31 +1,41 @@
 # ════════════════════════════════════════════════════════════════
-#  NMN CORPORATION — Konfigurasi Apache untuk Shared Hosting
-#  Kompatibel: Apache 2.4 (cPanel / Plesk umumnya siap pakai)
+#  NMN CORPORATION — .htaccess FULL POWER (v3.0.2)
+#  PT. Naharani Mandala Niaga · kompatibel Apache 2.4 / LiteSpeed
+#  Aturan anti-500: setiap blok dibungkus <IfModule> sehingga bila
+#  modulnya tak ada, barisnya dilewati — situs tidak pernah mati
+#  gara-gara berkas ini. Letakkan di public_html (root), GANTI total.
 # ════════════════════════════════════════════════════════════════
 
-# ---- Halaman error ----
+# ---- Halaman error khusus NMN ----
 ErrorDocument 404 /404.php
 
-# ---- Kompresi GZIP (hemat bandwidth, halaman lebih cepat) ----
+# ---- Charset default semua respons ----
+AddDefaultCharset UTF-8
+
+# ---- Kompresi GZIP (hemat bandwidth, buka lebih cepat) ----
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
   AddOutputFilterByType DEFLATE application/javascript application/x-javascript
-  AddOutputFilterByType DEFLATE application/xml application/rss+xml image/svg+xml
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
 </IfModule>
 
-# ---- Cache browser aset statis ----
+# ---- Cache browser untuk aset statis ----
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/png              "access plus 30 days"
   ExpiresByType image/jpeg             "access plus 30 days"
   ExpiresByType image/webp             "access plus 30 days"
+  ExpiresByType image/gif              "access plus 30 days"
   ExpiresByType image/svg+xml          "access plus 30 days"
+  ExpiresByType application/pdf        "access plus 30 days"
   ExpiresByType text/css               "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
   ExpiresByType text/html              "access plus 0 seconds"
+  ExpiresByType application/json       "access plus 0 seconds"
 </IfModule>
 
-# ---- Header keamanan ----
+# ---- Header keamanan (terpasang di semua respons) ----
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -34,22 +44,65 @@ ErrorDocument 404 /404.php
   Header always set X-XSS-Protection "1; mode=block"
 </IfModule>
 
-# ---- Sembunyikan daftar isi direktori ----
+# ---- Nonaktifkan daftar isi direktori ----
+# (Jarang: ada hosting yang melarang direktif 'Options' di .htaccess —
+#  bila muncul Error 500 setelah pasang berkas ini, cukup hapus baris
+#  di bawah; semua aturan lain tetap aman berjalan.)
 Options -Indexes
 
-# ---- Rewrite: sitemap & robots dinamis + WWW/HTTPS (opsional) ----
+# ---- Blokir folder internal (bekerja TANPA mod_rewrite sekalipun) ----
+# storage/  = data privat (pesan pelanggan, akun, dokumen klien)
+# includes/ = mesin situs (tidak untuk diakses langsung)
+# scripts/  = alat CLI (buat akun admin/klien) — hanya lewat terminal
+Redirect 403 /storage
+Redirect 403 /includes
+Redirect 403 /scripts
+Redirect 403 /.git
+
+# ---- Lindungi berkas sensitif ----
+# CATATAN: robots.txt SENGAJA tidak masuk daftar — ia harus publik
+# agar mesin pencari bisa membacanya.
+<FilesMatch "\.(json|jsonl|md|bak|log|ini|sh|zip|sql|sqlite|env|lock)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Config tak perlu diakses langsung dari browser (include internal aman)
+<Files "config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
+
+# ---- Rewrite: URL bersih + sitemap/robots dinamis ----
+# Pintar dua arah: BERKAS STATIS MENANG bila ada (robots.txt &
+# sitemap.xml di root); bila tidak ada → dihasilkan dinamis oleh PHP.
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # robots.txt & sitemap.xml dihasilkan dinamis (host otomatis terdeteksi)
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^robots\.txt$   robots.php   [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^sitemap\.xml$  sitemap.php  [L]
 
   # Alihkan index.php → URL bersih "/"
   RewriteCond %{THE_REQUEST} /index\.php [NC]
   RewriteRule ^(.*)index\.php$ /$1 [R=301,L]
 
-  # OPSIONAL — buka komentar dua blok di bawah setelah SSL aktif:
+  # ══ OPSIONAL — PAKSA HTTPS ══
+  # JANGAN dibuka dulu selama domain lewat proxy DNSCloud (risiko
+  # redirect loop). Bila suatu saat akses langsung ke server dan SSL
+  # origin aktif, buka komentar 4 baris di bawah.
+  #
   # RewriteCond %{HTTPS} off
   # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
   #
@@ -62,17 +115,3 @@ Options -Indexes
   php_flag display_errors Off
   php_flag log_errors On
 </IfModule>
-
-# ---- Lindungi file sensitif ----
-<FilesMatch "\.(json|jsonl|md|txt|bak|log|ini)$">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-</FilesMatch>
-
-# Blokir akses langsung ke config (menyertakan include functions.php akan 403 juga)
-<Files "config.php">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-</Files>

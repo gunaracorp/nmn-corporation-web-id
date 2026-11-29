@@ -1,5 +1,19 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.2 — Perbaikan Situs Live: Tahan-Tanpa-mbstring + .htaccess Full Power + SEO Statis
+Tanggal: 29 November 2026
+
+### Diagnosis produksi (nmncorporation.web.id)
+- Gejala: beranda "loading terus, isi tak terlihat" (preloader macet) + blog/artikel 500.
+- Bukti: HTML live terpotong di byte 36.863 — TEPAT sebelum hasil `mb_strtolower()` pada kartu KBLI pertama (`index.php:277`); render lokal penuh = 69.317 byte. `clean_text()` (berisi `mb_substr`) dipanggil sebelum output di `blog.php:17` & `artikel.php:12` → 500/0 byte. Halaman tanpa `mb_*` (tim, studi-kasus, portofolio) utuh semua.
+- **Akar: ekstensi `mbstring` tidak aktif di hosting** → PHP fatal di tengah render → footer + `<script>` tak terkirim → preloader tak pernah ditutup.
+- Temuan tambahan: `mod_rewrite`/AllowOverride mati di server (robots.txt & sitemap.xml 404, `index.php` tak di-redirect 301, header keamanan tak terpasang).
+
+### Ditambahkan
+- **Polyfill mbstring** di `includes/functions.php` (v3.0.2): `mb_strtolower` & `mb_substr` didefinisikan otomatis bila ekstensi mati (teks Indonesia aman-ASCII) — situs kini TIDAK PERNAH mati gara-gara mbstring; begitu ekstensi diaktifkan, fungsi asli Unicode yang dipakai.
+- **`.htaccess` full power**: semua blok dibungkus `<IfModule>` (anti-500); `AddDefaultCharset`; deny `storage/`, `includes/`, `scripts/`, `.git` via `Redirect 403` (jalan tanpa mod_rewrite); FilesMatch diperluas (zip/sql/env/lock/sh) dengan `robots.txt` sengaja dikecualikan agar tetap publik; fallback authz untuk Apache lama; kondisi `!-f` sehingga berkas statis menang atas rewrite.
+- **`robots.txt` & `sitemap.xml` statis** (16 URL, domain produksi) — SEO tetap jalan walau mod_rewrite mati; jika rewrite hidup, versi dinamis otomatis menang.
+
 ## v3.0.1 — README Sinematik + Tutorial Hulu-ke-Hilir untuk Orang Awam
 Tanggal: 29 November 2026
 
