@@ -10,8 +10,8 @@
  *   Senior Konsultan Manajemen Bisnis dan Perizinan : Gugun Gunara (mitra)
  *
  * Struktur array: 'nama', 'jabatan', 'inisial', 'bio', 'fokus' (poin), 'foto' (opsional).
- * FOTO: tersimpan di assets/img/tim/ (persegi 480x480). Foto Komisaris, Direktur Utama,
- * Manager Operasional, dan Manager Keuangan sudah terpasang (v2.2.1).
+ * FOTO: tersimpan di assets/img/tim/ (persegi 480x480). Kelima pimpinan sudah
+ * berfoto (v3.0.3 — termasuk Gugun Gunara: gugun.jpg).
  * Untuk menambah foto baru: unggah ke assets/img/tim/ lalu tambah key
  * 'foto' => 'assets/img/tim/<nama>.jpg' — tanpa key tampil placeholder "Foto menyusul".
  * Konsultan mitra punya key 'mitra' (array label/url/domain) untuk backlink jaringannya.
@@ -64,6 +64,7 @@ return [
         'sapaan'    => 'Gugun Gunara',
         'jabatan'   => 'Senior Konsultan Manajemen Bisnis dan Perizinan',
         'inisial'   => 'GG',
+        'foto'      => 'assets/img/tim/gugun.jpg',
         'konsultan' => true,
         'bio'       => 'Mendampingi NMN dalam manajemen bisnis dan pengurusan perizinan — legalitas usaha, izin, dan kepatuhan dokumen disiapkan benar sejak awal. Pimpinan Top Konsultan, Pusat Perizinan, dan Digiman.',
         'fokus'     => ['Manajemen bisnis & perizinan', 'Legalitas & kepatuhan dokumen', 'Struktur & arah bisnis'],

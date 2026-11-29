@@ -1,5 +1,22 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.3 — Bagan Struktur Organisasi ISO 9001:2015 + Foto Gugun Gunara
+Tanggal: 29 November 2026
+
+### Ditambahkan
+- **Bagan struktur organisasi kelas premium** di `tim.php` — selaras ISO 9001:2015, murni CSS tanpa JS:
+  - Tingkat pengawasan: **Komisaris** (dashed) & **Penasehat Strategis — Senior Konsultan** (dashed) menyambung ke
+  - **Direktur Utama** (Pimpinan Puncak — Pasal 5.1) → T-bar ke **Manager Operasional** & **Manager Keuangan & Admin** (Pasal 5.3) → 6 divisi pelaksana **tanpa nama pribadi** (Pengadaan & Perdagangan, Konveksi & Merchandise, Logistik & Angkutan, Rental Armada, Keuangan & Penagihan, Administrasi & Dokumentasi) + **Perwakilan Manajemen Mutu/QMR** lintas divisi (Pasal 9.2 & 10).
+  - Pita ISO: badge `ISO 9001:2015`, peta pasal 5–10, chip siklus **PDCA**; legenda garis komando vs pengawasan/penasehat.
+  - Konektor presisi murni CSS (kolom tanpa gap → pusat sel tepat di 1/6·3/6·5/6); kartu divisi tinggi seragam; runtuh rapi jadi tumpukan ber-rel emas di layar ≤720px; hormati `prefers-reduced-motion`.
+- **Foto Gugun Gunara** (`assets/img/tim/gugun.jpg`, persegi 480×480 dari foto profil GConsultant yang diunggul pemilik) — kartu konsultan kini memakai foto sungguhan (sebelumnya placeholder "Foto menyusul").
+
+### Dipertahankan (sesuai permintaan)
+- Nama pimpinan yang sudah fix tetap jalan: Nani Yuningsih, Na Hari Andazani, Ramayandi, Yadi Edi Sunandar, Gugun Gunara; posisi lain memakai jabatan/bagian saja.
+
+### Diverifikasi
+- Lint 34 file PHP bersih; 9 halaman smoke-test 200 tanpa warning; bagan 12 simpul + 6 divisi + foto terpasang; screenshot bukti visual desktop (1440px) & mobile (390px) di `download/bukti-visual/tim-bagan-*.png`.
+
 ## v3.0.2 — Perbaikan Situs Live: Tahan-Tanpa-mbstring + .htaccess Full Power + SEO Statis
 Tanggal: 29 November 2026
 
