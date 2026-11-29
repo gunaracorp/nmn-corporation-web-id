@@ -5,7 +5,6 @@ $pageDesc  = $pageDesc  ?? (string) cfg('brand.description', '');
 $isHome    = $isHome    ?? false;
 $ogType    = $ogType    ?? 'website';
 $jsonLd    = $jsonLd    ?? [];
-$baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 ?><!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,7 +26,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <meta property="og:site_name" content="<?= e(cfg('brand.name', 'NMN Corporation')) ?>">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
 <meta property="og:description" content="<?= e($pageDesc) ?>">
-<meta property="og:image" content="<?= e('https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $baseUrl . '/assets/img/og-image.jpg') ?>">
+<meta property="og:image" content="<?= e('https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/assets/img/og-image.jpg') ?>">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -108,12 +107,12 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
   <canvas id="particles"></canvas>
 </div>
 
-<a class="skip-link" href="#beranda">Langsung ke konten</a>
+<a class="skip-link" href="/#beranda">Langsung ke konten</a>
 
 <!-- Navigasi -->
 <header class="nav" id="topbar">
   <div class="nav__inner container">
-    <a class="nav__brand" href="#beranda" aria-label="<?= e(cfg('brand.legal')) ?> — beranda">
+    <a class="nav__brand" href="/" aria-label="<?= e(cfg('brand.legal')) ?> — beranda">
       <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="Logo PT. Naharani Mandala Niaga" width="46" height="24" class="nav__logo">
       <span class="nav__name">
         <strong>Naharani Mandala Niaga</strong>
@@ -125,7 +124,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
       <?php foreach (cfg('nav', []) as $item): ?>
         <a href="<?= e($item['href'] ?? ('#' . $item['id'])) ?>"><?= e($item['label']) ?></a>
       <?php endforeach; ?>
-      <a class="btn btn--gold btn--sm nav__cta" href="#kontak">Konsultasi&nbsp;Gratis</a>
+      <a class="btn btn--gold btn--sm nav__cta" href="/#kontak">Konsultasi&nbsp;Gratis</a>
     </nav>
 
     <button class="nav__burger" id="navBurger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">

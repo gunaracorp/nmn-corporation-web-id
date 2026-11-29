@@ -70,11 +70,17 @@ STRUKTUR FILE
 ────────────────────────────────────────────────────────────────────
 index.php            Halaman utama (beranda, layanan, proses, keunggulan,
                      testimoni, FAQ, blog terbaru, kontak)
-studi-kasus.php      Studi kasus alur kerja per jenis kegiatan
-portofolio.php       Portofolio jenis keluaran + unduhan brosur PDF
-tim.php              Tim & bidang keahlian (struktur kompetensi)
-blog.php             Blog edukasi (filter kategori)
-artikel.php          Halaman artikel blog (artikel.php?slug=...)
+studi-kasus.php      301 → /studi-kasus/   (URL lama tetap hidup)
+portofolio.php       301 → /portofolio/
+tim.php              301 → /tim/
+blog.php             301 → /blog/ (+ query ?kat)
+artikel.php          301 → /artikel/<slug>/ atau /blog/
+blog/index.php       Halaman bersih /blog/
+studi-kasus/index.php Halaman bersih /studi-kasus/
+portofolio/index.php  Halaman bersih /portofolio/
+tim/index.php         Halaman bersih /tim/ (bagan ISO 9001:2015)
+artikel/<slug>/index.php  Halaman bersih artikel (satu shim per slug)
+pages/*.page.php      Konten asli halaman (sumber tunggal — edit di sini)
 proses-kontak.php    Handler form kontak (validasi + CSRF + anti-spam)
 404.php              Halaman 404 khusus
 sitemap.php          Sitemap XML dinamis (terakses sebagai /sitemap.xml)

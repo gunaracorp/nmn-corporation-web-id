@@ -1,7 +1,8 @@
 <?php
 /**
- * Sitemap dinamis — halaman statis + artikel blog (Langkah 14 Roadmap).
- * Diakses melalui /sitemap.xml (dipetakan oleh .htaccess).
+ * Sitemap dinamis (cadangan) — alamat bersih v3.0.4.
+ * Produksi memakai sitemap.xml statis (mod_rewrite mati di hosting);
+ * file ini tetap disinkronkan bila .htaccess berubah.
  */
 header('Content-Type: application/xml; charset=UTF-8');
 
@@ -10,20 +11,20 @@ $host   = preg_replace('/[^a-z0-9\.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? 'localh
 $base   = $scheme . '://' . $host;
 $today  = date('Y-m-d');
 
-// Halaman utama & sub halaman
+// Halaman utama & sub halaman (alamat bersih: '' = beranda)
 $pages = [
-    ['loc' => 'index.php',        'priority' => '1.0', 'freq' => 'weekly'],
-    ['loc' => 'studi-kasus.php',  'priority' => '0.8', 'freq' => 'monthly'],
-    ['loc' => 'portofolio.php',   'priority' => '0.8', 'freq' => 'monthly'],
-    ['loc' => 'tim.php',          'priority' => '0.6', 'freq' => 'monthly'],
-    ['loc' => 'blog.php',         'priority' => '0.8', 'freq' => 'weekly'],
-    ['loc' => 'index.php#layanan',   'priority' => '0.7', 'freq' => 'monthly'],
-    ['loc' => 'index.php#katalog',   'priority' => '0.7', 'freq' => 'monthly'],
-    ['loc' => 'index.php#legalitas', 'priority' => '0.6', 'freq' => 'monthly'],
-    ['loc' => 'index.php#proses',    'priority' => '0.7', 'freq' => 'monthly'],
-    ['loc' => 'index.php#testimoni', 'priority' => '0.6', 'freq' => 'monthly'],
-    ['loc' => 'index.php#faq',       'priority' => '0.7', 'freq' => 'monthly'],
-    ['loc' => 'index.php#kontak',    'priority' => '0.8', 'freq' => 'monthly'],
+    ['loc' => '',            'priority' => '1.0', 'freq' => 'weekly'],
+    ['loc' => 'studi-kasus/', 'priority' => '0.8', 'freq' => 'monthly'],
+    ['loc' => 'portofolio/',   'priority' => '0.8', 'freq' => 'monthly'],
+    ['loc' => 'tim/',          'priority' => '0.6', 'freq' => 'monthly'],
+    ['loc' => 'blog/',         'priority' => '0.8', 'freq' => 'weekly'],
+    ['loc' => '#layanan',   'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => '#katalog',   'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => '#legalitas', 'priority' => '0.6', 'freq' => 'monthly'],
+    ['loc' => '#proses',    'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => '#testimoni', 'priority' => '0.6', 'freq' => 'monthly'],
+    ['loc' => '#faq',       'priority' => '0.7', 'freq' => 'monthly'],
+    ['loc' => '#kontak',    'priority' => '0.8', 'freq' => 'monthly'],
 ];
 
 // Artikel blog — lastmod mengikuti tanggal terbit artikel
@@ -44,7 +45,7 @@ foreach ($pages as $p) {
 
 foreach ($artikel as $a) {
     echo "  <url>\n";
-    echo '    <loc>' . htmlspecialchars($base . '/artikel.php?slug=' . rawurlencode((string) $a['slug']), ENT_QUOTES, 'UTF-8') . "</loc>\n";
+    echo '    <loc>' . htmlspecialchars($base . '/artikel/' . rawurlencode((string) $a['slug']) . '/', ENT_QUOTES, 'UTF-8') . "</loc>\n";
     echo '    <lastmod>' . e_date((string) $a['date']) . "</lastmod>\n";
     echo "    <changefreq>yearly</changefreq>\n";
     echo "    <priority>0.6</priority>\n";

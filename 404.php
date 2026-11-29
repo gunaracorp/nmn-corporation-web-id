@@ -20,7 +20,7 @@ require __DIR__ . '/includes/header.php';
       Mari kembali ke rak yang benar:
     </p>
     <div class="hero__cta" style="justify-content:center">
-      <a class="btn btn--gold" href="/index.php">Kembali ke Beranda <span aria-hidden="true">→</span></a>
+      <a class="btn btn--gold" href="/">Kembali ke Beranda <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

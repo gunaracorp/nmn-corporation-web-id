@@ -82,7 +82,7 @@ require __DIR__ . '/includes/page-hero.php';
       <div class="card portal-empty" data-reveal>
         <h3 class="card__title">Belum ada permintaan tercatat</h3>
         <p class="card__desc">Mulai dari form kontak di beranda — begitu quotation Anda dibuat, permintaan muncul di sini lengkap dengan status dan dokumennya.</p>
-        <a class="btn btn--gold" href="index.php#kontak">Buat Permintaan Pertama <span aria-hidden="true">→</span></a>
+        <a class="btn btn--gold" href="/#kontak">Buat Permintaan Pertama <span aria-hidden="true">→</span></a>
       </div>
     <?php else: ?>
       <div class="portal-reqs">

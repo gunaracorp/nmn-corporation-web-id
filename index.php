@@ -1,4 +1,10 @@
 <?php
+// v3.0.4 — alamat bersih: /index.php selalu tampil sebagai /
+if (strtok((string) ($_SERVER['REQUEST_URI'] ?? ''), '?') === '/index.php') {
+    header('Location: /', true, 301);
+    exit;
+}
+
 /**
  * PT. NAHARANI MANDALA NIAGA — Halaman Utama v3.0 (onepager futuristik)
  * Shared hosting friendly: PHP 8.5 tanpa dependency eksternal.
@@ -300,7 +306,7 @@ require __DIR__ . '/includes/header.php';
           <a href="https://digiman.id" target="_blank" rel="noopener">Digiman <span>digiman.id ↗</span></a>
         </div>
       </div>
-      <a class="btn btn--ghost btn--sm izin-mitra__cta" href="tim.php">Lihat Struktur &amp; Konsultan →</a>
+      <a class="btn btn--ghost btn--sm izin-mitra__cta" href="/tim/">Lihat Struktur &amp; Konsultan →</a>
     </aside>
   </div>
 </section>
@@ -380,18 +386,18 @@ require __DIR__ . '/includes/header.php';
             <span class="badge badge--gold"><?= e($bp['category']) ?></span>
             <time datetime="<?= e($bp['date']) ?>"><?= e(tgl_id($bp['date'])) ?></time>
           </div>
-          <h3 class="card__title"><a href="artikel.php?slug=<?= rawurlencode($bp['slug']) ?>"><?= e($bp['title']) ?></a></h3>
+          <h3 class="card__title"><a href="/artikel/<?= rawurlencode($bp['slug']) ?>/"><?= e($bp['title']) ?></a></h3>
           <p class="card__desc"><?= e($bp['excerpt']) ?></p>
           <div class="card__foot">
             <span><?= e(minute_baca($bp)) ?> menit baca</span>
-            <a class="link-gold" href="artikel.php?slug=<?= rawurlencode($bp['slug']) ?>">Baca artikel →</a>
+            <a class="link-gold" href="/artikel/<?= rawurlencode($bp['slug']) ?>/">Baca artikel →</a>
           </div>
         </article>
       <?php endforeach; ?>
     </div>
 
     <div class="section__more">
-      <a class="btn btn--ghost" href="blog.php">Lihat Semua Artikel</a>
+      <a class="btn btn--ghost" href="/blog/">Lihat Semua Artikel</a>
     </div>
   </div>
 </section>

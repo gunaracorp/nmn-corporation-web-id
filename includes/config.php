@@ -51,15 +51,15 @@ return [
     // ── Navigasi utama ───────────────────────────────────────────────────
     // 'href' diberikan untuk halaman terpisah; tanpa 'href' = anchor di beranda.
     'nav' => [
-        ['id' => 'beranda',     'label' => 'Beranda',      'href' => 'index.php#beranda'],
-        ['id' => 'layanan',     'label' => 'Pilar Bisnis', 'href' => 'index.php#layanan'],
-        ['id' => 'katalog',     'label' => 'Katalog',      'href' => 'index.php#katalog'],
-        ['id' => 'proses',      'label' => 'Proses',       'href' => 'index.php#proses'],
-        ['id' => 'studi-kasus', 'label' => 'Studi Kasus',  'href' => 'studi-kasus.php'],
-        ['id' => 'blog',        'label' => 'Blog',         'href' => 'blog.php'],
-        ['id' => 'tim',         'label' => 'Tim',          'href' => 'tim.php'],
-        ['id' => 'faq',         'label' => 'FAQ',          'href' => 'index.php#faq'],
-        ['id' => 'kontak',      'label' => 'Kontak',       'href' => 'index.php#kontak'],
+        ['id' => 'beranda',     'label' => 'Beranda',      'href' => '/'],
+        ['id' => 'layanan',     'label' => 'Pilar Bisnis', 'href' => '/#layanan'],
+        ['id' => 'katalog',     'label' => 'Katalog',      'href' => '/#katalog'],
+        ['id' => 'proses',      'label' => 'Proses',       'href' => '/#proses'],
+        ['id' => 'studi-kasus', 'label' => 'Studi Kasus',  'href' => '/studi-kasus/'],
+        ['id' => 'blog',        'label' => 'Blog',         'href' => '/blog/'],
+        ['id' => 'tim',         'label' => 'Tim',          'href' => '/tim/'],
+        ['id' => 'faq',         'label' => 'FAQ',          'href' => '/#faq'],
+        ['id' => 'kontak',      'label' => 'Kontak',       'href' => '/#kontak'],
     ],
 
     // ── Pilar bisnis / layanan (data-driven) ────────────────────────────

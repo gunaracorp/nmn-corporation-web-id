@@ -7,7 +7,7 @@
 <br/>
 
 ![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Versi](https://img.shields.io/badge/versi-3.0.0-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
+![Versi](https://img.shields.io/badge/versi-3.0.4-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
 ![WCAG](https://img.shields.io/badge/WCAG_2.1-AA_%2F_AAA-148043?style=for-the-badge&logo=webcomponentsdotorg&logoColor=white)
 ![Database](https://img.shields.io/badge/database-ZERO-27447C?style=for-the-badge&logo=databricks&logoColor=white)
 ![Shared hosting](https://img.shields.io/badge/shared_hosting-SIAP-8fb7e8?style=for-the-badge&logo=cpanel&logoColor=white)
@@ -68,10 +68,10 @@ Yang membuatnya berbeda dari website korporat umumnya: **ini bukan template.** S
 | Halaman / Berkas | Isi |
 |------------------|-----|
 | `index.php` | Beranda satu-halaman: 6 pilar layanan (masing-masing dengan brosur PDF), katalog 8 kategori, alur proses 5 tahap, keunggulan + statistik, ruang lingkup 9 KBLI, testimoni, FAQ, pusat unduhan (lead magnet), kontak |
-| `studi-kasus.php` | Alur kerja terstruktur per jenis kebutuhan (situasi → alur → hasil) — ber-badge "Contoh Alur" sampai diganti data proyek nyata |
-| `portofolio.php` | Galeri jenis keluaran + unduhan brosur PDF |
-| `tim.php` | Struktur pimpinan & manajemen + 4 unit kompetensi |
-| `blog.php` / `artikel.php` | Blog edukasi dengan filter kategori, artikel terkait, estimasi waktu baca — **tanpa database**, cukup tambah satu elemen array |
+| `/studi-kasus/` | Alur kerja terstruktur per jenis kebutuhan (situasi → alur → hasil) — ber-badge "Contoh Alur" sampai diganti data proyek nyata |
+| `/portofolio/` | Galeri jenis keluaran + unduhan brosur PDF |
+| `/tim/` | Struktur pimpinan & manajemen + bagan organisasi ISO 9001:2015 + 4 unit kompetensi |
+| `/blog/` + `/artikel/<slug>/` | Blog edukasi dengan filter kategori, artikel terkait, estimasi waktu baca — **tanpa database**, cukup tambah satu elemen array + satu shim direktori |
 | `portal.php` → `portal-dashboard.php` → `portal-dokumen.php` | **Portal klien**: login, lihat status permintaan (`PM-<tahun>-NNN`), riwayat perubahan, unggah/unduh dokumen, notifikasi email otomatis |
 | `admin.php` → `admin-dashboard.php` → `admin-aksi.php` | **Panel admin internal**: kelola semua klien, perbarui tahap + catatan kerja, riwayat perubahan, log email |
 | `404.php` | Halaman 404 futuristik khusus NMN |
@@ -178,11 +178,17 @@ Sintaks 8.0-versi di `functions.php` diperiksa *lebih dulu* sebelum `php85.php` 
 ```text
 nmn-corporation-web-id/
 ├── index.php                    # Beranda satu-halaman (layanan, katalog, proses, KBLI, FAQ, kontak)
-├── studi-kasus.php              # Alur kerja per jenis kebutuhan   ← ganti dengan proyek nyata
-├── portofolio.php               # Galeri jenis keluaran + brosur
-├── tim.php                      # Struktur pimpinan & kompetensi   ← isi data personel asli
-├── blog.php                     # Daftar blog + filter kategori
-├── artikel.php                  # Halaman artikel (artikel.php?slug=...)
+├── studi-kasus.php              # 301 → /studi-kasus/   (kompatibilitas URL lama)
+├── portofolio.php               # 301 → /portofolio/
+├── tim.php                      # 301 → /tim/
+├── blog.php                     # 301 → /blog/ (+ query ?kat)
+├── artikel.php                  # 301 → /artikel/<slug>/ (slug tak dikenal → /blog/)
+├── blog/index.php               # Alamat bersih /blog/
+├── tim/index.php                # Alamat bersih /tim/ (bagan ISO 9001:2015 ada di pages/tim.page.php)
+├── studi-kasus/index.php        # Alamat bersih /studi-kasus/
+├── portofolio/index.php         # Alamat bersih /portofolio/
+├── artikel/<slug>/index.php     # Alamat bersih /artikel/<slug>/ — satu shim per artikel
+├── pages/                       # Konten asli halaman (*.page.php) — edit konten di sini
 ├── portal.php                   # Login portal klien
 ├── portal-dashboard.php         # Dashboard klien (status, riwayat)
 ├── portal-dokumen.php           # Unggah/unduh dokumen klien
@@ -346,7 +352,7 @@ php -S localhost:8000
    ├── assets/
    ├── includes/
    ├── storage/
-   ├── blog.php, tim.php, dst.
+   ├── blog/, tim/, dst. (folder halaman bersih)
    ```
 
    Jika malah muncul folder `nmn-website` berisi semua file itu: **masuk ke folder itu → blok semua isi → klik kanan → Move** → tujuan `/public_html` → Move. Lalu hapus folder kosongnya.
@@ -450,8 +456,8 @@ Jika semua tampil — **website Anda sudah LIVE** 🎉. Lanjut ke Tahap 6 untuk 
 |-----------------------|-----------|-----------------|--------------------|
 | `content-testimoni.php` | Ulasan klien | ⚠️ **Slot kosong ber-badge "Ulasan Contoh"** | **WAJIB diganti dengan ulasan klien asli (beri izin tertulis) sebelum promosi** |
 | `content-studi-kasus.php` | Alur kerja per jenis kebutuhan | ⚠️ Ilustrasi ber-badge "Contoh Alur" | Ganti dengan dokumentasi proyek nyata (tampilkan nama klien hanya atas izin tertulis) |
-| `content-tim.php` + `tim.php` | Kompetensi tim | Profil personel bernama sengaja belum dipasang | Isi setelah data kepegawaian & persetujuan publikasi siap |
-| `content-blog.php` | Artikel blog | 4 artikel edukasi sudah terisi | Tambah artikel = **salin satu blok array**, ubah `slug`, `title`, `date`, `category`, `body` — URL, sitemap & filter menyesuaikan **otomatis** |
+| `content-tim.php` + `pages/tim.page.php` | Pimpinan & bagan ISO 9001:2015 | Kelima pimpinan berfoto (v3.0.3) | Edit bio/foto di `content-tim.php`; foto ke `assets/img/tim/` (persegi 480×480) |
+| `content-blog.php` | Artikel blog | 4 artikel edukasi sudah terisi | Tambah artikel = **salin satu blok array**, ubah `slug`, `title`, `date`, `category`, `body` — sitemap & filter menyesuaikan otomatis. **Wajib tambah shim**: salin `artikel/<slug-lain>/index.php` → `artikel/<slug-baru>/index.php`, ganti slug di dalamnya (alamat bersih aktif) |
 | `content-portofolio.php` | Jenis keluaran portofolio | Terisi | Sesuaikan dengan katalog proyek nyata |
 
 #### 6E — Logo, gambar & PDF (ganti file, bukan kode)
@@ -614,7 +620,7 @@ Lakukan uji berikut sekali sebelum mengumumkan website (semua alamat memakai dom
 | # | Uji | Cara | Hasil yang benar |
 |---|-----|------|------------------|
 | 1 | Beranda | Buka domain | Beranda navy-emas + animasi hero masuk |
-| 2 | Halaman dalam | Buka `/studi-kasus.php`, `/blog.php`, `/tim.php`, `/portofolio.php` | Semua tampil utuh dengan hero judul |
+| 2 | Halaman dalam | Buka `/studi-kasus/`, `/blog/`, `/tim/`, `/portofolio/` | Semua tampil utuh dengan hero judul; URL lama `*.php` otomatis 301 ke alamat bersih |
 | 3 | Form kontak | Isi form di `#kontak` → Kirim | Muncul pesan sukses; **email masuk ke `contact.email`** (cek Spam saat pertama); pesan tercatat di `storage/pesan-*.jsonl` |
 | 4 | Anti-spam | Kirim 6 pesan beruntun dari IP yang sama | Pesan ke-6 **ditolak** (rate limit 5/jam) — tanda proteksi bekerja |
 | 5 | Halaman 404 | Buka `/tes-404` | Halaman 404 futuristik NMN |

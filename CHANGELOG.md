@@ -1,5 +1,43 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.4 — URL Bersih Tanpa .php (Alamat Profesional)
+Tanggal: 29 November 2026
+
+### Latar
+Alamat lama seperti `nmncorporation.web.id/index.php#beranda`, `/tim.php`, atau
+`artikel.php?slug=...` terasa "situs abal-abal". Dibersihkan total menjadi alamat kelas dunia.
+
+### Kendala yang ditangani
+`mod_rewrite` **terbukti mati** di hosting (temuan v3.0.2) — RewriteRule tidak bisa dipakai.
+Solusi: **direktori fisik + shim 301**, bekerja di Apache apa pun tanpa mod_rewrite.
+
+### Ditambahkan
+- **Alamat bersih**: `/`, `/studi-kasus/`, `/portofolio/`, `/tim/`, `/blog/`, `/blog/?kat=…`,
+  `/artikel/<slug>/` untuk 4 artikel — setiap folder memuat `index.php` shim yang memanggil
+  konten asli di `pages/*.page.php` (sumber tunggal, `dirname(__DIR__)` untuk includes).
+- **Redirect 301 semua URL lama**: `tim.php` → `/tim/`, `blog.php` (+query `?kat`) → `/blog/`,
+  `studi-kasus.php` → `/studi-kasus/`, `portofolio.php` → `/portofolio/`,
+  `artikel.php?slug=X` → `/artikel/X/` (slug tak dikenal → `/blog/`),
+  `/index.php` → `/` (guard di index.php — persis alamat yang dikeluhkan).
+- **og:image root-absolute** (`/assets/img/og-image.jpg`) — benar di semua kedalaman folder;
+  canonical otomatis mengikuti alamat bersih via `REQUEST_URI`.
+- Semua link internal di-root-relative: nav (`/#layanan`, `/blog/`, `/tim/`, …), footer,
+  logo (`/`), skip-link, CTA (`/#kontak`), breadcrumb, kartu blog, prev/next/terkait artikel,
+  JSON-LD `@id`, 404, chip filter kategori (`/blog/?kat=…`), teaser index.
+- `sitemap.xml` statis & `sitemap.php` dinamis sinkron dengan alamat bersih.
+- Dokumen (README, TUTORIAL-LENGKAP, PANDUAN-DEPLOY) disinkronkan: pohon berkas baru
+  (`pages/`, folder halaman, shim per artikel), instruksi tambah artikel kini menyertakan
+  pembuatan shim `artikel/<slug>/index.php`.
+
+### Dipertahankan
+- Portal klien & panel admin memakai alamat `.php` sebagaimana lazimnya aplikasi internal.
+- Semua URL lama tetap hidup via 301 — bookmark & peringkat SEO tidak hilang.
+
+### Diverifikasi
+- Lint seluruh PHP bersih; 13 uji URL: 7 halaman bersih 200 tanpa warning, 6 redirect 301
+  tepat sasaran (termasuk `/index.php#beranda` → `/` dan `?kat` terbawa); canonical & og:image
+  benar di `/tim/` dan `/artikel/<slug>/`; tidak tersisa link `.php` di file publik.
+
 ## v3.0.3 — Bagan Struktur Organisasi ISO 9001:2015 + Foto Gugun Gunara
 Tanggal: 29 November 2026
 

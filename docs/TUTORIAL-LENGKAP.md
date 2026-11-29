@@ -97,7 +97,7 @@
    ├── assets/
    ├── includes/
    ├── storage/
-   ├── blog.php, tim.php, dst.
+   ├── blog/, tim/, dst. (folder halaman bersih)
    ```
 
    Jika malah muncul folder `nmn-website` berisi semua file itu: **masuk ke folder itu → blok semua isi → klik kanan → Move** → tujuan `/public_html` → Move. Lalu hapus folder kosongnya.
@@ -201,8 +201,8 @@ Jika semua tampil — **website Anda sudah LIVE** 🎉. Lanjut ke Tahap 6 untuk 
 |-----------------------|-----------|-----------------|--------------------|
 | `content-testimoni.php` | Ulasan klien | ⚠️ **Slot kosong ber-badge "Ulasan Contoh"** | **WAJIB diganti dengan ulasan klien asli (beri izin tertulis) sebelum promosi** |
 | `content-studi-kasus.php` | Alur kerja per jenis kebutuhan | ⚠️ Ilustrasi ber-badge "Contoh Alur" | Ganti dengan dokumentasi proyek nyata (tampilkan nama klien hanya atas izin tertulis) |
-| `content-tim.php` + `tim.php` | Kompetensi tim | Profil personel bernama sengaja belum dipasang | Isi setelah data kepegawaian & persetujuan publikasi siap |
-| `content-blog.php` | Artikel blog | 4 artikel edukasi sudah terisi | Tambah artikel = **salin satu blok array**, ubah `slug`, `title`, `date`, `category`, `body` — URL, sitemap & filter menyesuaikan **otomatis** |
+| `content-tim.php` + `pages/tim.page.php` | Pimpinan & bagan ISO 9001:2015 | Kelima pimpinan berfoto (v3.0.3) | Edit bio/foto di `content-tim.php`; foto ke `assets/img/tim/` (persegi 480×480) |
+| `content-blog.php` | Artikel blog | 4 artikel edukasi sudah terisi | Tambah artikel = **salin satu blok array**, ubah `slug`, `title`, `date`, `category`, `body` — sitemap & filter menyesuaikan otomatis. **Wajib tambah shim**: salin `artikel/<slug-lain>/index.php` → `artikel/<slug-baru>/index.php`, ganti slug di dalamnya (alamat bersih aktif) |
 | `content-portofolio.php` | Jenis keluaran portofolio | Terisi | Sesuaikan dengan katalog proyek nyata |
 
 #### 6E — Logo, gambar & PDF (ganti file, bukan kode)
@@ -365,7 +365,7 @@ Lakukan uji berikut sekali sebelum mengumumkan website (semua alamat memakai dom
 | # | Uji | Cara | Hasil yang benar |
 |---|-----|------|------------------|
 | 1 | Beranda | Buka domain | Beranda navy-emas + animasi hero masuk |
-| 2 | Halaman dalam | Buka `/studi-kasus.php`, `/blog.php`, `/tim.php`, `/portofolio.php` | Semua tampil utuh dengan hero judul |
+| 2 | Halaman dalam | Buka `/studi-kasus/`, `/blog/`, `/tim/`, `/portofolio/` | Semua tampil utuh dengan hero judul; URL lama `*.php` otomatis 301 ke alamat bersih |
 | 3 | Form kontak | Isi form di `#kontak` → Kirim | Muncul pesan sukses; **email masuk ke `contact.email`** (cek Spam saat pertama); pesan tercatat di `storage/pesan-*.jsonl` |
 | 4 | Anti-spam | Kirim 6 pesan beruntun dari IP yang sama | Pesan ke-6 **ditolak** (rate limit 5/jam) — tanda proteksi bekerja |
 | 5 | Halaman 404 | Buka `/tes-404` | Halaman 404 futuristik NMN |
