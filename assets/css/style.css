@@ -1,7 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════════
-   NMN CORPORATION — Futuristic Design System
-   Brand: Navy #1E345D · Gold #D8AD55 · Dark #060B18
-   Prinsip: animasi hanya transform/opacity (GPU), tanpa framework
+   NMN CORPORATION — Futuristic Design System v3.0
+   Brand: Navy #1E345D · Gold #D8AD55 · Dark #060B18 · Sky #8FB7E8
+   Disiplin hue: 2 keluarga warna saja (emas 37–42°, navy/sky 213–222°)
+   + netral; hijau/merah muncul hanya sebagai warna semantik status.
+   Semua kombinasi teks–latar lolos WCAG AA (mayoritas AAA).
+   Prinsip animasi: hanya transform/opacity (GPU), tanpa framework,
+   hormati prefers-reduced-motion, hemat di layar kecil.
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -13,8 +17,14 @@
   --gold: #d8ad55;
   --gold-2: #f2d48f;
   --gold-3: #a97b2f;
+  --sky: #8fb7e8;            /* aksen info sekunder — satu keluarga hue dgn navy */
+  --sky-2: #c6dbf7;
   --ink: #e9edf6;
-  --muted: #9aa7c2;
+  --muted: #a9b4cf;          /* v3: dinaikkan 1 tingkat — AA di semua panel */
+  --faint: #6f7d9c;          /* teks tersier kecil (metainfo) */
+  --ok: #86efac;             /* semantik: sukses */
+  --ok-deep: #148043;        /* semantik: tombol hijau, kontras putih 5.0 (AA) */
+  --err: #ffb3b3;            /* semantik: galat */
   --line: rgba(216, 173, 85, .16);
   --line-2: rgba(255, 255, 255, .07);
   --glass: rgba(14, 28, 56, .55);
@@ -23,11 +33,12 @@
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   --shadow-gold: 0 10px 40px -12px rgba(216, 173, 85, .45);
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --nav-h: 76px;             /* tinggi nav utk scroll-margin */
 }
 
 /* ── Reset ─────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; } /* clip: tanpa scroll-container, aman utk sticky */
 body {
   background: var(--bg);
   color: var(--ink);
@@ -90,14 +101,15 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 
 /* ── Latar futuristik ──────────────────────────────────────────── */
 .fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+/* v3: gradient radial sudah lembut — filter blur(30px) dihapus (hemat GPU besar
+   di ponsel, visual hampir identik); gerak diperlambat di layar kecil. */
 .fx__aurora {
   position: absolute; inset: -20%;
   background:
-    radial-gradient(38% 32% at 18% 12%, rgba(30, 52, 93, .55), transparent 60%),
-    radial-gradient(30% 30% at 84% 18%, rgba(216, 173, 85, .13), transparent 65%),
-    radial-gradient(42% 34% at 70% 88%, rgba(39, 68, 124, .38), transparent 62%),
-    radial-gradient(24% 26% at 8% 80%, rgba(216, 173, 85, .08), transparent 60%);
-  filter: blur(30px);
+    radial-gradient(38% 32% at 18% 12%, rgba(30, 52, 93, .55), transparent 58%),
+    radial-gradient(30% 30% at 84% 18%, rgba(216, 173, 85, .13), transparent 62%),
+    radial-gradient(42% 34% at 70% 88%, rgba(39, 68, 124, .38), transparent 58%),
+    radial-gradient(24% 26% at 8% 80%, rgba(216, 173, 85, .08), transparent 58%);
   animation: aurora 26s ease-in-out infinite alternate;
 }
 @keyframes aurora {
@@ -280,11 +292,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 }
 .orbit__core {
   width: 56%; aspect-ratio: 1; border-radius: 28%;
-  background: rgba(14, 28, 56, .6);
+  /* v3: backdrop-filter dihapus (area besar = mahal di GPU ponsel);
+     kompensasi dgn latar lebih pekat. */
+  background: rgba(12, 24, 50, .88);
   box-shadow: 0 0 0 1px var(--line), 0 24px 60px -18px rgba(0, 0, 0, .9), inset 0 0 40px rgba(216, 173, 85, .06);
   display: grid; place-items: center;
   animation: float 6s ease-in-out infinite;
-  backdrop-filter: blur(6px);
 }
 .orbit__logo { border-radius: 18%; width: 78%; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
@@ -1049,14 +1062,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
 /* ── Widget WhatsApp mengambang (v2.1) ── */
 .wa-widget { position: fixed; right: 18px; bottom: 18px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .wa-widget__btn {
+  position: relative;
   display: inline-flex; align-items: center; gap: 10px;
-  background: #22c15e; color: #fff; border: none; cursor: pointer;
+  /* v3: hijau #148043 — kontras dgn teks putih 5.0 (WCAG AA), sebelumnya gagal */
+  background: var(--ok-deep); color: #fff; border: none; cursor: pointer;
   border-radius: 999px; padding: 13px 20px;
   font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: .02em;
-  box-shadow: 0 14px 34px -12px rgba(34, 193, 94, .65);
+  box-shadow: 0 14px 34px -12px rgba(20, 128, 67, .65);
   transition: transform .2s var(--ease), box-shadow .2s;
 }
-.wa-widget__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(34, 193, 94, .8); }
+.wa-widget__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgba(20, 128, 67, .8); }
 .wa-widget__panel {
   width: 320px; max-width: calc(100vw - 36px);
   background: var(--bg-2, #0a1224); border: 1px solid var(--line-2); border-radius: 18px;
@@ -1090,4 +1105,225 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; letter-spacin
   .wa-widget__btn { padding: 12px 16px; font-size: 13px; }
   .wa-widget__panel { position: static; }
   .izin-mitra { flex-direction: column; align-items: stretch; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   v3.0 — FULL ANIMATION LAYER (ringan: transform/opacity saja)
+   Semua efek berbasis CSS murni dgn progressive enhancement;
+   JS hanya mengisi variabel (--mx/--my/--mag-*), tanpa animasi JS.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 0. Pengaturan global animasi ──────────────────────────────── */
+/* Transisi halus antarhalaman (Chrome/Edge 126+; browser lain mengabaikan) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtOut .28s var(--ease) both; }
+::view-transition-new(root) { animation: vtIn .28s var(--ease) both; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* Sudut berputar utk border conic kartu (interpolatable) */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Saat tab tersembunyi: hentikan SEMUA animasi CSS (hemat baterai) */
+html.is-hidden *, html.is-hidden *::before, html.is-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Fokus keyboard yang jelas (aksesibilitas) */
+:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scrollbar serasi tema */
+@supports (scrollbar-color: red blue) {
+  html { scrollbar-color: #33487a var(--bg); scrollbar-width: thin; }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #33487a; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--navy-2); }
+
+/* Anchor tidak tertutup nav fixed */
+section[id] { scroll-margin-top: var(--nav-h); }
+
+/* Angka statistik tidak "berkedip" saat counter berjalan */
+.stat__value, .counter { font-variant-numeric: tabular-nums; }
+
+/* Render bagian bawah halaman lebih hemat (bagian yang TIDAK jadi target
+   anchor nav — yang di-anchor dibiarkan normal agar lompatan link presisi) */
+#keunggulan, #legalitas, #testimoni, #unduhan {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 780px;
+}
+
+/* ── 1. KOREOGRAFI HERO (murni CSS — jalan tanpa JS) ───────────── */
+/* Judul: tiap baris muncul lewat "topeng" — mask reveal */
+.tline { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.tline__in {
+  display: inline-block;
+  animation: tlineUp .85s var(--ease) backwards;
+}
+.tline:nth-of-type(1) .tline__in { animation-delay: .08s; }
+.tline:nth-of-type(2) .tline__in { animation-delay: .18s; }
+.tline:nth-of-type(3) .tline__in { animation-delay: .28s; }
+@keyframes tlineUp { from { transform: translateY(112%); } to { transform: translateY(0); } }
+
+/* Anak-anak .hero__copy muncul berurutan (stagger) */
+.hero__copy > * { animation: heroUp .7s var(--ease) backwards; }
+.hero__copy > *:nth-child(1) { animation-delay: .05s; }
+.hero__copy > *:nth-child(2) { animation-delay: .30s; }
+.hero__copy > *:nth-child(3) { animation-delay: .44s; }
+.hero__copy > *:nth-child(4) { animation-delay: .56s; }
+.hero__copy > *:nth-child(5) { animation-delay: .68s; }
+@keyframes heroUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Visual orbit masuk dgn zoom lembut + chips melayang lebih hidup */
+.hero__visual { animation: heroIn 1s var(--ease) .4s backwards; }
+@keyframes heroIn { from { opacity: 0; transform: scale(.92) translateY(14px); } to { opacity: 1; transform: none; } }
+.chip { transition: transform .3s var(--ease); }
+.orbit-scene:hover .chip--a { transform: translate3d(4px, -4px, 0); }
+.orbit-scene:hover .chip--b { transform: translate3d(-4px, 6px, 0); }
+.orbit-scene:hover .chip--c { transform: translate3d(5px, 3px, 0); }
+.orbit-scene:hover .chip--d { transform: translate3d(-5px, -3px, 0); }
+
+/* ── 2. BORDER CONIC BERPUTAR pada kartu (signature hover) ─────── */
+.card::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: var(--radius);
+  padding: 1.5px;
+  background: conic-gradient(from var(--spin),
+    transparent 0deg 292deg,
+    rgba(216, 173, 85, .55) 310deg,
+    rgba(242, 212, 143, .95) 322deg,
+    transparent 338deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+  opacity: 0; transition: opacity .35s;
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; animation: spinBorder 4.5s linear infinite; }
+@keyframes spinBorder { to { --spin: 360deg; } }
+
+/* Spotlight mengikuti kursor — JS hanya mengisi --mx/--my */
+.card:hover .card__glow {
+  background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(216, 173, 85, .16), transparent 68%);
+}
+
+/* ── 3. TOMBOL MAGNETIK (CTA emas) ─────────────────────────────── */
+.btn--gold { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0); }
+.btn--gold:hover { transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0); }
+.btn--gold:active { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(.98); }
+
+/* ── 4. TIMELINE: garis proses "tumbuh" saat digulir ───────────── */
+/* CSS scroll-driven (Chrome/Edge 115+); di browser lain garis statis. */
+@supports (animation-timeline: view()) {
+  .timeline::before {
+    transform-origin: top;
+    animation: tlGrow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+  @keyframes tlGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+}
+
+/* ── 5. FAQ: buka-tutup halus (interpolate-size, Chrome 129+) ──── */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .faq__item::details-content {
+    height: 0; overflow: hidden;
+    transition: height .38s var(--ease), content-visibility .38s allow-discrete;
+  }
+  .faq__item[open]::details-content { height: auto; }
+}
+
+/* ── 6. Detail mikro lain ──────────────────────────────────────── */
+/* Ticker berhenti saat di-hover agar bisa dibaca */
+.ticker:hover .ticker__track { animation-play-state: paused; }
+
+/* Marker timeline berdenyut lembut ketika tahapnya masih "sekarang" (portal) */
+.tl__step.is-now .tl__dot { animation: tlNow 1.8s ease-in-out infinite; }
+@keyframes tlNow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 212, 143, .55); }
+  50%      { box-shadow: 0 0 0 6px rgba(242, 212, 143, 0); }
+}
+
+/* Badge slot testimoni bernapas */
+.badge--flag { animation: badgeBreathe 3.2s ease-in-out infinite; }
+@keyframes badgeBreathe { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+
+/* Ketukan halus pada nav-link aktif & logo */
+.nav__brand { transition: transform .25s var(--ease); }
+.nav__brand:hover { transform: translateY(-1px); }
+
+/* Waktu & badge meta lebih halus */
+.badge { transition: border-color .25s, background .25s, transform .25s var(--ease); }
+.card:hover .badge { transform: translateY(-1px); }
+
+/* Deretan chip kategori: hover angkat */
+.chip-f { transition: color .25s, border-color .25s, background .25s, transform .2s var(--ease); }
+.chip-f:hover { transform: translateY(-1px); }
+
+/* Kartu KBLI: angka kode menyala saat hover */
+.kbli-card:hover .kbli-card__kode { text-shadow: 0 0 26px rgba(242, 212, 143, .55); color: var(--gold-2); }
+
+/* CTA strip & unduhan: naik sedikit */
+.cta-strip, .unduh-card { transition: transform .3s var(--ease), box-shadow .3s; }
+.unduh-card:hover { transform: translateY(-3px); }
+
+/* Preloader v3: keluar dgn geseran halus ke atas (tanpa scale agar
+   tidak menimbulkan layout-overflow di viewport sempit) */
+#preloader { transition: opacity .5s var(--ease), visibility .5s, transform .6s var(--ease); }
+#preloader.done { transform: translateY(-2.5%); }
+
+/* Widget WA: denyut cincin halus (sekali pola, hemat) */
+.wa-widget__btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px;
+  box-shadow: 0 0 0 0 rgba(20, 128, 67, .5);
+  animation: waPulse 2.8s var(--ease) infinite;
+  pointer-events: none;
+}
+@keyframes waPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(20, 128, 67, .45); }
+  70%  { box-shadow: 0 0 0 16px rgba(20, 128, 67, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(20, 128, 67, 0); }
+}
+
+/* ── 7. HEMAT DI LAYAR KECIL & HORMAT GERAKAN ──────────────────── */
+@media (max-width: 768px) {
+  /* Layer penuh layar & orbit diperlambat setengah → hemat GPU/baterai */
+  .fx__aurora { animation-duration: 60s; }
+  .orbit--1 { animation-duration: 30s; }
+  .orbit--2 { animation-duration: 44s; }
+  .chip { animation-duration: 9s; }
+  .card::before { display: none; }  /* border conic hanya untuk perangkat hover */
+}
+
+@media (hover: none) {
+  /* Perangkat sentuh: matikan efek khusus pointer */
+  .card::before { display: none; }
+  .btn--gold { transform: none; }
+  .btn--gold:hover, .btn--gold:active { transform: none; }
+  .wa-widget__btn::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Blok global reduce-motion di atas sudah mematikan semua animasi;
+     bagian ini memastikan elemen v3 tampil final & bersih. */
+  .tline__in, .hero__copy > *, .hero__visual { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .timeline::before { animation: none !important; transform: none; }
+  .card::before, .wa-widget__btn::after { display: none; }
+  .btn--gold, .btn--gold:hover, .btn--gold:active { transform: none; }
+  html.is-hidden *, html.is-hidden *::before, html.is-hidden *::after {
+    animation-play-state: running !important;
+  }
 }

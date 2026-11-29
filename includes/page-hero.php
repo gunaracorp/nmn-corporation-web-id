@@ -15,7 +15,7 @@ $crumbs = $crumbs ?? [];
 <section class="page-hero">
   <div class="container">
     <?php if ($crumbs): ?>
-      <nav class="crumbs" aria-label="Breadcrumb">
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
         <?php $last = count($crumbs) - 1; ?>
         <?php foreach ($crumbs as $i => $c): ?>
           <?php if ($i < $last): ?>
@@ -26,9 +26,9 @@ $crumbs = $crumbs ?? [];
         <?php endforeach; ?>
       </nav>
     <?php endif; ?>
-    <h1 class="page-hero__title"><?= $heroTitle /* sengaja HTML: judul halaman sudah dikontrol internal */ ?></h1>
+    <h1 class="page-hero__title" data-reveal><?= $heroTitle /* sengaja HTML: judul halaman sudah dikontrol internal */ ?></h1>
     <?php if (!empty($heroLead)): ?>
-      <p class="page-hero__lead"><?= e($heroLead) ?></p>
+      <p class="page-hero__lead" data-reveal style="--d: 90ms"><?= e($heroLead) ?></p>
     <?php endif; ?>
   </div>
 </section>

@@ -1,10 +1,25 @@
 <?php
 /**
- * NMN CORPORATION — Fungsi Bantu
- * Kompatibel PHP 8.0 – 8.4 (direkomendasikan 8.3+)
+ * NMN CORPORATION — Fungsi Bantu (v3.0)
+ * MENGGUNAKAN PHP 8.5 — fitur inti (pipe operator, array_first(),
+ * #[\NoDiscard]) dipusatkan di includes/php85.php.
  */
 
 declare(strict_types=1);
+
+// ── Pemeriksaan versi (sintaks 8.0 agar pesan ramah sempat tampil
+//    di PHP lama, sebelum berkas ber-sintaks 8.5 dikompilasi) ──────
+if (PHP_VERSION_ID < 80500) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit(
+        "Website ini membutuhkan PHP 8.5 atau lebih baru.\n" .
+        "Versi terpasang: " . PHP_VERSION . "\n" .
+        "Di cPanel: pilih 'Select PHP Version' → PHP 8.5 (atau MultiPHP Manager).\n"
+    );
+}
+
+require __DIR__ . '/php85.php';
 
 // Bootstrap: muat konfigurasi sekali, siapkan sesi untuk CSRF.
 if (!defined('NMN_CONFIG')) {
@@ -55,55 +70,6 @@ function csrf_token(): string
     return $_SESSION['csrf'];
 }
 
-function csrf_check(?string $token): bool
-{
-    return is_string($token)
-        && !empty($_SESSION['csrf'])
-        && hash_equals($_SESSION['csrf'], $token);
-}
-
-/** Batas pesan per IP (penyimpan file sederhana, tanpa DB). */
-function rate_limit_ok(int $maxPerHour = 5): bool
-{
-    $dir = __DIR__ . '/../storage';
-    if (!is_dir($dir)) {
-        @mkdir($dir, 0755, true);
-    }
-    $file  = $dir . '/ratelimit-' . date('YmdH') . '.json';
-    $ip    = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-    $data  = is_file($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
-    $now   = time();
-    $data  = array_filter($data, fn($ts) => ($now - (int) $ts) < 3600 && is_int($ts));
-    $mine  = $data[$ip] ?? [];
-    $mine  = array_values(array_filter($mine, fn($ts) => ($now - (int) $ts) < 3600 && is_int($ts)));
-    if (count($mine) >= $maxPerHour) {
-        return false;
-    }
-    $mine[] = $now;
-    $data[$ip] = $mine;
-    @file_put_contents($file, json_encode($data), LOCK_EX);
-    return true;
-}
-
-/** Simpan pesan kontak sebagai baris JSON di storage/ (cadangan bila mail() gagal). */
-function store_message(array $msg): bool
-{
-    $dir = __DIR__ . '/../storage';
-    if (!is_dir($dir)) {
-        @mkdir($dir, 0755, true);
-    }
-    $file = $dir . '/pesan-' . date('Y-m') . '.jsonl';
-    $line = json_encode($msg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    return $line !== false && (bool) @file_put_contents($file, $line . PHP_EOL, FILE_APPEND | LOCK_EX);
-}
-
-/** Sanitasi sederhana teks bebas. */
-function clean_text(?string $s, int $max = 2000): string
-{
-    $s = str_replace(["\r", "\0"], '', trim((string) $s));
-    return mb_substr($s, 0, $max);
-}
-
 /** Ikon SVG layanan (stroke gold, gaya teknis-futuristik). */
 function service_icon(string $key): string
 {
@@ -141,35 +107,4 @@ function wa_link(): ?string
 function nmn_year(): string
 {
     return date('Y');
-}
-
-/** Format tanggal Indonesia: "2026-11-05" → "5 November 2026". */
-function tgl_id(string $ymd): string
-{
-    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-              'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    $t = strtotime($ymd . ' 00:00:00');
-    return $t !== false
-        ? date('j', $t) . ' ' . $bulan[(int) date('n', $t)] . ' ' . date('Y', $t)
-        : e($ymd);
-}
-
-/** Estimasi waktu baca artikel (menit) dari panjang isi. */
-function minute_baca(array $artikel): int
-{
-    $flatten = function (mixed $node) use (&$flatten): string {
-        if (!is_array($node)) {
-            return ' ' . (string) $node;
-        }
-        $out = '';
-        foreach ($node as $child) {
-            $out .= $flatten($child);
-        }
-        return $out;
-    };
-    $teks = '';
-    foreach ($artikel['body'] ?? [] as $b) {
-        $teks .= $flatten($b);
-    }
-    return max(1, (int) ceil(str_word_count(strip_tags($teks)) / 180));
 }

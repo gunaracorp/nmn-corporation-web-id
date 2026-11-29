@@ -1,5 +1,49 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.1 — README Sinematik + Tutorial Hulu-ke-Hilir untuk Orang Awam
+Tanggal: 29 November 2026
+
+### Ditambahkan
+- **README.md v2 (sinematik)**: banner & palet warna **SVG animasi** (SMIL — hidup saat README dibuka di GitHub), tangkapan layar desktop & ponsel, tabel kontras WCAG hasil perhitungan kode (16.8:1 AAA … 5.0:1 AA), tabel sistem animasi lengkap teknik + fallback, cuplikan kode PHP 8.5, pohon struktur proyek ter-annotation, dan **bab tutorial 10 tahap dari nol sampai online** yang bisa diikuti orang awam — glosarium istilah, 3 metode upload (cPanel/FileZilla/Git), aktifasi PHP 8.5, peta edit konten berkas-per-berkas, penjelasan "database" hulu-ke-hilir dengan diagram Mermaid, aktifasi portal & admin, SSL/HTTPS, uji 12 poin, checklist go-live, troubleshooting 13 gejala, FAQ deploy, dan auto-deploy ala Vercel.
+- `docs/TUTORIAL-LENGKAP.md` — versi mandiri bab tutorial (siap cetak/bagikan).
+- `assets/readme/` — banner.svg, palette.svg, divider.svg, footer.svg (animasi SMIL) + 3 tangkapan layar terkompresi.
+- Aset auto-deploy (`deploy/`, `.github/workflows/deploy.yml`) kini ikut tersalin ke paket distribusi.
+
+## v3.0.0 — Full Animation Ringan, Palet Ter-Audit WCAG, PHP 8.5
+Tanggal: 29 November 2026
+
+### Ditambahkan
+- **Koreografi hero murni CSS**: judul per baris dengan mask reveal (`.tline`), stagger masuk untuk eyebrow → judul → lead → CTA → trust badge, orbit visual dengan zoom lembut — berjalan tanpa JavaScript, degradasi aman bila animasi tidak didukung.
+- **Border conic berputar** pada kartu saat hover via `@property --spin` + mask composite (hanya perangkat ber-hover; ponsel tidak dibebani).
+- **Spotlight kursor** pada kartu: JS hanya mengisi `--mx/--my`, gradien dihitung CSS.
+- **Tombol magnetik** pada CTA emas: tarikan halus via `--mag-x/--mag-y`, tetap GPU-friendly (transform).
+- **Garis timeline "tumbuh"** mengikuti gulir dengan CSS scroll-driven animation (`animation-timeline: view()`), statis pada browser lama.
+- **FAQ buka-tutup halus** dengan `interpolate-size: allow-keywords` + `::details-content` (height auto), instan pada browser lama.
+- **Transisi antarhalaman** via `@view-transition { navigation: auto; }` (Chrome/Edge 126+; no-op di lainnya).
+- **Hemat energi**: semua animasi CSS berhenti saat tab tersembunyi (`html.is-hidden`); canvas partikel berhenti saat hero keluar viewport (IntersectionObserver); preloader keluar dengan geseran halus; ticker berhenti saat di-hover.
+- `content-visibility: auto` + `contain-intrinsic-size` untuk seksi di bawah lipatan yang bukan target anchor (#keunggulan, #legalitas, #testimoni, #unduhan).
+- Fokus keyboard jelas (`:focus-visible` gold), scrollbar serasi tema, `scroll-margin-top` anti-tertutup nav, angka statistik tabular.
+- Stagger reveal pada kartu blog & judul/lead page-hero (crumbs + judul + lead).
+
+### Diperbarui
+- **Palet warna ter-audit WCAG** (dihitung, bukan ditaksir): disiplin 2 keluarga hue — emas 37–42° untuk interaksi/brand, navy/sky 213–222° untuk info sekunder; hijau/merah hanya semantik status.
+  - `--muted` dinaikkan `#9AA7C2` → `#A9B4CF` (kontras di panel navy 5.9, sebelumnya 4.5-marginal); token baru `--faint`, `--sky`, `--sky-2`, `--ok`, `--ok-deep`, `--err`.
+  - **Perbaikan kontras**: teks putih pada tombol WhatsApp `#22C15E` (2.37 — GAGAL) → `--ok-deep #148043` (5.0, AA).
+- Performa latar: `filter: blur(30px)` aurora dihapus (radial gradient sudah lembut); `backdrop-filter` dihapus dari orbit core; animasi layer besar diperlambat 2× di layar ≤768px.
+- `meta name="color-scheme" content="dark"`; `fetchpriority="high"` pada logo hero.
+
+### Diubah ke PHP 8.5
+- **Guard versi ramah** di `includes/functions.php` (sintaks 8.0): di PHP < 8.5 situs menampilkan pesan instruksi upgrade, bukan white-screen parse error.
+- **`includes/php85.php` (baru)**: satu-satunya berkas ber-sintaks 8.5, mudah diaudit —
+  - pipe operator `|>` pada `clean_text()`, `tgl_id()`, `minute_baca()`;
+  - `array_first()` bawaan dipakai templat (FAQ pertama di beranda);
+  - atribut `#[\NoDiscard]` pada `csrf_check()`, `rate_limit_ok()`, `store_message()` — PHP memperingatkan bila nilai baliknya diabaikan.
+- Dokumen deploy diperbarui ke PHP 8.5 (PANDUAN-DEPLOY.txt, README.md).
+
+### Performa (perkiraan)
+- Filter blur area penuh layar + backdrop-filter area besar dihilangkan → berkurang bekan paint/GPU paling berat di ponsel kelas bawah.
+- Animasi melebihi kebutuhan dihentikan: tab tersembunyi, hero tak terlihat, perangkat sentuh, `prefers-reduced-motion`.
+
 ## v2.4.0 — Fase D Tuntas: Admin Internal, Email Otomatis, Audit & Pilot (Langkah 33-36)
 Tanggal: 28 November 2026
 

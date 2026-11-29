@@ -9,8 +9,9 @@ Tidak perlu Composer, Node.js, database, atau build step — cukup PHP.
 ────────────────────────────────────────────────────────────────────
 SYARAT SERVER
 ────────────────────────────────────────────────────────────────────
-• PHP 8.0 atau lebih baru  (SANGAT DISARANKAN: PHP 8.3 / 8.4 — versi
-  terbaru yang stabil; website sudah diuji di PHP 8.3)
+• PHP 8.5 (WAJIB — fitur v3.0 memakai pipe operator & array_first();
+  bila hosting belum menyediakan 8.5, minta penyedia hosting mengaktifkannya
+  di MultiPHP Manager — rilis resmi 20 November 2025)
 • Apache dengan mod_rewrite (bawaan standar cPanel) — untuk sitemap,
   robots.txt dinamis, keamanan header, dan cache
 • Ekstensi bawaan: mbstring, openssl, session (aktif secara default)
@@ -32,8 +33,9 @@ LANGKAH DEPLOY (5 MENIT)
    ganda (public_html/nmn-corporation/nmn-corporation/).
 
 4) CPanel → "Select PHP Version" (atau "MultiPHP Manager") →
-   pilih PHP 8.3 (atau 8.4 bila tersedia). Aktifkan ekstensi
-   mbstring bila belum aktif.
+   pilih PHP 8.5. Aktifkan ekstensi mbstring bila belum aktif.
+   (Bila situs tampil pesan "membutuhkan PHP 8.5", artinya versi
+   PHP belum dipindah — ulangi langkah ini.)
 
 5) Selesai. Buka domain Anda — halaman beranda harus tampil.
 

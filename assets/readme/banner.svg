@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="480" viewBox="0 0 1400 480" role="img" aria-label="NMN Corporation — website korporat PHP 8.5 full animation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060b18"/>
+      <stop offset=".5" stop-color="#0a1428"/>
+      <stop offset="1" stop-color="#060b18"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a97b2f"/>
+      <stop offset=".3" stop-color="#d8ad55"/>
+      <stop offset=".5" stop-color="#f2d48f"/>
+      <stop offset=".7" stop-color="#d8ad55"/>
+      <stop offset="1" stop-color="#a97b2f"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-400 0; 400 0; -400 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="auraB" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#27447c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#27447c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d8ad55" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#d8ad55" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8ad55" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#d8ad55" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#d8ad55" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#8fb7e8" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="55"/></filter>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+
+  <rect width="1400" height="480" fill="url(#bg)"/>
+  <rect width="1400" height="480" fill="url(#grid)"/>
+
+  <g filter="url(#soft)">
+    <circle cx="240" cy="130" r="210" fill="url(#auraB)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 150 60; 0 0" dur="16s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1170" cy="360" r="230" fill="url(#auraG)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -160 -50; 0 0" dur="19s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1250" cy="110" r="150" fill="url(#auraB)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -90 40; 0 0" dur="22s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- partikel -->
+  <g>
+    <circle cx="180" cy="380" r="2.4" fill="#d8ad55"><animate attributeName="opacity" values=".2;1;.2" dur="3.6s" repeatCount="indefinite"/><animate attributeName="cy" values="388;368;388" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="340" cy="120" r="1.8" fill="#8fb7e8"><animate attributeName="opacity" values=".9;.15;.9" dur="4.2s" repeatCount="indefinite"/><animate attributeName="cy" values="112;132;112" dur="7s" repeatCount="indefinite"/></circle>
+    <circle cx="520" cy="420" r="1.6" fill="#f2d48f"><animate attributeName="opacity" values=".3;1;.3" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="90"  r="2.2" fill="#d8ad55"><animate attributeName="opacity" values=".15;.9;.15" dur="5.1s" repeatCount="indefinite"/><animate attributeName="cy" values="96;76;96" dur="8s" repeatCount="indefinite"/></circle>
+    <circle cx="1080" cy="410" r="2" fill="#8fb7e8"><animate attributeName="opacity" values=".7;.2;.7" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="1240" cy="220" r="1.7" fill="#f2d48f"><animate attributeName="opacity" values=".25;1;.25" dur="4.8s" repeatCount="indefinite"/><animate attributeName="cy" values="228;208;228" dur="6.5s" repeatCount="indefinite"/></circle>
+    <circle cx="660" cy="70"  r="1.5" fill="#8fb7e8"><animate attributeName="opacity" values=".5;.1;.5" dur="3.9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <rect x="0" y="0" width="1400" height="3" fill="url(#hair)"/>
+  <rect x="0" y="477" width="1400" height="3" fill="url(#hair)"/>
+
+  <!-- kilau menyapu -->
+  <g transform="skewX(-18)">
+    <rect x="-300" y="0" width="220" height="480" fill="url(#sweep)">
+      <animate attributeName="x" values="-300;1500;-300" dur="9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="700" y="148" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="7" fill="#8fb7e8">PT. NAHARANI MANDALA NIAGA — BANDUNG</text>
+
+  <text x="700" y="238" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold" letter-spacing="3" fill="url(#gold)">NMN CORPORATION</text>
+
+  <rect x="560" y="262" width="280" height="2.5" fill="url(#hair)">
+    <animate attributeName="width" values="120;280;120" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="640;560;640" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <text x="700" y="306" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#a9b4cf">Satu Pintu Pengadaan · Konveksi &amp; Tekstil · Transportasi</text>
+
+  <!-- pil fitur -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">
+    <rect x="222" y="345" width="180" height="40" rx="20" fill="#0e1c38" stroke="#d8ad55" stroke-opacity=".55"/>
+    <text x="312" y="370" fill="#f2d48f">PHP 8.5 SIAP</text>
+    <rect x="424" y="345" width="200" height="40" rx="20" fill="#0e1c38" stroke="#8fb7e8" stroke-opacity=".55"/>
+    <text x="524" y="370" fill="#c6dbf7">FULL ANIMATION</text>
+    <rect x="646" y="345" width="160" height="40" rx="20" fill="#0e1c38" stroke="#d8ad55" stroke-opacity=".55">
+      <animate attributeName="stroke-opacity" values=".35;1;.35" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <text x="726" y="370" fill="#f2d48f">WCAG AA/AAA</text>
+    <rect x="828" y="345" width="180" height="40" rx="20" fill="#0e1c38" stroke="#8fb7e8" stroke-opacity=".55"/>
+    <text x="918" y="370" fill="#c6dbf7">ZERO DATABASE</text>
+    <rect x="1030" y="345" width="170" height="40" rx="20" fill="#0e1c38" stroke="#d8ad55" stroke-opacity=".55"/>
+    <text x="1115" y="370" fill="#f2d48f">1 CSS + 1 JS</text>
+  </g>
+
+  <text x="700" y="436" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6f7d9c">Website kelas dunia untuk shared hosting — tanpa Composer · tanpa Node.js · tanpa build step</text>
+</svg>

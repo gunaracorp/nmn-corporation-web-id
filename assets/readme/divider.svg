@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="10" viewBox="0 0 1400 10" role="img" aria-label="pembatas animasi">
+  <defs>
+    <linearGradient id="dv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a1428"/>
+      <stop offset=".5" stop-color="#d8ad55"/>
+      <stop offset="1" stop-color="#0a1428"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-700 0; 700 0; -700 0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="4" width="1400" height="2" fill="url(#dv)"/>
+  <circle cx="700" cy="5" r="4" fill="#f2d48f">
+    <animate attributeName="r" values="3;5;3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

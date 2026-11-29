@@ -285,6 +285,22 @@
 
     resize();
     rafId = requestAnimationFrame(draw);
+
+    /* v3: hentikan render saat canvas keluar dari viewport (hero tak terlihat)
+       — IO + visibilitychange sudah cukup, canvas tak pernah menggambar sia-sia. */
+    if ('IntersectionObserver' in window) {
+      var pio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (!rafId) rafId = requestAnimationFrame(draw);
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+      }, { threshold: 0.01 });
+      pio.observe(canvas);
+    }
   }
 
   /* ── Form kontak: validasi ringan + auto-scroll status ─── */
@@ -312,6 +328,49 @@
         btn.style.opacity = '0.75';
         btn.innerHTML = 'Mengirim…';
       }
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     v3 — efek baru (semuanya hanya mengisi variabel CSS;
+     animasi tetap dijalankan oleh stylesheet, bukan JS)
+     ═══════════════════════════════════════════════════════ */
+
+  /* ── Jeda semua animasi CSS saat tab tersembunyi ────────── */
+  document.addEventListener('visibilitychange', function () {
+    document.documentElement.classList.toggle('is-hidden', document.hidden);
+  });
+
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    /* ── Spotlight kartu: --mx/--my mengikuti kursor ──────── */
+    $$('[data-tilt]').forEach(function (card) {
+      card.addEventListener('pointermove', function (ev) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      }, { passive: true });
+    });
+
+    /* ── Tombol magnetik (CTA emas): --mag-x/--mag-y ──────── */
+    $$('.btn--gold').forEach(function (btn) {
+      var raf = null, tx = 0, ty = 0;
+      var apply = function () {
+        btn.style.setProperty('--mag-x', tx.toFixed(1) + 'px');
+        btn.style.setProperty('--mag-y', ty.toFixed(1) + 'px');
+        raf = null;
+      };
+      btn.addEventListener('pointermove', function (ev) {
+        var r = btn.getBoundingClientRect();
+        var dx = ev.clientX - (r.left + r.width / 2);
+        var dy = ev.clientY - (r.top + r.height / 2);
+        tx = dx * 0.18; ty = dy * 0.22;              /* tarikan lembut */
+        if (!raf) raf = requestAnimationFrame(apply);
+      }, { passive: true });
+      btn.addEventListener('pointerleave', function () {
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+        btn.style.setProperty('--mag-x', '0px');
+        btn.style.setProperty('--mag-y', '0px');
+      });
     });
   }
 })();

@@ -1,7 +1,7 @@
 <?php
 /**
- * PT. NAHARANI MANDALA NIAGA — Halaman Utama v2.0 (onepager futuristik)
- * Shared hosting friendly: PHP 8.0+ tanpa dependency eksternal.
+ * PT. NAHARANI MANDALA NIAGA — Halaman Utama v3.0 (onepager futuristik)
+ * Shared hosting friendly: PHP 8.5 tanpa dependency eksternal.
  */
 
 require __DIR__ . '/includes/functions.php';
@@ -51,16 +51,17 @@ require __DIR__ . '/includes/header.php';
 <section class="hero" id="beranda">
   <div class="container hero__wrap">
 
-    <div class="hero__copy" data-reveal>
+    <!-- v3: tanpa data-reveal — koreografi masuk dijalankan murni oleh CSS -->
+    <div class="hero__copy">
       <p class="eyebrow">
         <span class="eyebrow__dot"></span>
         <?= e(cfg('brand.legal')) ?> · Bandung — Indonesia
       </p>
 
       <h1 class="hero__title">
-        Pengadaan, Konveksi<br>
-        &amp; Logistik Bisnis Anda,<br>
-        <span class="grad-text">Selesai di Satu Pintu</span><span class="cursor">_</span>
+        <span class="tline"><span class="tline__in">Pengadaan, Konveksi</span></span>
+        <span class="tline"><span class="tline__in">&amp; Logistik Bisnis Anda,</span></span>
+        <span class="tline"><span class="tline__in"><span class="grad-text">Selesai di Satu Pintu</span><span class="cursor">_</span></span></span>
       </h1>
 
       <p class="hero__lead">
@@ -83,12 +84,12 @@ require __DIR__ . '/includes/header.php';
       </ul>
     </div>
 
-    <div class="hero__visual" data-reveal data-reveal-delay="120" aria-hidden="true">
+    <div class="hero__visual" aria-hidden="true">
       <div class="orbit-scene">
         <div class="orbit orbit--1"></div>
         <div class="orbit orbit--2"></div>
         <div class="orbit__core">
-          <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="" width="220" height="116" class="orbit__logo">
+          <img src="<?= asset('/assets/img/logo-chip.png') ?>" alt="" width="220" height="116" class="orbit__logo" fetchpriority="high">
         </div>
         <span class="chip chip--a">KBLI 46902</span>
         <span class="chip chip--b">KBLI 14111</span>
@@ -348,9 +349,10 @@ require __DIR__ . '/includes/header.php';
       <h2 class="section__title">Yang Sering <span class="grad-text">Ditanyakan</span></h2>
     </header>
 
+    <?php $faqList = cfg('faq', []); $faqPertama = array_first($faqList); /* PHP 8.5 */ ?>
     <div class="faq" data-reveal>
-      <?php foreach (cfg('faq', []) as $i => $f): ?>
-        <details class="faq__item" <?= $i === 0 ? 'open' : '' ?>>
+      <?php foreach ($faqList as $i => $f): ?>
+        <details class="faq__item" <?= $f === $faqPertama ? 'open' : '' ?>>
           <summary><span class="faq__qmark">0<?= $i + 1 ?></span><?= e($f['q']) ?><span class="faq__chevron" aria-hidden="true"></span></summary>
           <div class="faq__a"><p><?= e($f['a']) ?></p></div>
         </details>

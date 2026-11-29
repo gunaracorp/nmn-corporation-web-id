@@ -62,8 +62,8 @@ require __DIR__ . '/includes/page-hero.php';
     </div>
 
     <div class="cards cards--blog">
-      <?php foreach ($blog as $a): ?>
-        <article class="card card--post" data-reveal>
+      <?php foreach ($blog as $i => $a): ?>
+        <article class="card card--post" data-reveal style="--d: <?= ($i % 3) * 80 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
           <div class="card__meta">
             <span class="badge badge--gold"><?= e($a['category']) ?></span>

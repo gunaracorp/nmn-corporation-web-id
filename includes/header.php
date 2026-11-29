@@ -15,6 +15,7 @@ $baseUrl   = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
 <meta name="description" content="<?= e($pageDesc) ?>">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#060b18">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="<?= e('https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
 
 <!-- Open Graph -->
