@@ -33,6 +33,15 @@ Tanggal: 30 November 2026
 - Deploy FTPS (Metode 1) masih gagal di `getaddrinfo ENOTFOUND` — nilai secret
   `FTP_SERVER` belum benar. Isi `nmncorporation.web.id` (tanpa `ftp://`, tanpa `ftp.`),
   simpan, lalu re-run workflow di tab Actions.
+- **v3.0.7b** (setelah deploy sukses): exclude `deploy.yml` diperbaiki — pola lama
+  `**/.git*` tidak mencakup isi folder, sehingga `.git/` (2,2 MB) dan `.github/`
+  ikut ter-upload ke `public_html`. Kini `.git`, `.github`, `docs/`, dan dokumen repo
+  di-exclude eksplisit. Catatan: berkas yang sudah ter-upload sebelumnya tidak dihapus
+  otomatis oleh action — hapus folder `.git` dan `.github` di `public_html` sekali saja
+  lewat cPanel File Manager (akses web ke sana sudah diblokir `.htaccess`).
+- Riwayat deploy: run 19 (02:45) — sync lengkap pertama, semua kode v3.0.6b naik ke
+  server; run 20 (10:08) — v3.0.7 (footer & README/worklog) naik; foto tim terverifikasi
+  di server dengan konten identik repo. Deploy otomatis GitHub → cPanel resmi berfungsi.
 
 ## v3.0.6 — Helper `asset_file()`: Foto Tim & Chip Brosur Benar-Benar Tampil
 Tanggal: 30 November 2026

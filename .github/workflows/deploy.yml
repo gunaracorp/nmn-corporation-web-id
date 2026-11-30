@@ -43,9 +43,23 @@ jobs:
           # Jika gagal, ganti menjadi path lengkap: /home/USERNAME/public_html/
           server-dir: /public_html/
           # File pengembangan tidak perlu ikut ke server:
+          # v3.0.7b — pola lama `**/.git*` TIDAK mencakup isi folder
+          # (.git/objects/… & .github/workflows/… ikut ter-upload ke
+          # public_html). Kini folder & isinya di-exclude eksplisit,
+          # bersama dokumen repo (.md, docs/) yang memang tidak
+          # dibutuhkan server (dan tetap diblokir .htaccess).
           exclude: |
-            **/.git*
+            **/.git
+            **/.git/**
+            **/.github
             **/.github/**
             **/deploy/**
-            PANDUAN-DEPLOY.txt
+            **/docs/**
+            .gitignore
             .cpanel.yml
+            PANDUAN-DEPLOY.txt
+            README.md
+            CHANGELOG.md
+            AUDIT-PORTAL.md
+            PILOT-PORTAL.md
+            ROADMAP.md
