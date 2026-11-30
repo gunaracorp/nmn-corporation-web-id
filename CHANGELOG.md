@@ -1,5 +1,32 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.1.2 — Audit Edit Manual: Pengaman Dikembalikan + Breadcrumb Diperbaiki
+Tanggal: 1 Desember 2026
+
+### Latar belakang
+Pemilik mengedit `pages/tim.page.php` secara manual dengan validasi data yang
+lebih aman (is_array/is_scalar, cek foto, onerror monogram) — semuanya bagus
+dan dipertahankan penuh di versi ini. Audit menemukan dua hal yang justru
+berisiko mengembalikan gejala halaman mati.
+
+### Diperbaiki
+- **Pengaman `asset_file()` dikembalikan** (`function_exists` guard): versi
+  edit manual memanggil `asset_file()` langsung — bila `functions.php` server
+  masih versi lama (sebelum v3.0.6), halaman /tim/ Fatal Error lagi. Kini
+  definisi lokal setara otomatis dipakai bila helper belum ada.
+- **Breadcrumb dua tingkat yang benar**: `includes/page-hero.php` menandai
+  crumb TERAKHIR sebagai posisi sekarang (bukan tautan). Crumbs lama hanya
+  berisi "Beranda" → "Beranda" malah ditandai halaman aktif dan tidak bisa
+  diklik. Kini: Beranda (tautan `/`) → Pimpinan & Manajemen (aktif).
+- Guard `is_file()` untuk `content-tim.php` dan `bagan-organisasi.php`
+  dikembalikan (hilang pada edit manual).
+
+### Dipertahankan dari edit manual (tanpa perubahan perilaku)
+- Validasi `is_array($p)`, `is_scalar($f)`, validasi mitra (url/label wajib).
+- Cek `is_file()` per foto sebelum render `<img>`.
+- onerror monogram: `const fallback=this.previousElementSibling; …`
+- JSON-LD BreadcrumbList dengan domain tetap `https://nmncorporation.web.id`.
+
 ## v3.1.1 — Pengaman Versi: /tim/ Tidak Lagi Mati Bila functions.php Lama
 Tanggal: 1 Desember 2026
 
