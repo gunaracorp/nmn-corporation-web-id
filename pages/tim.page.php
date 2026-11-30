@@ -1,7 +1,9 @@
 <?php
 /**
- * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v2.0)
+ * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.0.8)
  * Struktur pimpinan dari includes/content-tim.php + unit kompetensi pilar bisnis.
+ * v3.0.8: slot "Foto menyusul" dihapus — foto tampil dari assets/img/tim/;
+ * bila foto gagal dimuat/tak tersedia, tampil monogram inisial emas (onerror).
  */
 
 require dirname(__DIR__) . '/includes/functions.php';
@@ -62,41 +64,6 @@ $heroLead  = 'Komisaris, Direktur Utama, dan manajer yang menjalankan tiga pilar
 require dirname(__DIR__) . '/includes/page-hero.php';
 ?>
 
-<?php
-// v3.0.7d — DIAGNOSTIK RUNTIME (SEMENTARA — hapus setelah kasus foto tuntas).
-// Mencetak komentar HTML "NMN-DIAG" berisi kondisi nyata di server:
-// versi PHP, docroot, open_basedir, status OPcache, dan hasil is_file()
-// untuk tiap foto. Kalau komentar ini TIDAK muncul di view-source,
-// berarti halaman yang tersaji bukan dari berkas di disk (cache/OPcache).
-if (empty($GLOBALS['NMN_DIAG_FOTO'])) {
-    $GLOBALS['NMN_DIAG_FOTO'] = true;
-    $__diagFoto = [];
-    foreach ($pimpinan as $__p) {
-        $__f   = (string) ($__p['foto'] ?? '');
-        if ($__f === '') {
-            $__diagFoto[] = '(entri tanpa key foto)';
-            continue;
-        }
-        $__cek = asset_file($__f);
-        $__diagFoto[] = $__f . ' => ' . $__cek
-            . ' => is_file=' . (is_file($__cek) ? 'YA' : 'TIDAK')
-            . ', perms=' . (is_file($__cek) ? substr(sprintf('%o', fileperms($__cek)), -4) : '-');
-    }
-    echo "\n<!-- NMN-DIAG v3.0.7d @ " . date('Y-m-d H:i:s')
-        . "\nphp=" . PHP_VERSION
-        . "\nscript=" . ($_SERVER['SCRIPT_FILENAME'] ?? '(kosong)')
-        . "\ndocroot=" . ($_SERVER['DOCUMENT_ROOT'] ?? '(kosong)')
-        . "\ndir_pages=" . __DIR__
-        . "\nbase_aset=" . dirname(__DIR__)
-        . "\nopen_basedir=" . ((string) (ini_get('open_basedir') ?: '(kosong)'))
-        . "\nini_loaded=" . (php_ini_loaded_file() ?: '(kosong)')
-        . "\nopcache: enable=" . ((string) (ini_get('opcache.enable') ?: '0'))
-        . ', validate_timestamps=' . ((string) (ini_get('opcache.validate_timestamps') ?: '(tidak terbaca)'))
-        . ', revalidate_freq=' . ((string) (ini_get('opcache.revalidate_freq') ?: '(tidak terbaca)'))
-        . "\n" . implode("\n", $__diagFoto) . "\n-->";
-}
-?>
-
 <section class="section section--tight">
   <div class="container">
 
@@ -105,14 +72,11 @@ if (empty($GLOBALS['NMN_DIAG_FOTO'])) {
       <?php foreach ($pimpinan as $i => $p): ?>
         <article class="card person-card<?= !empty($p['konsultan']) ? ' person-card--konsultan' : '' ?>" data-reveal style="--d: <?= $i * 70 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
-          <?php $fotoRel = (string) ($p['foto'] ?? ''); ?>
-          <?php if ($fotoRel !== '' && is_file(asset_file($fotoRel))): ?>
-            <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="96" height="96" loading="lazy">
-          <?php else: ?>
-            <span class="person-card__ava person-card__ava--empty" role="img" aria-label="Slot foto <?= e($p['sapaan']) ?> — foto menyusul">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3.2L9 5.4h6L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
-              <small>Foto menyusul</small>
-            </span>
+          <?php $fotoRel = (string) ($p['foto'] ?? ''); $punyaFoto = $fotoRel !== '' && is_file(asset_file($fotoRel)); ?>
+          <span class="person-card__ava" role="img" aria-label="Monogram inisial <?= e($p['sapaan']) ?>"<?= $punyaFoto ? ' hidden' : '' ?>><?= e($p['inisial']) ?></span>
+          <?php if ($punyaFoto): ?>
+            <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="96" height="96" loading="lazy"
+              onerror="this.previousElementSibling.hidden=false;this.remove()">
           <?php endif; ?>
           <span class="badge badge--gold person-card__jabatan"><?= e($p['jabatan']) ?></span>
           <h3 class="card__title"><?= e($p['sapaan']) ?></h3>

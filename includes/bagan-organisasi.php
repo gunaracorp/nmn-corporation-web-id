@@ -40,7 +40,7 @@
       <div class="org__row org__row--top">
         <div class="org__cell org__cell--side">
           <div class="org__node org__node--side">
-            <img class="org__ava" src="<?= e(asset('assets/img/tim/nani.jpg')) ?>" alt="Foto Mrs. Nani Yuningsih" width="48" height="48" loading="lazy">
+            <img class="org__ava" src="<?= e(asset('assets/img/tim/nani.jpg')) ?>" alt="Foto Mrs. Nani Yuningsih" width="48" height="48" loading="lazy" onerror="this.remove()">
             <span class="org__role">Komisaris</span>
             <span class="org__name">Mrs. Nani Yuningsih</span>
             <span class="org__tag">Pengawasan strategis &amp; tata kelola</span>
@@ -48,7 +48,7 @@
         </div>
         <div class="org__cell org__cell--root">
           <div class="org__node org__node--root">
-            <img class="org__ava org__ava--lg" src="<?= e(asset('assets/img/tim/na.jpg')) ?>" alt="Foto Ms. Na Hari Andazani" width="58" height="58" loading="lazy">
+            <img class="org__ava org__ava--lg" src="<?= e(asset('assets/img/tim/na.jpg')) ?>" alt="Foto Ms. Na Hari Andazani" width="58" height="58" loading="lazy" onerror="this.remove()">
             <span class="org__role">Direktur Utama</span>
             <span class="org__name">Ms. Na Hari Andazani</span>
             <span class="org__tag">Pimpinan puncak — Pasal 5.1 Kepemimpinan</span>
@@ -56,7 +56,7 @@
         </div>
         <div class="org__cell org__cell--side">
           <div class="org__node org__node--side">
-            <img class="org__ava" src="<?= e(asset('assets/img/tim/gugun.jpg')) ?>" alt="Foto Gugun Gunara" width="48" height="48" loading="lazy">
+            <img class="org__ava" src="<?= e(asset('assets/img/tim/gugun.jpg')) ?>" alt="Foto Gugun Gunara" width="48" height="48" loading="lazy" onerror="this.remove()">
             <span class="org__role">Penasehat Strategis</span>
             <span class="org__name">Gugun Gunara</span>
             <span class="org__tag">Senior Konsultan — Manajemen Bisnis &amp; Perizinan</span>
@@ -70,7 +70,7 @@
       <div class="org__row org__row--mgr">
         <div class="org__cell org__cell--mgr">
           <div class="org__node">
-            <img class="org__ava" src="<?= e(asset('assets/img/tim/ramayandi.jpg')) ?>" alt="Foto Mr. Ramayandi" width="48" height="48" loading="lazy">
+            <img class="org__ava" src="<?= e(asset('assets/img/tim/ramayandi.jpg')) ?>" alt="Foto Mr. Ramayandi" width="48" height="48" loading="lazy" onerror="this.remove()">
             <span class="org__role">Manager Operasional</span>
             <span class="org__name">Mr. Ramayandi</span>
             <span class="org__tag">Pasal 5.3 — Tanggung jawab &amp; kewenangan</span>
@@ -78,7 +78,7 @@
         </div>
         <div class="org__cell org__cell--mgr">
           <div class="org__node">
-            <img class="org__ava" src="<?= e(asset('assets/img/tim/yadi.jpg')) ?>" alt="Foto Mr. Yadi Edi Sunandar" width="48" height="48" loading="lazy">
+            <img class="org__ava" src="<?= e(asset('assets/img/tim/yadi.jpg')) ?>" alt="Foto Mr. Yadi Edi Sunandar" width="48" height="48" loading="lazy" onerror="this.remove()">
             <span class="org__role">Manager Keuangan &amp; Admin</span>
             <span class="org__name">Mr. Yadi Edi Sunandar</span>
             <span class="org__tag">Pasal 5.3 — Tanggung jawab &amp; kewenangan</span>

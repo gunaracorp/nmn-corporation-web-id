@@ -1,5 +1,37 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.8 — "Foto Menyusul" Dimusnahkan: Foto Tampil Penuh + Monogram Inisial
+Tanggal: 1 Desember 2026
+
+### Diubah
+- **Halaman `/tim/` — teks "Foto menyusul" dihapus dari sistem** (permintaan pemilik):
+  seluruh kartu pimpinan kini menampilkan foto dari `assets/img/tim/` — kelima berkas
+  sudah terverifikasi identik dengan repo sejak diagnostik FTP v3.0.7c. Bila suatu saat
+  foto gagal dimuat di browser (jaringan/edge) atau key `foto` kosong, kartu menampilkan
+  **monogram inisial emas** (84×84, radius 18 — footprint identik dengan `.person-card__foto`,
+  bahasa visual sama dengan avatar testimoni `.tst__ava`) — bukan lagi slot dashed
+  "foto menyusul". `<img>` kini memakai `onerror` inline: gambar rusak otomatis
+  digantikan monogram tanpa JS eksternal (situs tidak memakai CSP).
+- **Bagan organisasi** — kelima `org__ava` diberi `onerror="this.remove()"`: bila foto
+  gagal dimuat, simpul tetap utuh (jabatan + nama), tanpa ikon gambar rusak.
+- **CSS** — `.person-card__ava` dinaikkan ke 84×84 radius 18 (sinkron dengan foto) dan
+  varian `.person-card__ava--empty` (slot dashed v2.1) dihapus total beserta komentar
+  usang "foto menyusul".
+
+### Dihapus
+- **Blok diagnostik runtime `NMN-DIAG` (v3.0.7d)** dari `pages/tim.page.php` — instrumen
+  sementara "hapus setelah kasus foto tuntas"; kasus foto kini resmi tuntas: berkas,
+  jalur, izin (644), dan isi (MD5) kelima foto di server terverifikasi benar (v3.0.7c),
+  penyebab tampilan lama hanyalah cache OPcache/edge yang telah diatasi `.user.ini`
+  (`opcache.validate_timestamps=1, revalidate_freq=0`) dan `Cache-Control: no-store`
+  untuk HTML (v3.0.7c/d).
+
+### Catatan Deploy
+- Push ini memicu deploy FTPS otomatis (Metode 1). Setelah workflow selesai (±1–2 menit),
+  buka `/tim/` dengan hard-refresh (Ctrl+Shift+R) — kelima foto tampil penuh, teks
+  "Foto menyusul" tidak ada lagi di mana pun; view-source tidak lagi memuat komentar
+  `NMN-DIAG`.
+
 ## v3.0.7 — Audit Menyeluruh: Tautan Footer Diperbaiki & Deploy cPanel Disinkronkan
 Tanggal: 30 November 2026
 

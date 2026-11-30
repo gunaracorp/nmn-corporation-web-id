@@ -13,7 +13,7 @@
  * FOTO: tersimpan di assets/img/tim/ (persegi 480x480). Kelima pimpinan sudah
  * berfoto (v3.0.3 — termasuk Gugun Gunara: gugun.jpg).
  * Untuk menambah foto baru: unggah ke assets/img/tim/ lalu tambah key
- * 'foto' => '/assets/img/tim/<nama>.jpg' — tanpa key tampil placeholder "Foto menyusul".
+ * 'foto' => '/assets/img/tim/<nama>.jpg' — tanpa key tampil monogram inisial (v3.0.8).
  * Konsultan mitra punya key 'mitra' (array label/url/domain) untuk backlink jaringannya.
  */
 
