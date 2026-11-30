@@ -1,7 +1,17 @@
 ---
 # ═══════════════════════════════════════════════════════════════
-#  cPanel Git Version Control — file deployment bawaan cPanel
-#  Dipakai oleh tombol "Deploy" / "Update from Git" di cPanel.
+#  cPanel Git Version Control — file deployment bawaan cPanel (v3.0.7)
+#  Dipakai oleh tombol "Update from Git" di cPanel — Metode 2 pada
+#  deploy/README-AUTO-DEPLOY.md.
+#
+#  Daftar salinan kini LENGKAP (v3.0.7 — sebelumnya hanya prasarana
+#  v3.0.3 sehingga situs bisa setengah ter-update):
+#  • seluruh halaman alamat bersih (pages/, tim/, blog/, artikel/,
+#    portofolio/, studi-kasus/) + shim redirect 301 di root
+#  • portal klien & admin + prosesor formnya
+#  • sitemap.xml & robots.txt STATIS — WAJIB, karena mod_rewrite
+#    mati di hosting (sitemap.php/robots.php hanya cadangan)
+#  • storage/ utuh (akun portal, data demo, .htaccess pelindung)
 #
 #  GANTI "USERNAME" dengan username cPanel Anda
 #  (terlihat di pojok kanan atas cPanel, contoh: /home/nmnuser/).
@@ -9,9 +19,10 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/USERNAME/public_html/
-    - /bin/cp index.php proses-kontak.php 404.php robots.php sitemap.php PANDUAN-DEPLOY.txt $DEPLOYPATH
-    - /bin/cp .htaccess $DEPLOYPATH
-    - /bin/cp -R assets $DEPLOYPATH
-    - /bin/cp -R includes $DEPLOYPATH
-    - /bin/mkdir -p $DEPLOYPATHstorage
-    - /bin/cp storage/.htaccess $DEPLOYPATHstorage/.htaccess
+    - /bin/cp .htaccess index.php 404.php $DEPLOYPATH
+    - /bin/cp robots.php robots.txt sitemap.php sitemap.xml $DEPLOYPATH
+    - /bin/cp tim.php blog.php artikel.php portofolio.php studi-kasus.php $DEPLOYPATH
+    - /bin/cp admin.php admin-aksi.php admin-dashboard.php $DEPLOYPATH
+    - /bin/cp portal.php portal-dashboard.php portal-dokumen.php $DEPLOYPATH
+    - /bin/cp proses-kontak.php proses-portal-upload.php proses-portal-hapus.php $DEPLOYPATH
+    - /bin/cp -R assets includes pages tim blog artikel portofolio studi-kasus scripts storage $DEPLOYPATH

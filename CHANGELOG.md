@@ -1,5 +1,39 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.7 — Audit Menyeluruh: Tautan Footer Diperbaiki & Deploy cPanel Disinkronkan
+Tanggal: 30 November 2026
+
+### Diperbaiki
+- **Tautan "Portal Klien" di footer 404 dari semua subhalaman** — `href="portal.php"`
+  memakai jalur relatif, sehingga dari `/tim/`, `/blog/`, `/portofolio/`, `/studi-kasus/`,
+  atau `/artikel/<slug>/` resolve ke `/tim/portal.php` dst. → 404. Kini root-relative
+  (`/portal.php`) — kelas bug yang sama dengan yang diperbaiki v3.0.5 untuk aset.
+  Ditemukan lewat audit referensi jalur otomatis atas 50 berkas PHP.
+- **`.cpanel.yml` usang — risiko situs setengah ter-update** — daftar salinannya masih
+  prasarana v3.0.3: tidak memasukkan `pages/`, `tim/`, `blog/`, `artikel/`, `portofolio/`,
+  `studi-kasus/`, klaster admin & portal, `sitemap.xml`/`robots.txt` (yang justru WAJIB
+  karena mod_rewrite mati di hosting), dan `scripts/`. Kini daftar salinan lengkap —
+  Metode 2 (cPanel Git) aman dipakai.
+
+### Diaudit — bersih (tidak diubah)
+- 50 berkas PHP diaudit dengan skrip referensi jalur: require/include statis,
+  `asset()`/`asset_file()`, key data foto/brosur/unduhan, href/src — selain dua temuan
+  di atas, tidak ada jalur rusak.
+- Redirect & form pada klaster portal/admin saling-relatif, tetapi semuanya memang
+  dilayani di root (`.php` langsung) — konsisten dan aman.
+- Guard `?lanjut=` di `portal.php` & `admin.php` sudah restriktif (hanya awalan halaman
+  dashboard masing-masing) — tidak ada celah open-redirect.
+- Kelima foto tim terpasang dan tampil (v3.0.6); tanggal artikel di `sitemap.xml` statis
+  sinkron dengan `content-blog.php`.
+- Tidak ada file duplikat yang dihapus: shim 301 di root (`tim.php` dll.), pasangan
+  statis/dinamis `sitemap`/`robots`, dan seluruh `assets/readme/` adalah bagian disengaja
+  dari arsitektur v3.0.4 (semua terdokumentasi & terreferensi).
+
+### Catatan Deploy
+- Deploy FTPS (Metode 1) masih gagal di `getaddrinfo ENOTFOUND` — nilai secret
+  `FTP_SERVER` belum benar. Isi `nmncorporation.web.id` (tanpa `ftp://`, tanpa `ftp.`),
+  simpan, lalu re-run workflow di tab Actions.
+
 ## v3.0.6 — Helper `asset_file()`: Foto Tim & Chip Brosur Benar-Benar Tampil
 Tanggal: 30 November 2026
 

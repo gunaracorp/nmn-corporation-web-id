@@ -31,7 +31,7 @@
         <li><a href="/#struktur-organisasi">Struktur Organisasi</a></li>
         <li><a href="/portofolio/">Portofolio</a></li>
         <li><a href="/tim/">Pimpinan &amp; Manajemen</a></li>
-        <li><a href="portal.php">Portal Klien</a></li>
+        <li><a href="/portal.php">Portal Klien</a></li>
       </ul>
     </div>
 
