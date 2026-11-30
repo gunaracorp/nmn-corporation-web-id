@@ -1,13 +1,18 @@
 <?php
 /**
- * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.0.9)
- * v3.0.9: blok kartu pimpinan (people cards) DIHAPUS seluruhnya — identitas
- * pimpinan kini ditampilkan satu pintu oleh Bagan Struktur Organisasi
- * ISO 9001:2015 (includes/bagan-organisasi.php, berfoto lengkap) di bawahnya.
- * Menyisakan: bagan organisasi + empat unit kompetensi + CTA.
+ * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.1.0)
+ * v3.1.0: blok kartu pimpinan KEMBALI ditampilkan — berfoto penuh dari
+ * assets/img/tim/ (foto yang sama dengan Bagan Struktur Organisasi):
+ *   nani.jpg · na.jpg · ramayandi.jpg · yadi.jpg · gugun.jpg
+ * Bila foto gagal dimuat, otomatis tampil monogram inisial emas (onerror).
+ * Slot placeholder kamera/slot kosong TIDAK ADA lagi. Data kartu: includes/content-tim.php.
+ * Urutan halaman: kartu pimpinan → bagan organisasi ISO 9001:2015 →
+ * empat unit kompetensi → CTA.
  */
 
 require dirname(__DIR__) . '/includes/functions.php';
+
+$pimpinan = require dirname(__DIR__) . '/includes/content-tim.php';
 
 // Unit kompetensi (struktur kerja pilar bisnis)
 $units = [
@@ -37,7 +42,7 @@ $units = [
         'unit'  => 'Unit Keuangan & Administrasi',
         'role'  => 'Dokumentasi Siap Audit',
         'fokus' => 'Keuangan, faktur, penagihan, dan arsip dokumen pengadaan yang tertib — dukungan administrasi untuk klien instansi dan korporasi.',
-        'skills' => ['Faktur & penagihan', 'Arsip pengadaan', 'Laporan berkala', 'Kepatuhan administrasi'],
+        'skills' => ['Faktur & penagihan', 'Administrasi pengadaan', 'Laporan berkala', 'Kepatuhan administrasi'],
     ],
 ];
 
@@ -65,6 +70,44 @@ require dirname(__DIR__) . '/includes/page-hero.php';
 
 <section class="section section--tight">
   <div class="container">
+
+    <!-- ── Struktur pimpinan (v3.1.0 — berfoto penuh) ── -->
+    <header class="section__head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Struktur Pimpinan</p>
+      <h2 class="section__title">Lima Orang di Balik <span class="grad-text">Setiap Pesanan</span></h2>
+      <p class="section__lead">
+        Susunan pimpinan PT. Naharani Mandala Niaga — pengawasan, eksekusi harian,
+        dan pendampingan perizinan dalam satu tim yang sama.
+      </p>
+    </header>
+
+    <div class="people">
+      <?php foreach ($pimpinan as $i => $p): ?>
+        <article class="card person-card<?= !empty($p['konsultan']) ? ' person-card--konsultan' : '' ?>" data-reveal style="--d: <?= $i * 70 ?>ms">
+          <div class="card__glow" aria-hidden="true"></div>
+          <?php $fotoRel = (string) ($p['foto'] ?? ''); $punyaFoto = $fotoRel !== '' && is_file(asset_file($fotoRel)); ?>
+          <span class="person-card__ava" role="img" aria-label="Monogram inisial <?= e($p['sapaan']) ?>"<?= $punyaFoto ? ' hidden' : '' ?>><?= e($p['inisial']) ?></span>
+          <?php if ($punyaFoto): ?>
+            <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="84" height="84" loading="lazy"
+              onerror="this.previousElementSibling.hidden=false;this.remove()">
+          <?php endif; ?>
+          <span class="badge badge--gold person-card__jabatan"><?= e($p['jabatan']) ?></span>
+          <h3 class="card__title"><?= e($p['sapaan']) ?></h3>
+          <p class="card__desc"><?= e($p['bio']) ?></p>
+          <ul class="card__points">
+            <?php foreach ($p['fokus'] as $f): ?><li><?= e($f) ?></li><?php endforeach; ?>
+          </ul>
+          <?php if (!empty($p['mitra'])): ?>
+            <div class="person-card__mitra">
+              <p class="person-card__mitra-label">Jaringan Konsultan</p>
+              <?php foreach ($p['mitra'] as $m): ?>
+                <a href="<?= e($m['url']) ?>" target="_blank" rel="noopener"><?= e($m['label']) ?> <span><?= e($m['domain']) ?> ↗</span></a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </article>
+      <?php endforeach; ?>
+    </div>
 
     <?php require dirname(__DIR__) . '/includes/bagan-organisasi.php'; ?>
 

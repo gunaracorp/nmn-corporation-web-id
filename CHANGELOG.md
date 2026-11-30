@@ -1,5 +1,34 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.1.0 — Kartu Pimpinan Kembali Berfoto Penuh (Keputusan Final Pemilik)
+Tanggal: 1 Desember 2026
+
+### Diubah
+- **Blok kartu pimpinan dikembalikan ke `/tim/` dengan foto asli langsung tampil**
+  (pemilik membatalkan keputusan v3.0.9 menghapus dan memilih perbaikan langsung):
+  kelima pimpinan kini berfoto dari `assets/img/tim/` — foto yang sama dengan
+  Bagan Struktur Organisasi ISO 9001:2015.
+  - `nani.jpg` — Mrs. Nani Yuningsih (Komisaris)
+  - `na.jpg` — Ms. Na Hari Andazani (Direktur Utama)
+  - `ramayandi.jpg` — Mr. Ramayandi (Manager Operasional)
+  - `yadi.jpg` — Mr. Yadi Edi Sunandar (Manager Keuangan & Admin)
+  - `gugun.jpg` — Gugun Gunara (Senior Konsultan, kartu ber-border emas)
+- `pages/tim.page.php` — kembali `require includes/content-tim.php`; kartu
+  memakai markup foto v3.0.8: `<img class="person-card__foto">` + fallback
+  monogram inisial emas via `onerror` bila gambar gagal dimuat. Tidak ada lagi
+  slot "Foto menyusul" maupun ikon kamera di halaman mana pun.
+- Header seksi baru "Struktur Pimpinan — Lima Orang di Balik Setiap Pesanan"
+  di atas grid kartu, menyatu dengan gaya seksi lain.
+- Urutan halaman: hero → kartu pimpinan berfoto → bagan organisasi ISO 9001:2015
+  → empat unit kompetensi → CTA.
+- Backlink Jaringan Konsultan (Top Konsultan, Pusat Perizinan, Digiman) tetap ada
+  di kartu Gugun, blok Dukungan Perizinan beranda, dan footer.
+
+### Catatan Deploy
+- Push memicu deploy FTPS otomatis. Bila /tim/ masih memuat halaman lama di
+  browser, gunakan jendela incognito atau hard-refresh (Ctrl+Shift+R) — shield
+  DNSCloud juga bisa menyimpan salinan lama; purge cache edge bila perlu.
+
 ## v3.0.9 — Kartu Pimpinan Dihapus dari /tim/: Bagan Organisasi Jadi Satu Pintu
 Tanggal: 1 Desember 2026
 
