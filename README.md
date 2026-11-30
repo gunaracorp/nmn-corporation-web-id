@@ -7,7 +7,7 @@
 <br/>
 
 ![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Versi](https://img.shields.io/badge/versi-3.0.5-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
+![Versi](https://img.shields.io/badge/versi-3.0.6-d8ad55?style=for-the-badge&logo=semver&logoColor=white)
 ![WCAG](https://img.shields.io/badge/WCAG_2.1-AA_%2F_AAA-148043?style=for-the-badge&logo=webcomponentsdotorg&logoColor=white)
 ![Database](https://img.shields.io/badge/database-ZERO-27447C?style=for-the-badge&logo=databricks&logoColor=white)
 ![Shared hosting](https://img.shields.io/badge/shared_hosting-SIAP-8fb7e8?style=for-the-badge&logo=cpanel&logoColor=white)
@@ -456,7 +456,7 @@ Jika semua tampil — **website Anda sudah LIVE** 🎉. Lanjut ke Tahap 6 untuk 
 |-----------------------|-----------|-----------------|--------------------|
 | `content-testimoni.php` | Ulasan klien | ⚠️ **Slot kosong ber-badge "Ulasan Contoh"** | **WAJIB diganti dengan ulasan klien asli (beri izin tertulis) sebelum promosi** |
 | `content-studi-kasus.php` | Alur kerja per jenis kebutuhan | ⚠️ Ilustrasi ber-badge "Contoh Alur" | Ganti dengan dokumentasi proyek nyata (tampilkan nama klien hanya atas izin tertulis) |
-| `content-tim.php` + `pages/tim.page.php` | Pimpinan & bagan ISO 9001:2015 | Kelima pimpinan berfoto (v3.0.3) | Edit bio/foto di `content-tim.php`; foto ke `assets/img/tim/` (persegi 480×480) |
+| `content-tim.php` + `pages/tim.page.php` | Pimpinan & bagan ISO 9001:2015 | Kelima pimpinan berfoto lengkap (v3.0.6) — tanpa placeholder | Edit bio/foto di `content-tim.php`; foto ke `assets/img/tim/` (persegi 480×480, nama file jangan diubah) |
 | `content-blog.php` | Artikel blog | 4 artikel edukasi sudah terisi | Tambah artikel = **salin satu blok array**, ubah `slug`, `title`, `date`, `category`, `body` — sitemap & filter menyesuaikan otomatis. **Wajib tambah shim**: salin `artikel/<slug-lain>/index.php` → `artikel/<slug-baru>/index.php`, ganti slug di dalamnya (alamat bersih aktif) |
 | `content-portofolio.php` | Jenis keluaran portofolio | Terisi | Sesuaikan dengan katalog proyek nyata |
 

@@ -25,6 +25,14 @@ Tanggal: 30 November 2026
   dan `FTP_PASSWORD` belum diisi di GitHub (Settings → Secrets and variables →
   Actions). Selama secrets kosong, push ke GitHub TIDAK otomatis mengubah situs
   live; isi ketiganya lalu jalankan ulang workflow di tab Actions.
+- Riwayat deploy v3.0.6: **run 17** (pemicu push) gagal — secret belum lengkap;
+  **run 18** (dispatch manual) gagal `getaddrinfo ENOTFOUND` — nilai `FTP_SERVER`
+  tidak bisa di-resolve DNS. Penyebab umum: subdomain `ftp.` yang tidak dibuat,
+  awalan `ftp://`, atau typo. Gunakan domain yang benar-benar resolve (mis.
+  `nmncorporation.web.id`) atau alamat persis dari cPanel → FTP Accounts →
+  Configure FTP Client, simpan ulang secret, lalu re-run workflow.
+- README disinkronkan: badge versi 3.0.5 → 3.0.6 dan baris status foto tim
+  diperbarui (kelima pimpinan berfoto lengkap, tanpa placeholder).
 
 ## v3.0.5 — Foto Tim Pulih + Bagan Organisasi di Beranda
 Tanggal: 29 November 2026
