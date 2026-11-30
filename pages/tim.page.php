@@ -1,6 +1,11 @@
 <?php
 /**
- * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.1.0)
+ * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.1.1)
+ * v3.1.1: PENGAMAN VERSI — halaman /tim/ tidak boleh mati karena
+ * functions.php server masih versi lama (sebelum v3.0.6, belum punya
+ * helper asset_file()). Bila helper tidak ada, disediakan definisi
+ * lokal setara; bila data/include wajib tidak ada, halaman tetap
+ * berjalan (degradasi anggun), tidak lagi fatal error.
  * v3.1.0: blok kartu pimpinan KEMBALI ditampilkan — berfoto penuh dari
  * assets/img/tim/ (foto yang sama dengan Bagan Struktur Organisasi):
  *   nani.jpg · na.jpg · ramayandi.jpg · yadi.jpg · gugun.jpg
@@ -8,11 +13,25 @@
  * Slot placeholder kamera/slot kosong TIDAK ADA lagi. Data kartu: includes/content-tim.php.
  * Urutan halaman: kartu pimpinan → bagan organisasi ISO 9001:2015 →
  * empat unit kompetensi → CTA.
+ * WAJIB: upload bersama includes/functions.php (v3.0.6+) agar foto
+ * tampil penuh di /tim/, /blog/, dan halaman sub-folder lainnya.
  */
 
 require dirname(__DIR__) . '/includes/functions.php';
 
-$pimpinan = require dirname(__DIR__) . '/includes/content-tim.php';
+// ── Pengaman versi (v3.1.1): functions.php lama belum punya asset_file() ──
+if (!function_exists('asset_file')) {
+    function asset_file(string $path): string
+    {
+        return dirname(__DIR__) . '/' . ltrim($path, '/');
+    }
+}
+
+$pimpinan = []; // v3.1.1: data hilang → kartu kosong, halaman tetap hidup
+$__timData = dirname(__DIR__) . '/includes/content-tim.php';
+if (is_file($__timData)) {
+    $pimpinan = require $__timData;
+}
 
 // Unit kompetensi (struktur kerja pilar bisnis)
 $units = [
@@ -109,7 +128,9 @@ require dirname(__DIR__) . '/includes/page-hero.php';
       <?php endforeach; ?>
     </div>
 
-    <?php require dirname(__DIR__) . '/includes/bagan-organisasi.php'; ?>
+    <?php if (is_file(dirname(__DIR__) . '/includes/bagan-organisasi.php')) {
+        require dirname(__DIR__) . '/includes/bagan-organisasi.php';
+    } ?>
 
     <!-- ── Unit kompetensi ── -->
     <header class="section__head" style="margin-top: clamp(48px, 7vw, 80px);" data-reveal>

@@ -1,5 +1,29 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.1.1 — Pengaman Versi: /tim/ Tidak Lagi Mati Bila functions.php Lama
+Tanggal: 1 Desember 2026
+
+### Akar masalah (laporan: "/tim/ tidak bisa kebuka setelah edit manual")
+- `asset_file()` baru ditambahkan di **v3.0.6** (`includes/functions.php`).
+  Server yang masih menjalankan functions.php versi lama tidak punya fungsi
+  itu; `pages/tim.page.php` v3.1.0 memanggilnya → **Fatal error: Call to
+  undefined function asset_file()** → halaman /tim/ mati total.
+- Perilaku `asset()` juga berubah di v3.0.5 (path selalu root-relative),
+  jadi `includes/functions.php` wajib ikut di-upload bersama tim.page.php.
+
+### Ditambahkan
+- **Pengaman versi di `pages/tim.page.php`**: bila `asset_file()` belum ada
+  di server, disediakan definisi lokal setara (`function_exists` guard) —
+  halaman tidak mati; foto tetap berusaha tampil, fallback monogram aktif.
+- Guard `is_file()` untuk `includes/content-tim.php` dan
+  `includes/bagan-organisasi.php`: bila file tak ada, halaman tetap jalan
+  (degradasi anggun), bukan fatal error.
+
+### Catatan Deploy
+- `includes/functions.php` terbaru wajib di-upload bersama
+  `pages/tim.page.php` agar foto tampil penuh (bukan hanya monogram) di
+  /tim/ serta di halaman sub-folder lain.
+
 ## v3.1.0 — Kartu Pimpinan Kembali Berfoto Penuh (Keputusan Final Pemilik)
 Tanggal: 1 Desember 2026
 
