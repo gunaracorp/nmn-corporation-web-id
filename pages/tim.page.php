@@ -1,14 +1,13 @@
 <?php
 /**
- * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.0.8)
- * Struktur pimpinan dari includes/content-tim.php + unit kompetensi pilar bisnis.
- * v3.0.8: slot "Foto menyusul" dihapus — foto tampil dari assets/img/tim/;
- * bila foto gagal dimuat/tak tersedia, tampil monogram inisial emas (onerror).
+ * PT. NAHARANI MANDALA NIAGA — Pimpinan & Manajemen (v3.0.9)
+ * v3.0.9: blok kartu pimpinan (people cards) DIHAPUS seluruhnya — identitas
+ * pimpinan kini ditampilkan satu pintu oleh Bagan Struktur Organisasi
+ * ISO 9001:2015 (includes/bagan-organisasi.php, berfoto lengkap) di bawahnya.
+ * Menyisakan: bagan organisasi + empat unit kompetensi + CTA.
  */
 
 require dirname(__DIR__) . '/includes/functions.php';
-
-$pimpinan = require dirname(__DIR__) . '/includes/content-tim.php';
 
 // Unit kompetensi (struktur kerja pilar bisnis)
 $units = [
@@ -66,35 +65,6 @@ require dirname(__DIR__) . '/includes/page-hero.php';
 
 <section class="section section--tight">
   <div class="container">
-
-    <!-- ── Struktur pimpinan ── -->
-    <div class="people">
-      <?php foreach ($pimpinan as $i => $p): ?>
-        <article class="card person-card<?= !empty($p['konsultan']) ? ' person-card--konsultan' : '' ?>" data-reveal style="--d: <?= $i * 70 ?>ms">
-          <div class="card__glow" aria-hidden="true"></div>
-          <?php $fotoRel = (string) ($p['foto'] ?? ''); $punyaFoto = $fotoRel !== '' && is_file(asset_file($fotoRel)); ?>
-          <span class="person-card__ava" role="img" aria-label="Monogram inisial <?= e($p['sapaan']) ?>"<?= $punyaFoto ? ' hidden' : '' ?>><?= e($p['inisial']) ?></span>
-          <?php if ($punyaFoto): ?>
-            <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="96" height="96" loading="lazy"
-              onerror="this.previousElementSibling.hidden=false;this.remove()">
-          <?php endif; ?>
-          <span class="badge badge--gold person-card__jabatan"><?= e($p['jabatan']) ?></span>
-          <h3 class="card__title"><?= e($p['sapaan']) ?></h3>
-          <p class="card__desc"><?= e($p['bio']) ?></p>
-          <ul class="card__points">
-            <?php foreach ($p['fokus'] as $f): ?><li><?= e($f) ?></li><?php endforeach; ?>
-          </ul>
-          <?php if (!empty($p['mitra'])): ?>
-            <div class="person-card__mitra">
-              <p class="person-card__mitra-label">Jaringan Konsultan</p>
-              <?php foreach ($p['mitra'] as $m): ?>
-                <a href="<?= e($m['url']) ?>" target="_blank" rel="noopener"><?= e($m['label']) ?> <span><?= e($m['domain']) ?> ↗</span></a>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
-        </article>
-      <?php endforeach; ?>
-    </div>
 
     <?php require dirname(__DIR__) . '/includes/bagan-organisasi.php'; ?>
 

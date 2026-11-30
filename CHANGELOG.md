@@ -1,5 +1,31 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.9 — Kartu Pimpinan Dihapus dari /tim/: Bagan Organisasi Jadi Satu Pintu
+Tanggal: 1 Desember 2026
+
+### Diubah
+- **Blok kartu pimpinan ("Struktur pimpinan") dihapus seluruhnya dari `/tim/`**
+  (permintaan pemilik, mengakhiri permasalahan slot foto yang menyita waktu):
+  identitas pimpinan kini ditampilkan satu pintu oleh **Bagan Struktur Organisasi
+  ISO 9001:2015** yang berada langsung di bawah hero — berfoto lengkap untuk
+  kelima pimpinan (Komisaris, Direktur Utama, Penasehat Strategis, dua Manager),
+  plus hirarki divisi dan QMR. Halaman kini: hero → bagan organisasi → empat unit
+  kompetensi → CTA.
+- `pages/tim.page.php` — `require includes/content-tim.php` dibuang (tak terpakai);
+  docblock diperbarui. `includes/content-tim.php` tetap di repo sebagai data
+  referensi (tidak dirujuk halaman mana pun, tanpa dampak runtime).
+- Backlink Jaringan Konsultan (Top Konsultan, Pusat Perizinan, Digiman) tidak
+  hilang dari situs: tetap tampil di blok Dukungan Perizinan beranda
+  (`index.php` 304–306) dan footer (`includes/config.php`).
+- CSS person-card/monogram v3.0.8 dibiarkan (kelas tak lagi dipakai di /tim/,
+  tanpa efek ke halaman lain; pembersihan menyusul bila dikehendaki).
+
+### Catatan Deploy
+- Push memicu deploy FTPS otomatis. Bila /tim/ masih memuat halaman lama di
+  browser, gunakan jendela incognito atau hard-refresh (Ctrl+Shift+R) — shield
+  DNSCloud juga bisa menyimpan salinan lama; purge cache edge bila perlu.
+
+
 ## v3.0.8 — "Foto Menyusul" Dimusnahkan: Foto Tampil Penuh + Monogram Inisial
 Tanggal: 1 Desember 2026
 
