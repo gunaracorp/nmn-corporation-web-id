@@ -82,6 +82,13 @@ function asset(string $path): string
     return e($clean) . '?v=' . $v;
 }
 
+/** Lokasi file aset di sistem berkas (v3.0.6) — selalu di-resolve ke root proyek,
+ *  apa pun folder file pemanggil, sehingga cocok dengan path root-relative di data array. */
+function asset_file(string $path): string
+{
+    return dirname(__DIR__) . '/' . ltrim($path, '/');
+}
+
 /** Token CSRF sekali pakai per sesi. */
 function csrf_token(): string
 {

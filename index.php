@@ -146,7 +146,7 @@ require __DIR__ . '/includes/header.php';
               <li><?= e($p) ?></li>
             <?php endforeach; ?>
           </ul>
-          <?php if (!empty($s['brosur']) && is_file(__DIR__ . '/' . $s['brosur'])): ?>
+          <?php if (!empty($s['brosur']) && is_file(asset_file($s['brosur']))): ?>
             <a class="card__brochure" href="<?= e($s['brosur']) ?>" target="_blank" rel="noopener">Brosur PDF <span aria-hidden="true">↧</span></a>
           <?php endif; ?>
         </article>
@@ -423,7 +423,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="unduh-grid">
       <?php foreach (cfg('downloads', []) as $i => $d): ?>
-        <?php if (empty($d['file']) || !is_file(__DIR__ . '/' . $d['file'])) continue; ?>
+        <?php if (empty($d['file']) || !is_file(asset_file($d['file']))) continue; ?>
         <article class="card unduh-card" data-reveal style="--d: <?= $i * 80 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
           <span class="badge badge--gold unduh-card__badge"><?= e($d['badge']) ?></span>

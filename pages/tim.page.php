@@ -71,7 +71,7 @@ require dirname(__DIR__) . '/includes/page-hero.php';
         <article class="card person-card<?= !empty($p['konsultan']) ? ' person-card--konsultan' : '' ?>" data-reveal style="--d: <?= $i * 70 ?>ms">
           <div class="card__glow" aria-hidden="true"></div>
           <?php $fotoRel = (string) ($p['foto'] ?? ''); ?>
-          <?php if ($fotoRel !== '' && is_file(__DIR__ . '/' . $fotoRel)): ?>
+          <?php if ($fotoRel !== '' && is_file(asset_file($fotoRel))): ?>
             <img class="person-card__foto" src="<?= e(asset($fotoRel)) ?>" alt="Foto <?= e($p['sapaan']) ?>" width="96" height="96" loading="lazy">
           <?php else: ?>
             <span class="person-card__ava person-card__ava--empty" role="img" aria-label="Slot foto <?= e($p['sapaan']) ?> — foto menyusul">

@@ -1,5 +1,31 @@
 # Changelog — Website PT. Naharani Mandala Niaga
 
+## v3.0.6 — Helper `asset_file()`: Foto Tim & Chip Brosur Benar-Benar Tampil
+Tanggal: 30 November 2026
+
+### Diperbaiki
+- **Foto tim tetap "Foto menyusul" di `/tim/` meski kelima foto sudah ada di repo** —
+  sejak v3.0.5b path foto di `content-tim.php` root-relative (`/assets/img/tim/nani.jpg`),
+  tetapi cek `is_file(__DIR__ . '/' . $foto)` di `pages/tim.page.php` mengecek
+  `pages/assets/img/tim/…` yang tidak ada → placeholder yang selalu tampil.
+  Kini cek memakai helper baru `asset_file()` (`includes/functions.php`) yang selalu
+  me-resolve path aset terhadap **root proyek**, apa pun folder file pemanggil.
+- Pola cek yang sama diterapkan juga pada cek brosur/unduhan (pola bug identik):
+  `pages/portofolio.page.php` (chip brosur di CTA tak muncul), `index.php`
+  (tombol Brosur PDF kartu layanan + kartu Starter Kit unduhan).
+
+### Ditambahkan
+- `asset_file(string $path): string` di `includes/functions.php` — pasangan
+  `asset()` untuk kebutuhan cek keberadaan file di sisi server.
+- `assets/img/tim/README.txt` diperbarui: lima slot foto terisi, cara mengganti foto.
+
+### Catatan Deploy (penting)
+- Semua run workflow "Deploy ke cPanel" (FTPS) gagal sejak v3.0.1 dengan error
+  `Input required and not supplied: server` — secret `FTP_SERVER`, `FTP_USERNAME`,
+  dan `FTP_PASSWORD` belum diisi di GitHub (Settings → Secrets and variables →
+  Actions). Selama secrets kosong, push ke GitHub TIDAK otomatis mengubah situs
+  live; isi ketiganya lalu jalankan ulang workflow di tab Actions.
+
 ## v3.0.5 — Foto Tim Pulih + Bagan Organisasi di Beranda
 Tanggal: 29 November 2026
 

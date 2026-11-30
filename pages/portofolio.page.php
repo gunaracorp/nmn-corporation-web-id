@@ -72,7 +72,7 @@ require dirname(__DIR__) . '/includes/page-hero.php';
         <p>Brosur digital satu halaman per pilar bisnis — siap diunduh dan dibagikan:</p>
         <div class="brosur-links">
           <?php foreach (cfg('services', []) as $s): ?>
-            <?php if (!empty($s['brosur']) && is_file(__DIR__ . '/' . $s['brosur'])): ?>
+            <?php if (!empty($s['brosur']) && is_file(asset_file($s['brosur']))): ?>
               <a class="chip-f" href="<?= e($s['brosur']) ?>" target="_blank" rel="noopener"><?= e($s['title']) ?> ↧</a>
             <?php endif; ?>
           <?php endforeach; ?>

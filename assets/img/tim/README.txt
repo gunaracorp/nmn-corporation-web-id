@@ -1,9 +1,13 @@
-── UPLOAD FOTO STRUKTUR ORGANISASI ──
+── FOTO STRUKTUR ORGANISASI ──
 
-Slot foto sengaja dikosongkan (foto sedang disiapkan).
-Cara mengaktifkan foto:
-1. Unggah foto ke folder ini (assets/img/tim/), rasio persegi 1:1, min. 400x400 px, format .jpg
-2. Nama file disarankan: nani.jpg (Komisaris), na.jpg (Direktur Utama), ramayandi.jpg (Manager Operasional), yadi.jpg (Manager Keuangan & Admin), gugun.jpg (Senior Konsultan)
-3. Edit includes/content-tim.php — tambahkan pada orang bersangkutan:
-   'foto' => 'assets/img/tim/nani.jpg',
-4. Simpan — halaman Tim otomatis menampilkan foto menggantikan placeholder "Foto menyusul".
+Lima slot foto sudah terisi (v3.0.6):
+  nani.jpg      → Mrs. Nani Yuningsih (Komisaris)
+  na.jpg        → Ms. Na Hari Andazani (Direktur Utama)
+  ramayandi.jpg → Mr. Ramayandi (Manager Operasional)
+  yadi.jpg      → Mr. Yadi Edi Sunandar (Manager Keuangan & Admin)
+  gugun.jpg     → Gugun Gunara (Senior Konsultan Manajemen Bisnis dan Perizinan)
+
+Cara mengganti foto:
+1. Timpa file .jpg di folder ini (rasio persegi 1:1, min. 400x400 px).
+2. Nama file JANGAN diubah — includes/content-tim.php sudah merujuk kelima
+   nama ini, dan halaman Tim akan otomatis memakai file terbaru.
