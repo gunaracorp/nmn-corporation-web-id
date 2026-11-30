@@ -42,6 +42,14 @@ Tanggal: 30 November 2026
 - Riwayat deploy: run 19 (02:45) — sync lengkap pertama, semua kode v3.0.6b naik ke
   server; run 20 (10:08) — v3.0.7 (footer & README/worklog) naik; foto tim terverifikasi
   di server dengan konten identik repo. Deploy otomatis GitHub → cPanel resmi berfungsi.
+- **v3.0.7c** — laporan "Foto menyusul masih tampil" diselidiki dengan diagnostik FTP
+  langsung ke server (workflow sementara, kini sudah dihapus): MD5 `pages/tim.page.php`,
+  `includes/functions.php`, `includes/content-tim.php`, dan kelima foto di server
+  **identik dengan repo** — kode perbaikan benar di disk, izin 644, docroot benar.
+  Kesimpulan: berkas benar tetapi PHP/edge masih menyajikan output lama. Dipasang
+  `.user.ini` (`opcache.validate_timestamps=1`, `opcache.revalidate_freq=0`) yang
+  dibaca ulang PHP-FPM otomatis ±5 menit tanpa restart, plus `Cache-Control:
+  no-store` untuk HTML di `.htaccess` agar proxy/edge tidak menyimpan halaman lama.
 
 ## v3.0.6 — Helper `asset_file()`: Foto Tim & Chip Brosur Benar-Benar Tampil
 Tanggal: 30 November 2026

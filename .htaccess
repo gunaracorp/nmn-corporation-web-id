@@ -44,6 +44,15 @@ AddDefaultCharset UTF-8
   Header always set X-XSS-Protection "1; mode=block"
 </IfModule>
 
+# ---- HTML tidak boleh disimpan cache (v3.0.7c) ----
+# Setelah deploy, halaman harus selalu fresh dari server — proxy/edge
+# (DNSCloud) dan browser wajib mengambil ulang setiap permintaan.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(php|html?)$">
+    Header set Cache-Control "private, no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>
+
 # ---- Nonaktifkan daftar isi direktori ----
 # (Jarang: ada hosting yang melarang direktif 'Options' di .htaccess —
 #  bila muncul Error 500 setelah pasang berkas ini, cukup hapus baris
