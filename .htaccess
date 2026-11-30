@@ -120,7 +120,13 @@ Redirect 403 /.git
 </IfModule>
 
 # ---- PHP: karakter default yang aman ----
+# v3.0.7d — dua baris opcache ditambahkan: bila hosting memakai
+# mod_php / LiteSpeed yang membaca php_flag dari .htaccess, OPcache
+# dipaksa memvalidasi ulang berkas PHP setiap permintaan (pendamping
+# .user.ini untuk PHP-FPM). Bila blok tidak relevan, diabaikan aman.
 <IfModule mod_php.c>
   php_flag display_errors Off
   php_flag log_errors On
+  php_flag opcache.validate_timestamps 1
+  php_value opcache.revalidate_freq 0
 </IfModule>

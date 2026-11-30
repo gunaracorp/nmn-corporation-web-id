@@ -62,6 +62,41 @@ $heroLead  = 'Komisaris, Direktur Utama, dan manajer yang menjalankan tiga pilar
 require dirname(__DIR__) . '/includes/page-hero.php';
 ?>
 
+<?php
+// v3.0.7d — DIAGNOSTIK RUNTIME (SEMENTARA — hapus setelah kasus foto tuntas).
+// Mencetak komentar HTML "NMN-DIAG" berisi kondisi nyata di server:
+// versi PHP, docroot, open_basedir, status OPcache, dan hasil is_file()
+// untuk tiap foto. Kalau komentar ini TIDAK muncul di view-source,
+// berarti halaman yang tersaji bukan dari berkas di disk (cache/OPcache).
+if (empty($GLOBALS['NMN_DIAG_FOTO'])) {
+    $GLOBALS['NMN_DIAG_FOTO'] = true;
+    $__diagFoto = [];
+    foreach ($pimpinan as $__p) {
+        $__f   = (string) ($__p['foto'] ?? '');
+        if ($__f === '') {
+            $__diagFoto[] = '(entri tanpa key foto)';
+            continue;
+        }
+        $__cek = asset_file($__f);
+        $__diagFoto[] = $__f . ' => ' . $__cek
+            . ' => is_file=' . (is_file($__cek) ? 'YA' : 'TIDAK')
+            . ', perms=' . (is_file($__cek) ? substr(sprintf('%o', fileperms($__cek)), -4) : '-');
+    }
+    echo "\n<!-- NMN-DIAG v3.0.7d @ " . date('Y-m-d H:i:s')
+        . "\nphp=" . PHP_VERSION
+        . "\nscript=" . ($_SERVER['SCRIPT_FILENAME'] ?? '(kosong)')
+        . "\ndocroot=" . ($_SERVER['DOCUMENT_ROOT'] ?? '(kosong)')
+        . "\ndir_pages=" . __DIR__
+        . "\nbase_aset=" . dirname(__DIR__)
+        . "\nopen_basedir=" . ((string) (ini_get('open_basedir') ?: '(kosong)'))
+        . "\nini_loaded=" . (php_ini_loaded_file() ?: '(kosong)')
+        . "\nopcache: enable=" . ((string) (ini_get('opcache.enable') ?: '0'))
+        . ', validate_timestamps=' . ((string) (ini_get('opcache.validate_timestamps') ?: '(tidak terbaca)'))
+        . ', revalidate_freq=' . ((string) (ini_get('opcache.revalidate_freq') ?: '(tidak terbaca)'))
+        . "\n" . implode("\n", $__diagFoto) . "\n-->";
+}
+?>
+
 <section class="section section--tight">
   <div class="container">
 

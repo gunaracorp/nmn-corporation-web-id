@@ -50,6 +50,15 @@ Tanggal: 30 November 2026
   `.user.ini` (`opcache.validate_timestamps=1`, `opcache.revalidate_freq=0`) yang
   dibaca ulang PHP-FPM otomatis ±5 menit tanpa restart, plus `Cache-Control:
   no-store` untuk HTML di `.htaccess` agar proxy/edge tidak menyimpan halaman lama.
+- **v3.0.7d** — laporan masih "Foto menyusul" (screenshot 17:35 WIB — hanya 4 menit
+  setelah `.user.ini` naik, kemungkinan besar belum terbaca FPM). Dipasang instrumen
+  diagnostik runtime: komentar HTML `NMN-DIAG` di `pages/tim.page.php` mencetak
+  kondisi nyata saat halaman dieksekusi — versi PHP, docroot, `open_basedir`, status
+  OPcache, dan hasil `is_file()` tiap foto. Interpretasi: komentar TIDAK muncul di
+  view-source → halaman tersaji dari cache/OPcache lama; muncul dengan
+  `is_file=TIDAK` → jalur berkas tertampilkan langsung. Blok ini **sementara** dan
+  dihapus setelah kasus tuntas. `.htaccess` juga kini mengirim `php_flag opcache`
+  (jangkauan mod_php/LiteSpeed) sebagai pendamping `.user.ini` (PHP-FPM).
 
 ## v3.0.6 — Helper `asset_file()`: Foto Tim & Chip Brosur Benar-Benar Tampil
 Tanggal: 30 November 2026
